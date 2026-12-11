@@ -258,10 +258,57 @@ button{font-family:"Nunito Sans",system-ui,sans-serif}
 .vview .stage{flex:1;min-height:0;overflow:auto;display:grid;place-items:center;touch-action:pinch-zoom}
 .vview .stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
 </style>
+<style>
+.crew-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.crew-tabs button{flex:none;min-height:44px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:800 15px "Nunito Sans";cursor:pointer}
+.crew-tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.lineup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,18px);margin:14px 0 6px;padding:18px 10px 10px;border-radius:26px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--gold) 22%,var(--card)),var(--card));border:1px solid var(--line);position:relative;overflow:hidden}
+.lineup::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(transparent,color-mix(in srgb,var(--teal) 12%,transparent))}
+@media(max-width:620px){.lineup{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mq{position:relative;z-index:1;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);text-align:center;font:inherit;border-radius:18px}
+.mq:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.mq svg{display:block;width:100%;height:auto;max-height:340px;overflow:visible}
+.mq .fig{transform-origin:70px 290px;animation:sway 5s ease-in-out infinite}
+.mq:nth-child(2) .fig{animation-delay:-1.2s}.mq:nth-child(3) .fig{animation-delay:-2.4s}.mq:nth-child(4) .fig{animation-delay:-3.6s}
+@keyframes sway{50%{transform:rotate(1.2deg)}}
+.mq .cloth{transition:opacity .35s}
+.mq .nm{display:block;font:800 18px/1.1 "Baloo 2";margin-top:2px}
+.mq .st{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;margin-top:4px;background:color-mix(in srgb,var(--teal) 12%,transparent);color:var(--hi)}
+.mq.mine .st{background:var(--sun);color:#fff}
+.mq.pop .fig{animation:popin .6s cubic-bezier(.3,1.6,.5,1),sway 5s ease-in-out .6s infinite}
+@keyframes popin{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:none}}
+.crew-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 0}
+.crew-cta .pbtn{background:var(--sun)}
+.ed .mbox{width:min(100%,560px)}
+.edgrid{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:480px){.edgrid{grid-template-columns:minmax(0,1fr)}.edprev{max-width:170px;margin:0 auto}}
+.edprev svg{width:100%;height:auto}
+.edsec{margin-bottom:14px}.edsec h4{margin:0 0 8px;font:800 16px "Nunito Sans"}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chips button{min-height:40px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:800 14px "Nunito Sans";cursor:pointer}
+.chips button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.sw2{display:flex;flex-wrap:wrap;gap:8px}
+.sw2 button{width:34px;height:34px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--line);background:var(--c);cursor:pointer;padding:0}
+.sw2 button.on{box-shadow:0 0 0 3px var(--ink)}
+.facebtns{display:flex;flex-wrap:wrap;gap:8px}
+.facebtns label{position:relative;display:inline-grid;place-items:center;min-height:44px;padding:8px 14px;border-radius:12px;background:var(--teal);color:#fff;font:800 14px "Nunito Sans";cursor:pointer}
+.facebtns label.alt{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.facebtns input{position:absolute;opacity:0;width:1px;height:1px}
+.facebtns label:focus-within{outline:3px solid var(--sun)}
+.crop{display:none;margin-top:10px;text-align:center}
+.crop.on{display:block}
+.crop canvas{width:220px;height:220px;max-width:100%;border-radius:50%;touch-action:none;cursor:grab;box-shadow:0 0 0 4px var(--sun);background:#ddd}
+.crop input[type=range]{width:220px;max-width:100%;margin:10px auto 6px;display:block;accent-color:var(--sun)}
+.crop p{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.who .mbox{text-align:center}.whogrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.whogrid button{min-height:64px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:800 18px "Baloo 2";cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.whogrid img,.whogrid .ph0{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--line)}
+</style>
 <section class="band board" id="crew"><div class="in">
-<h2>What are we wearing?</h2><p class="sub">Pick your look for each moment so the photos match. Everyone sees this board.</p>
-<div class="occ" id="occ"></div><div class="fits" id="fits"></div>
-<form class="fform" id="fform"><input type="text" id="fitTxt" maxlength="140" placeholder="e.g. white linen shirt, sunglasses" aria-label="Your outfit"><div class="sw" id="sw"></div><button class="pbtn" type="submit">Add my outfit</button><span class="offline" id="fitMsg"></span></form>
+<h2>The crew line-up</h2><p class="sub">Each of you sets a face photo once, then dresses your mannequin for each day. Everyone sees the line-up update live.</p>
+<div class="crew-tabs" id="crewTabs"></div>
+<div class="lineup" id="lineup"></div>
+<div class="crew-cta"><button class="pbtn" type="button" id="dressMe">Dress my mannequin</button><span class="offline" id="crewMsg" role="status"></span></div>
 <div class="pack"><h2>Packing list</h2><p class="sub">Tick it once and it's ticked for everyone.</p><div class="plist" id="plist"></div>
 <form class="nform" id="pform" style="max-width:560px"><input id="pTxt" maxlength="80" placeholder="Add an item, e.g. power bank" aria-label="New packing item"><button type="submit">Add</button></form></div>
 <div class="vault" id="vault">
@@ -279,6 +326,15 @@ button{font-family:"Nunito Sans",system-ui,sans-serif}
 <button class="me" id="me" type="button" aria-label="Change your name"><span class="av" id="meAv">?</span><span id="meName">Set your name</span></button>
 <div class="modal" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nmT"><div class="mbox"><h3 id="nmT">Who's this?</h3><p style="margin:0;color:var(--mute)">Your name shows on your notes and outfits. Saved on this phone only.</p><input id="nmIn" maxlength="40" placeholder="Your name"><div class="mrow"><button class="pbtn ghost" type="button" id="nmX">Cancel</button><button class="pbtn" type="button" id="nmOk">Save</button></div></div></div>
 <div class="modal story" id="stModal" role="dialog" aria-modal="true" aria-labelledby="stT"><div class="mbox"><h3 id="stT">Your story is ready</h3><img id="stImg" alt="Story preview"><p id="stHint">Tap Share, then pick Instagram, then Story.</p><div class="mrow"><button class="pbtn ghost" type="button" id="stX">Close</button><a class="pbtn" id="stSave" download="kerala-story.png" style="text-align:center;text-decoration:none;display:grid;place-items:center">Save image</a><button class="pbtn ig" type="button" id="stShare" style="background:linear-gradient(45deg,#f9a03f,#e1306c 45%,#8a3ab9)">Share</button></div></div></div>
+<div class="modal who" id="whoModal" role="dialog" aria-modal="true" aria-labelledby="whoT"><div class="mbox"><h3 id="whoT">Which one are you?</h3><p style="margin:0;color:var(--mute)">This phone will remember you.</p><div class="whogrid" id="whoGrid"></div><button class="pbtn ghost" type="button" id="whoX" style="width:100%">Cancel</button></div></div>
+<div class="modal ed" id="edModal" role="dialog" aria-modal="true" aria-labelledby="edT"><div class="mbox"><h3 id="edT">Dress up</h3><p style="margin:0 0 12px;color:var(--mute)" id="edSub"></p>
+<div class="edgrid"><div class="edprev" id="edPrev"></div><div>
+<div class="edsec"><h4>Your face</h4><div class="facebtns"><label>Take a selfie<input type="file" accept="image/*" capture="user" id="faceCam"></label><label class="alt">Upload photo<input type="file" accept="image/*" id="faceUp"></label></div>
+<div class="crop" id="crop"><canvas id="cropC" width="440" height="440" aria-label="Drag to position your face"></canvas><input type="range" id="cropZ" min="1" max="3" step="0.01" value="1" aria-label="Zoom"><p>Drag and zoom to fit your face in the circle.</p><button class="pbtn" type="button" id="faceSave">Use this face</button></div></div>
+<div class="edsec"><h4>Top</h4><div class="chips" id="topT"></div><div class="sw2" id="topC"></div></div>
+<div class="edsec" id="botSec"><h4>Bottom</h4><div class="chips" id="botT"></div><div class="sw2" id="botC"></div></div>
+</div></div>
+<div class="mrow" style="margin-top:6px"><button class="pbtn ghost" type="button" id="edX">Close</button><button class="pbtn ghost" type="button" id="edAll">Save for all days</button><button class="pbtn" type="button" id="edSave">Save this day</button></div><p class="offline" id="edMsg" role="status" style="margin:8px 0 0"></p></div></div>
 <div class="toast" id="toast"></div>
 <section class="band foot">
 <div class="grid">
@@ -570,15 +626,6 @@ cards.forEach(c=>{const key=c.classList.contains('rcard')?'ride-'+c.dataset.i:c.
   bar.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const inp=e.target.querySelector('input');const v=inp.value.trim().slice(0,300);if(!v||!live)return;const nm=await askName();if(!nm)return;
     try{const r=await api('trip_posts',{method:'POST',body:JSON.stringify({kind:'note',stop_key:key,name:nm,body:v})});inp.value='';POSTS.push(...r);render()}catch(err){toast('Could not post, try again')}});
 });
-/* --- outfit board --- */
-const OCC=[{k:'fit-coast',n:'Coast ride & surf · 31 Dec'},{k:'fit-nye',n:"New Year's Eve night"},{k:'fit-lake',n:'Lake day · 1 Jan'},{k:'fit-canoe',n:'Canoe morning · 2 Jan'}];
-let occ=OCC[1].k;
-$('occ').innerHTML=OCC.map(o=>`<button type="button" data-k="${o.k}"${o.k===occ?' class="on"':''}>${esc(o.n)}</button>`).join('');
-$('occ').onclick=e=>{const b=e.target.closest('button');if(!b)return;occ=b.dataset.k;[...$('occ').children].forEach(x=>x.classList.toggle('on',x===b));render()};
-$('sw').innerHTML=COLS.map((c,i)=>`<label><input type="radio" name="fc" value="${c}"${i===0?' checked':''}><span style="--c:${c}" title="${c}"></span></label>`).join('');
-$('fform').addEventListener('submit',async e=>{e.preventDefault();const v=$('fitTxt').value.trim().slice(0,140);if(!v)return;if(!live){$('fitMsg').textContent='The board switches on soon.';return}const nm=await askName();if(!nm)return;
-  const col=(document.querySelector('input[name=fc]:checked')||{}).value||COLS[0];
-  try{const r=await api('trip_posts',{method:'POST',body:JSON.stringify({kind:'outfit',stop_key:occ,name:nm,body:v,color:col})});$('fitTxt').value='';POSTS.push(...r);render();toast('Outfit added')}catch(err){toast('Could not save, try again')}});
 /* --- packing --- */
 $('pform').addEventListener('submit',async e=>{e.preventDefault();const v=$('pTxt').value.trim().slice(0,80);if(!v)return;if(!live){toast('Packing list switches on soon');return}const nm=await askName();if(!nm)return;
   try{const r=await api('trip_pack',{method:'POST',body:JSON.stringify({item:v,added_by:nm})});$('pTxt').value='';PACK.push(...r);render()}catch(err){toast('Could not add, try again')}});
@@ -591,8 +638,6 @@ const render=()=>{
     c.querySelector('[data-n=note]').textContent=notes.length;c.querySelector('[data-n=excited]').textContent=re('excited');c.querySelector('[data-n=skip]').textContent=re('skip');
     c.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',!!me&&ps.some(p=>p.kind==='react'&&p.body===b.dataset.r&&p.name===me)));
     c.querySelector('.nlist').innerHTML=notes.length?notes.map(n=>`<div class="note"><span class="av" style="background:${avc(n.name)}">${esc(ini(n.name))}</span><div><b>${esc(n.name)}</b><small>${ago(n.created_at)}</small><p>${esc(n.body)}</p></div></div>`).join(''):`<p class="empty">${live?'No notes yet. Be the first.':'Shared notes appear here once the trip board is switched on.'}</p>`});
-  const fits=POSTS.filter(p=>p.kind==='outfit'&&p.stop_key===occ);
-  $('fits').innerHTML=fits.length?fits.map(f=>`<div class="fit" style="--c:${/^#[0-9a-f]{6}$/i.test(f.color||'')?f.color:'#0d5c63'}"><span class="av" style="background:${avc(f.name)}">${esc(ini(f.name))}</span><h4>${esc(f.name)}</h4><p>${esc(f.body)}</p></div>`).join(''):`<p class="empty">${live?'Nobody has picked yet. Set the vibe.':'The outfit board switches on soon.'}</p>`;
   $('plist').innerHTML=PACK.length?PACK.map(p=>`<label class="pitem${p.done?' done':''}"><input type="checkbox" data-id="${esc(p.id)}"${p.done?' checked':''}><span>${esc(p.item)}</span><small>${p.done?'✓ '+esc(p.done_by||''):esc(p.added_by||'')}</small></label>`).join(''):`<p class="empty">${live?'Empty so far. Add the first item.':'The shared packing list switches on soon.'}</p>`;
 };
 const load=async()=>{if(!live){render();return}try{const [a,b]=await Promise.all([api('trip_posts?select=*&order=created_at.asc&limit=2000'),api('trip_pack?select=*&order=created_at.asc&limit=500')]);POSTS=a;PACK=b;render()}catch(e){render()}};
@@ -661,6 +706,110 @@ $('vClose').onclick=()=>$('vView').classList.remove('open');
 let delArm=0;$('vDel').onclick=async()=>{if(!cur)return;if(Date.now()-delArm>3000){delArm=Date.now();$('vDel').textContent='Tap again to delete';setTimeout(()=>$('vDel').textContent='Delete',3000);return}
   try{await rpc('trip_vault_delete',{p_pin:pin,p_id:cur.id});items=items.filter(v=>v!==cur);draw();$('vView').classList.remove('open')}catch(err){$('vDel').textContent='Could not delete'}};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('vView').classList.remove('open')});
+}
+</script>
+
+<script>
+{
+const SUPA_URL='https://pputwvsbqvvwxmgepxgx.supabase.co',SUPA_KEY='sb_publishable_mi99LkV6ZbUl_I9F04d1TA_LdwB-hov';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const H={apikey:SUPA_KEY,'Content-Type':'application/json'};
+const get=p=>fetch(SUPA_URL+'/rest/v1/'+p,{headers:H}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const rpc=(fn,a)=>fetch(SUPA_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:H,body:JSON.stringify(a)}).then(async r=>{if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||r.status)}});
+const CREW=[{k:'anurag',n:'Anurag',f:0},{k:'garima',n:'Garima',f:1},{k:'aniket',n:'Aniket',f:0},{k:'deepika',n:'Deepika',f:1}];
+const OCC=[{k:'fit-coast',n:'Coast ride · 31 Dec'},{k:'fit-nye',n:"New Year's Eve"},{k:'fit-lake',n:'Lake day · 1 Jan'},{k:'fit-canoe',n:'Canoe · 2 Jan'}];
+const TOPS={m:[['tee','T-shirt'],['shirt','Shirt'],['kurta','Kurta'],['tank','Tank']],f:[['top','Top'],['tee','T-shirt'],['kurta','Kurti'],['dress','Dress'],['shirt','Shirt']]};
+const BOTS={m:[['shorts','Shorts'],['jeans','Jeans'],['trousers','Trousers'],['mundu','Mundu']],f:[['jeans','Jeans'],['skirt','Skirt'],['palazzo','Palazzo'],['shorts','Shorts'],['trousers','Trousers']]};
+const PAL=['#ffffff','#f2e6cf','#1b1b1b','#0d5c63','#2f4b8f','#7fb3e6','#2f8f5b','#ffc94d','#ff7a3d','#e1306c','#c0392b','#8a3ab9','#b08968','#9aa0a6'];
+const DEF={m:{top_t:'tee',top_c:'#ffffff',bot_t:'shorts',bot_c:'#b08968'},f:{top_t:'kurta',top_c:'#ffc94d',bot_t:'palazzo',bot_c:'#ffffff'}};
+let occ='fit-nye',FACES={},LOOKS={};
+let mine='';try{mine=localStorage.getItem('kt-crew')||''}catch(e){}
+const shade=(hex,a)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.max(0,Math.min(255,r+a));g=Math.max(0,Math.min(255,g+a));b=Math.max(0,Math.min(255,b+a));return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)};
+const light=hex=>{const n=parseInt(hex.slice(1),16);return((n>>16)*299+(n>>8&255)*587+(n&255)*114)/1000>200};
+/* --- the mannequin, drawn as SVG --- */
+let uid=0;
+const fig=(p,look,face)=>{
+  const f=CREW.find(c=>c.k===p).f,id='m'+(uid++),SK='#ead9c6',SKD='#d4bea6',L=look||DEF[f?'f':'m'];
+  const tc=L.top_c,td=shade(tc,light(tc)?-28:-22),bc=L.bot_c,bd=shade(bc,light(bc)?-28:-22),line=light(tc)?'rgba(0,0,0,.18)':'rgba(255,255,255,.25)';
+  const sh=f?{l:52,r:88}:{l:48,r:92},hip=f?{l:50,r:90}:{l:52,r:88};
+  const torso=f?`M${sh.l} 76 Q70 68 ${sh.r} 76 Q85 108 87 120 Q93 140 ${hip.r} 160 L${hip.l} 160 Q47 140 53 120 Q55 108 ${sh.l} 76Z`:`M${sh.l} 76 Q70 68 ${sh.r} 76 L90 160 L50 160Z`;
+  const armL=`M${sh.l+2} 82 L${f?40:36} 164`,armR=`M${sh.r-2} 82 L${f?100:104} 164`;
+  const legL='M60 158 L57 272',legR='M80 158 L83 272';
+  let s=`<defs><clipPath id="${id}c"><circle cx="70" cy="36" r="25"/></clipPath></defs><ellipse cx="70" cy="290" rx="44" ry="7" fill="rgba(0,0,0,.15)"/><g class="fig">`;
+  /* skin layer */
+  s+=`<g stroke="${SK}" stroke-linecap="round" fill="none"><path d="${legL}" stroke-width="15"/><path d="${legR}" stroke-width="15"/></g><g fill="#3b2a20"><ellipse cx="55" cy="278" rx="10" ry="5"/><ellipse cx="85" cy="278" rx="10" ry="5"/></g>`;
+  /* bottoms */
+  const B=L.top_t==='dress'?'none':L.bot_t;let b='';
+  if(B==='shorts')b=`<path d="M52 156 L88 156 L90 204 L72 204 L70 176 L68 204 L50 204Z" fill="${bc}"/><path d="M70 160 V176" stroke="${bd}" stroke-width="2"/>`;
+  if(B==='jeans')b=`<path d="M52 156 L88 156 L89 272 L76 272 L71 182 L69 182 L64 272 L51 272Z" fill="${bc}"/><path d="M58 186 L57 268 M82 186 L83 268" stroke="${bd}" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M52 164 H88" stroke="${bd}" stroke-width="3"/>`;
+  if(B==='trousers')b=`<path d="M52 156 L88 156 L91 272 L75 272 L70 180 L65 272 L49 272Z" fill="${bc}"/><path d="M60 180 L58 270 M80 180 L82 270" stroke="${bd}" stroke-width="1.4"/>`;
+  if(B==='palazzo')b=`<path d="M52 156 L88 156 L100 272 L74 272 L70 186 L66 272 L40 272Z" fill="${bc}"/><path d="M60 190 L52 270 M80 190 L88 270" stroke="${bd}" stroke-width="1.4"/>`;
+  if(B==='skirt')b=`<path d="M52 156 L88 156 L100 226 Q70 234 40 226Z" fill="${bc}"/><path d="M62 166 L54 226 M78 166 L86 226 M70 166 V230" stroke="${bd}" stroke-width="1.4"/>`;
+  if(B==='mundu')b=`<path d="M50 156 L90 156 L92 270 L48 270Z" fill="${bc}"/><path d="M48 262 H92" stroke="#d4a017" stroke-width="5"/><path d="M80 158 L76 270" stroke="${bd}" stroke-width="2"/><path d="M48 160 H92" stroke="${bd}" stroke-width="3"/>`;
+  s+=`<g class="cloth">${b}</g>`;
+  /* arms */
+  s+=`<g stroke="${SK}" stroke-linecap="round" fill="none"><path d="${armL}" stroke-width="11"/><path d="${armR}" stroke-width="11"/></g><g fill="${SKD}"><circle cx="${f?40:36}" cy="168" r="6"/><circle cx="${f?100:104}" cy="168" r="6"/></g>`;
+  /* tops */
+  const T=L.top_t;let t='';const slv=(len,w)=>{const lx=f?40:36,rx=f?100:104,k=len;const x1=sh.l+2+(lx-(sh.l+2))*k,y1=82+82*k,x2=sh.r-2+(rx-(sh.r-2))*k;return `<g stroke="${tc}" stroke-linecap="round" fill="none"><path d="M${sh.l+2} 82 L${x1.toFixed(1)} ${y1.toFixed(1)}" stroke-width="${w}"/><path d="M${sh.r-2} 82 L${x2.toFixed(1)} ${y1.toFixed(1)}" stroke-width="${w}"/></g>`};
+  if(T==='tee')t=slv(.3,16)+`<path d="${torso}" fill="${tc}"/><path d="M62 72 Q70 82 78 72" fill="none" stroke="${td}" stroke-width="3"/>`;
+  if(T==='shirt')t=slv(.92,14)+`<path d="${torso}" fill="${tc}"/><path d="M70 74 V158" stroke="${line}" stroke-width="1.5"/><g fill="${line}"><circle cx="70" cy="92" r="1.6"/><circle cx="70" cy="110" r="1.6"/><circle cx="70" cy="128" r="1.6"/><circle cx="70" cy="146" r="1.6"/></g><path d="M60 70 L70 84 L80 70 L76 66 L70 76 L64 66Z" fill="${td}"/>`;
+  if(T==='tank')t=`<path d="M${sh.l+6} 74 L${sh.l+12} 74 Q70 92 ${sh.r-12} 74 L${sh.r-6} 74 Q${sh.r-2} 120 ${f?hip.r:90} 160 L${f?hip.l:50} 160 Q${sh.l+2} 120 ${sh.l+6} 74Z" fill="${tc}"/>`;
+  if(T==='top')t=slv(.18,18)+`<path d="${torso}" fill="${tc}"/><path d="M60 72 Q70 90 80 72" fill="none" stroke="${td}" stroke-width="3"/><path d="M50 150 Q70 158 90 150" stroke="${td}" stroke-width="2" fill="none"/>`;
+  if(T==='kurta')t=slv(.85,14)+`<path d="M${sh.l} 76 Q70 68 ${sh.r} 76 L${f?96:94} 214 L${f?44:46} 214Z" fill="${tc}"/><path d="M70 72 V104" stroke="${td}" stroke-width="3"/><path d="M${f?93:91} 180 L${f?96:94} 214 M${f?47:49} 180 L${f?44:46} 214" stroke="${td}" stroke-width="2"/><path d="M${f?45:47} 206 H${f?95:93}" stroke="${td}" stroke-width="3" stroke-dasharray="4 3"/>`;
+  if(T==='dress')t=slv(.16,16)+`<path d="M${sh.l} 76 Q70 68 ${sh.r} 76 Q85 108 87 122 L106 250 Q70 262 34 250 L53 122 Q55 108 ${sh.l} 76Z" fill="${tc}"/><path d="M53 122 Q70 128 87 122" stroke="${td}" stroke-width="3" fill="none"/><path d="M62 132 L52 248 M78 132 L88 248" stroke="${td}" stroke-width="1.4"/>`;
+  s+=`<g class="cloth">${t}</g>`;
+  /* neck + head */
+  s+=`<rect x="64" y="56" width="12" height="18" rx="5" fill="${SKD}"/><circle cx="70" cy="36" r="27" fill="#fff"/>`;
+  s+=face?`<image href="${esc(face)}" x="45" y="11" width="50" height="50" clip-path="url(#${id}c)" preserveAspectRatio="xMidYMid slice"/>`:`<circle cx="70" cy="36" r="25" fill="${SK}"/><text x="70" y="44" text-anchor="middle" font-size="22" font-weight="800" fill="#9a8570" font-family="Baloo 2,sans-serif">${esc(CREW.find(c=>c.k===p).n[0])}</text>`;
+  s+=`<circle cx="70" cy="36" r="26" fill="none" stroke="${p===mine?'#ff7a3d':'#fff'}" stroke-width="3"/></g>`;
+  return `<svg viewBox="0 0 140 300" role="img" aria-label="${esc(CREW.find(c=>c.k===p).n)}'s outfit">${s}</svg>`;
+};
+/* --- line-up --- */
+$('crewTabs').innerHTML=OCC.map(o=>`<button type="button" data-k="${o.k}"${o.k===occ?' class="on"':''}>${esc(o.n)}</button>`).join('');
+$('crewTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;occ=b.dataset.k;[...$('crewTabs').children].forEach(x=>x.classList.toggle('on',x===b));draw(true)};
+const draw=pop=>{$('lineup').innerHTML=CREW.map(c=>{const lk=LOOKS[c.k+'|'+occ];return `<button class="mq${c.k===mine?' mine':''}${pop?' pop':''}" type="button" data-k="${c.k}">${fig(c.k,lk,FACES[c.k])}<span class="nm">${esc(c.n)}</span><span class="st">${c.k===mine?'You · tap to dress':lk?'Dressed':'Not picked yet'}</span></button>`}).join('');
+  $('dressMe').textContent=mine?'Dress my mannequin':'Which one are you?'};
+const load=async()=>{try{const [c,l]=await Promise.all([get('trip_crew?select=person,face'),get('trip_looks?select=*')]);FACES={};c.forEach(r=>{if(r.face)FACES[r.person]=r.face});LOOKS={};l.forEach(r=>LOOKS[r.person+'|'+r.occ]=r);draw(false);$('crewMsg').textContent=''}catch(e){draw(false);$('crewMsg').textContent='Live line-up needs an internet connection.'}};
+/* --- who am I --- */
+const askWho=()=>new Promise(res=>{$('whoGrid').innerHTML=CREW.map(c=>`<button type="button" data-k="${c.k}">${FACES[c.k]?`<img src="${esc(FACES[c.k])}" alt="">`:'<span class="ph0"></span>'}${esc(c.n)}</button>`).join('');$('whoModal').classList.add('open');
+  $('whoGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;mine=b.dataset.k;try{localStorage.setItem('kt-crew',mine);if(!localStorage.getItem('kt-name'))localStorage.setItem('kt-name',CREW.find(c=>c.k===mine).n)}catch(_){ }$('whoModal').classList.remove('open');draw(false);res(mine)};
+  $('whoX').onclick=()=>{$('whoModal').classList.remove('open');res('')}});
+/* --- editor --- */
+let ed=null,draft=null;
+const fOf=p=>CREW.find(c=>c.k===p).f?'f':'m';
+const edDraw=()=>{const g=fOf(ed);$('edPrev').innerHTML=fig(ed,draft,FACES[ed]);
+  $('topT').innerHTML=TOPS[g].map(([k,n])=>`<button type="button" data-k="${k}"${draft.top_t===k?' class="on"':''}>${n}</button>`).join('');
+  $('botT').innerHTML=BOTS[g].map(([k,n])=>`<button type="button" data-k="${k}"${draft.bot_t===k?' class="on"':''}>${n}</button>`).join('');
+  $('topC').innerHTML=PAL.map(c=>`<button type="button" aria-label="Top colour ${c}" data-c="${c}" style="--c:${c}"${draft.top_c===c?' class="on"':''}></button>`).join('');
+  $('botC').innerHTML=PAL.map(c=>`<button type="button" aria-label="Bottom colour ${c}" data-c="${c}" style="--c:${c}"${draft.bot_c===c?' class="on"':''}></button>`).join('');
+  $('botSec').style.display=draft.top_t==='dress'?'none':''};
+const openEd=async p=>{ed=p;const g=fOf(p),cur=LOOKS[p+'|'+occ];draft=cur?{top_t:cur.top_t,top_c:cur.top_c,bot_t:cur.bot_t,bot_c:cur.bot_c}:{...DEF[g]};
+  if(!TOPS[g].some(t=>t[0]===draft.top_t))draft.top_t=TOPS[g][0][0];if(draft.bot_t==='none'||!BOTS[g].some(t=>t[0]===draft.bot_t))draft.bot_t=BOTS[g][0][0];
+  $('edT').textContent='Dress '+CREW.find(c=>c.k===p).n;$('edSub').textContent='For: '+OCC.find(o=>o.k===occ).n+(FACES[p]?'':'. Start by adding your face.');$('edMsg').textContent='';$('crop').classList.remove('on');edDraw();$('edModal').classList.add('open')};
+$('topT').onclick=e=>{const b=e.target.closest('button');if(b){draft.top_t=b.dataset.k;edDraw()}};
+$('botT').onclick=e=>{const b=e.target.closest('button');if(b){draft.bot_t=b.dataset.k;edDraw()}};
+$('topC').onclick=e=>{const b=e.target.closest('button');if(b){draft.top_c=b.dataset.c;edDraw()}};
+$('botC').onclick=e=>{const b=e.target.closest('button');if(b){draft.bot_c=b.dataset.c;edDraw()}};
+const saveLook=async occs=>{const d={...draft,bot_t:draft.top_t==='dress'?'none':draft.bot_t};$('edMsg').textContent='Saving…';
+  try{for(const o of occs){await rpc('trip_set_look',{p_person:ed,p_occ:o,p_top_t:d.top_t,p_top_c:d.top_c,p_bot_t:d.bot_t,p_bot_c:d.bot_c});LOOKS[ed+'|'+o]={person:ed,occ:o,...d}}$('edModal').classList.remove('open');draw(true)}catch(e){$('edMsg').textContent='Could not save: '+e.message}};
+$('edSave').onclick=()=>saveLook([occ]);$('edAll').onclick=()=>saveLook(OCC.map(o=>o.k));$('edX').onclick=()=>$('edModal').classList.remove('open');
+$('lineup').onclick=async e=>{const b=e.target.closest('.mq');if(!b)return;if(!mine){const w=await askWho();if(!w)return}
+  if(b.dataset.k!==mine){$('crewMsg').textContent=`Only ${CREW.find(c=>c.k===b.dataset.k).n} can dress their mannequin.`;return}openEd(mine)};
+$('dressMe').onclick=async()=>{if(!mine){const w=await askWho();if(!w)return}openEd(mine)};
+/* --- face crop: drag + zoom inside a circle --- */
+const cv=$('cropC'),cx=cv.getContext('2d');let img=null,z=1,ox=0,oy=0,drag=null;
+const paint=()=>{if(!img)return;const S=cv.width,base=S/Math.min(img.width,img.height),s=base*z,w=img.width*s,h=img.height*s;
+  ox=Math.min(0,Math.max(S-w,ox));oy=Math.min(0,Math.max(S-h,oy));cx.clearRect(0,0,S,S);cx.drawImage(img,ox,oy,w,h)};
+const loadFace=file=>{if(!file)return;const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{img=im;z=1;$('cropZ').value=1;const S=cv.width,s=S/Math.min(im.width,im.height);ox=(S-im.width*s)/2;oy=(S-im.height*s)/2;$('crop').classList.add('on');paint();URL.revokeObjectURL(u)};im.onerror=()=>{$('edMsg').textContent='Could not read that photo. Try another.'};im.src=u};
+$('faceCam').onchange=e=>loadFace(e.target.files[0]);$('faceUp').onchange=e=>loadFace(e.target.files[0]);
+$('cropZ').oninput=e=>{const S=cv.width,c=S/2,nz=+e.target.value;ox=c-(c-ox)*nz/z;oy=c-(c-oy)*nz/z;z=nz;paint()};
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ox,oy};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const k=cv.width/cv.getBoundingClientRect().width;ox=drag.ox+(e.clientX-drag.x)*k;oy=drag.oy+(e.clientY-drag.y)*k;paint()});
+cv.addEventListener('pointerup',()=>drag=null);cv.addEventListener('pointercancel',()=>drag=null);
+$('faceSave').onclick=async()=>{if(!img)return;const o=document.createElement('canvas');o.width=o.height=300;o.getContext('2d').drawImage(cv,0,0,300,300);const data=o.toDataURL('image/jpeg',.82);
+  $('edMsg').textContent='Saving your face…';try{await rpc('trip_set_face',{p_person:ed,p_face:data});FACES[ed]=data;$('crop').classList.remove('on');$('edMsg').textContent='Face saved. Everyone will see it.';edDraw();draw(false)}catch(e){$('edMsg').textContent='Could not save the photo: '+e.message}};
+load();setInterval(()=>{if(!document.hidden&&!document.querySelector('.modal.open'))load()},15000);
 }
 </script>
 
