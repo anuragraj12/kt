@@ -1,0 +1,1 @@
+Face detection and selfie segmentation files from Google MediaPipe (@mediapipe/face_detection 0.4.1646425229, @mediapipe/selfie_segmentation 0.1.1675465747), Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
