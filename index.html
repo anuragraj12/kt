@@ -492,7 +492,7 @@ document.getElementById('cred').innerHTML=CR.map(c=>`<li><a href="${esc(c.page)}
 </style>
 <script>
 {
-const SUPA_URL='',SUPA_KEY='';
+const SUPA_URL='https://pputwvsbqvvwxmgepxgx.supabase.co',SUPA_KEY='sb_publishable_mi99LkV6ZbUl_I9F04d1TA_LdwB-hov';
 const live=!!(SUPA_URL&&SUPA_KEY);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -508,7 +508,7 @@ $('me').onclick=()=>{$('nmIn').value=me;$('nameModal').classList.add('open');set
 $('nmOk').onclick=()=>{const v=$('nmIn').value.trim().slice(0,40);if(!v){$('nmIn').focus();return}me=v;try{localStorage.setItem('kt-name',me)}catch(e){}drawMe();$('nameModal').classList.remove('open');if(pendingName){pendingName(me);pendingName=null}};
 $('nmIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('nmOk').click()});
 $('nmX').onclick=()=>{$('nameModal').classList.remove('open');pendingName=null};
-const api=(path,opt={})=>fetch(SUPA_URL+'/rest/v1/'+path,{...opt,headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY,'Content-Type':'application/json',Prefer:'return=representation',...(opt.headers||{})}}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.status===204?null:r.json()});
+const api=(path,opt={})=>fetch(SUPA_URL+'/rest/v1/'+path,{...opt,headers:{apikey:SUPA_KEY,'Content-Type':'application/json',Prefer:'return=representation',...(opt.headers||{})}}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.status===204?null:r.json()});
 let POSTS=[],PACK=[];
 const ago=t=>{const s=(Date.now()-new Date(t))/1000;return s<60?'just now':s<3600?Math.floor(s/60)+'m ago':s<86400?Math.floor(s/3600)+'h ago':Math.floor(s/86400)+'d ago'};
 /* --- per-card toolbar: notes, reactions, story --- */
