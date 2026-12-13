@@ -617,7 +617,7 @@ document.getElementById('cred').innerHTML=CR.map(c=>`<li><a href="${esc(c.page)}
 </style>
 <script>
 {
-const SUPA_URL='https://pputwvsbqvvwxmgepxgx.supabase.co',SUPA_KEY='sb_publishable_mi99LkV6ZbUl_I9F04d1TA_LdwB-hov';
+const SUPA_URL=/[?&]demo\b/.test(location.search)?'':'https://pputwvsbqvvwxmgepxgx.supabase.co',SUPA_KEY='sb_publishable_mi99LkV6ZbUl_I9F04d1TA_LdwB-hov';
 const live=!!(SUPA_URL&&SUPA_KEY);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -704,7 +704,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.m
 
 <script>
 {
-const SUPA_URL='https://pputwvsbqvvwxmgepxgx.supabase.co',SUPA_KEY='sb_publishable_mi99LkV6ZbUl_I9F04d1TA_LdwB-hov';
+const SUPA_URL=/[?&]demo\b/.test(location.search)?'':'https://pputwvsbqvvwxmgepxgx.supabase.co',SUPA_KEY='sb_publishable_mi99LkV6ZbUl_I9F04d1TA_LdwB-hov';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rpc=(fn,args)=>fetch(SUPA_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SUPA_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)}).then(async r=>{const j=await r.json().catch(()=>null);if(!r.ok){const e=new Error((j&&j.message)||('HTTP '+r.status));e.code=j&&j.code;throw e}return j});
@@ -738,7 +738,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')$('vView').classList.remove('
 
 <script>
 {
-const SUPA_URL='https://pputwvsbqvvwxmgepxgx.supabase.co',SUPA_KEY='sb_publishable_mi99LkV6ZbUl_I9F04d1TA_LdwB-hov';
+const SUPA_URL=/[?&]demo\b/.test(location.search)?'':'https://pputwvsbqvvwxmgepxgx.supabase.co',SUPA_KEY='sb_publishable_mi99LkV6ZbUl_I9F04d1TA_LdwB-hov';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const H={apikey:SUPA_KEY,'Content-Type':'application/json'};
