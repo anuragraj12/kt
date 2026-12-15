@@ -4,171 +4,618 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'">
-<title>AI travel blog: turn your trip photos into a story</title>
+<meta name="theme-color" content="#ffd21e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'">
+<title>tlog: turn your trip photos into a travel blog</title>
+<meta name="description" content="Add your trip photos. Get a short travel blog and slides ready for Instagram.">
+<meta property="og:title" content="Make your tlog">
+<meta property="og:description" content="Add your trip photos. Get a short travel blog and slides ready for Instagram.">
+<meta property="og:image" content="https://anuragraj12.github.io/kt/tlog-preview.jpg">
+<meta property="og:url" content="https://anuragraj12.github.io/kt/blog">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Khand;font-weight:700;font-display:swap;src:url(fonts/khand-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:Khand;font-weight:700;font-display:swap;src:url(fonts/khand-devanagari-700-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:Hind;font-weight:400;font-display:swap;src:url(fonts/hind-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:Hind;font-weight:400;font-display:swap;src:url(fonts/hind-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:Hind;font-weight:600;font-display:swap;src:url(fonts/hind-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:Hind;font-weight:600;font-display:swap;src:url(fonts/hind-devanagari-600-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC}
+</style>
 <style id="css">
+:root{--yellow:#ffd21e;--ink:#17150e;--blue:#1d4e9e;--sky:#d9e9f5;--line:#c4d3e0;--soft:#51606e;--red:#b92d1c}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4faf8;color:#10302f;-webkit-font-smoothing:antialiased}
-.wrap{width:min(720px,100%);margin:0 auto;padding:0 18px}
-.top{background:linear-gradient(165deg,#14284f,#7a3b73 55%,#f08456);color:#fff;padding:44px 0 36px}
-.top h1{font-size:clamp(30px,8vw,46px);line-height:1.08;margin-bottom:10px}
-.card{background:#fff;border:1px solid #d9e8e4;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 12px 30px -22px rgba(16,48,47,.5)}
-h2{font-size:21px;margin-bottom:10px;line-height:1.25}
-label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
-input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #c5dbd5;border-radius:12px;background:#fff;color:inherit}
-input[type=checkbox]{width:auto;margin-right:8px}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
-button,.pick{font:600 16px system-ui,sans-serif;border:0;border-radius:999px;padding:13px 20px;background:#0e5d63;color:#fff;cursor:pointer;text-align:center;display:block;width:100%}
-button.hot{background:#ff7a3d}button.ghost{background:#e6f1ee;color:#0e5d63}
-button:disabled{opacity:.6}
-button.sm{width:auto;padding:6px 12px;font-size:14px}
-.ph{display:grid;grid-template-columns:86px 1fr;gap:12px;margin-top:14px}
-.ph img{width:86px;height:86px;object-fit:cover;border-radius:12px}
-.ph textarea{height:52px;resize:vertical;margin-bottom:6px}
-.note{font-size:14px;color:#56716e;margin-top:8px}
-.msg{margin:10px 0;font-weight:600;color:#b3431b}
-#out .story{padding-bottom:10px}
-.story h1{font-size:clamp(28px,7vw,42px);line-height:1.1;margin:24px 0 10px}
-.story h2{margin:28px 0 8px}
-.story p{white-space:pre-line;margin-bottom:12px}
-.story img{display:block;width:100%;border-radius:16px;margin:12px 0 4px}
-.story figcaption{font-size:14px;color:#56716e;margin-bottom:12px}
-[contenteditable]:focus{outline:2px dashed #ff7a3d;outline-offset:4px;border-radius:4px}
+body{font:17px/1.55 Hind,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{width:min(680px,100%);margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:Khand,"Arial Narrow",system-ui,sans-serif;font-weight:700;line-height:1.02}
+.story h1{font-size:clamp(40px,12vw,68px);margin:22px 0 8px}
+.story .hook{font-size:20px;line-height:1.4;margin-bottom:20px}
+.story h2{font-size:31px;margin:30px 0 4px}
+.story .where{color:var(--blue);font-weight:600;font-size:16px;margin-bottom:6px}
+.story p{white-space:pre-line;margin-bottom:10px}
+.story img{display:block;width:100%;border-radius:6px;margin:12px 0 8px}
+.award{background:var(--yellow);border-radius:6px;padding:12px 14px;margin:8px 0}
+.award b{display:block;font:700 25px/1.1 Khand,"Arial Narrow",system-ui,sans-serif}
 [hidden]{display:none!important}
-@media print{.no-print,.top{display:none!important}body{background:#fff}.story img{max-height:80vh;object-fit:contain}}
+</style>
+<style>
+.top{background:var(--sky);padding:30px 0 0;overflow:hidden}
+.board{position:relative;width:min(340px,86%);margin:0 auto 46px;background:var(--yellow);border:5px solid var(--ink);border-radius:8px;text-align:center;padding:12px 16px 12px}
+.board::before,.board::after{content:"";position:absolute;top:calc(100% + 5px);width:13px;height:60px;background:var(--ink)}
+.board::before{left:16%}.board::after{right:16%}
+.board h1{font-size:92px;line-height:.82;padding-top:8px}
+.board p{font-weight:600;font-size:17px}
+.track{height:10px;background:var(--blue);position:relative}
+.lead{padding:20px 0 4px;font-size:19px;text-align:center}
+.step{position:relative;border-left:6px solid var(--blue);margin-left:9px;padding:0 0 34px 24px}
+.step:last-child{border-color:transparent}
+.step::before{content:"";position:absolute;left:-15px;top:1px;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--blue)}
+.step>h2,.panel>h2{font-size:29px;margin-bottom:8px}
+label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:inherit}
+input[type=checkbox]{width:auto;margin-right:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:132px}
+button,.pick{font:600 17px/1.2 Hind,system-ui,sans-serif;border:0;border-radius:8px;padding:15px 18px 13px;background:var(--blue);color:#fff;cursor:pointer;text-align:center;display:block;width:100%}
+button.hot,.pick{background:var(--yellow);color:var(--ink)}
+button.ghost{background:var(--sky);color:#143a78}
+button:disabled{opacity:.55;cursor:default}
+button.sm{width:auto;padding:9px 12px 7px;font-size:15px}
+button.bare{background:none;color:#143a78;text-decoration:underline;padding:10px}
+:focus-visible,#files:focus-visible+*,.pick:focus-within{outline:3px solid var(--blue);outline-offset:3px}
+.note{font-size:15px;line-height:1.45;color:var(--soft);margin-top:8px}
+.msg{margin:10px 0;font-weight:600;color:var(--red)}.msg:empty{display:none}
+.busy{display:flex;align-items:center;gap:10px;font-weight:600;margin:14px 0 6px}
+.busy::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--blue);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.bar{height:8px;border-radius:4px;background:var(--sky);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .25s}
+.ph{display:grid;grid-template-columns:92px 1fr;gap:12px;margin-top:16px}
+.ph .pic{width:92px;height:116px;border-radius:6px;background:var(--sky);display:grid;place-items:center;overflow:hidden;font-size:13px;color:var(--soft);text-align:center}
+.ph .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .pic.load{animation:pulse 1s ease-in-out infinite alternate}@keyframes pulse{to{background:#b9d3e8}}
+.ph textarea{height:50px;resize:vertical;display:block}.ph input{margin-top:6px}.ph .acts{margin-top:6px}
+.ph .when{font-size:13px;line-height:1.3;color:var(--soft);margin-top:5px;text-align:center}
+.ph .acts{display:flex;gap:6px}
+.who{background:var(--yellow);border-radius:8px;padding:16px;margin-top:18px}
+.who .ask{display:flex;gap:14px;align-items:center}.who canvas{width:104px;height:104px;border-radius:50%;background:#fff;flex:none}
+.who h3{font-size:30px}.who .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.who .chips:empty{display:none}
+.who .add{display:flex;gap:8px;margin-top:12px}.who .add button{width:auto;background:var(--ink)}
+.who input{border-color:var(--ink)}.who .note,.who .bare{color:var(--ink)}.who .chips button{background:#fff;color:var(--ink);min-height:44px}
+.tabs{display:flex;gap:6px;background:var(--sky);padding:5px;border-radius:10px;margin:20px 0}
+.tabs button{background:none;color:var(--ink);padding:11px 8px 9px}.tabs button[aria-pressed=true]{background:#fff;box-shadow:0 0 0 1.5px var(--blue)}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px;scroll-padding:18px}
+.strip img{flex:none;width:min(74vw,330px);height:auto;scroll-snap-align:start;display:block;background:#fff}
+.strip.story-size img{width:min(58vw,250px);margin-right:10px}
+.panel{margin:26px 0}.panel button{margin-top:10px}
+#cap{height:190px;line-height:1.4}
+[contenteditable]{border-radius:4px}[contenteditable]:focus{outline:2px dashed var(--blue);outline-offset:4px}
+.x{float:right;margin:-4px -6px 0 8px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:3s!important;transition:none!important}}
+@media print{.no-print,.top,.lead{display:none!important}#blogView{display:block!important}.story img{max-height:80vh;object-fit:contain}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><h1>AI travel blog</h1><p>Add your trip photos and a few words. Get a story you can keep and share.</p></div></header>
+<header class="top"><div class="board"><h1>tlog</h1><p>AI travel blog</p></div><div class="track"></div></header>
 <main class="wrap">
 <div id="form" class="no-print">
-  <section class="card">
-    <h2>1. Your trip</h2>
-    <label for="name">Trip name</label><input id="name" maxlength="80" placeholder="Four of us in Kerala">
+  <p class="lead">Add your trip photos. Get a short blog and slides ready for Instagram.</p><br>
+  <section class="step">
+    <h2>Your trip</h2>
+    <label for="name">Trip name</label><input id="name" maxlength="60" placeholder="Four of us in Kerala">
+    <label for="me">Your name</label><input id="me" maxlength="24" autocomplete="given-name" placeholder="The blog is written as you">
     <div class="row">
-      <div><label for="tone">Style</label><select id="tone"><option>Warm and personal</option><option>Funny</option><option>Short and crisp</option><option>Travel guide</option></select></div>
+      <div><label for="tone">Style</label><select id="tone"></select></div>
       <div><label for="lang">Language</label><select id="lang"><option>English</option><option>Hindi</option><option>Hinglish</option></select></div>
+      <div><label for="len">Length</label><select id="len"><option value="short">Quick read</option><option value="long">Longer story</option></select></div>
     </div>
   </section>
-  <section class="card">
-    <h2>2. Photos and notes</h2>
-    <label class="pick" for="files">+ Add up to 12 photos</label><input id="files" type="file" accept="image/*" multiple hidden>
+  <section class="step">
+    <h2>Photos</h2>
+    <label class="pick" for="files" id="pick">Add up to 12 photos</label><input id="files" type="file" accept="image/*" multiple style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
+    <div id="load" role="status" hidden><p class="busy" id="loadText"></p><div class="bar"><i id="loadBar"></i></div></div>
+    <p class="msg" id="photoMsg" role="alert"></p>
+    <div class="who" id="who" hidden>
+      <div class="ask"><canvas id="face" width="208" height="208" role="img" aria-label="A face from your photos"></canvas><div><h3 id="whoQ">Who's this?</h3><p id="left"></p></div></div>
+      <div class="chips" id="chips"></div>
+      <div class="add" id="whoAdd"><input id="who-name" maxlength="24" autocomplete="off" aria-label="Their name" placeholder="Type a name"><button id="who-add" type="button">Add</button></div>
+      <div class="row"><button class="bare" id="who-skip" type="button">Skip</button><button class="bare" id="who-stop" type="button">Skip everyone</button></div>
+      <p class="note">Faces are matched on your phone and forgotten when you close this page. Names go to Google only if you write with AI. Wrong match? Fix the names under the photo.</p>
+    </div>
+    <p class="busy" id="scan" role="status" hidden></p>
+    <p class="note" id="placeNote" hidden></p>
     <div id="list"></div>
   </section>
-  <section class="card">
-    <h2>3. Write it</h2>
+  <section class="step">
+    <h2>Make it sound like you</h2>
+    <p class="note" style="margin:0">Both are optional, and they make the biggest difference.</p>
+    <label for="mess">What went wrong, or the joke only your group gets?</label><textarea id="mess" rows="3" maxlength="600" placeholder="We missed the 6 am train because of one person's hair"></textarea>
+    <label for="sample">Paste a caption or message you wrote</label><textarea id="sample" rows="3" maxlength="1500" placeholder="The blog will copy how you write, not what it says"></textarea>
+  </section>
+  <section class="step">
+    <h2>Write it</h2>
     <label for="key">Your Gemini API key</label><input id="key" type="password" autocomplete="off" placeholder="Paste your key">
     <label><input id="keep" type="checkbox">Remember the key on this device</label>
-    <p class="note">Get a key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> (18+). Your photos and notes go from your phone straight to Google. On the free tier Google may use them to improve its products and people may review them, so skip tickets, IDs and anything private.</p>
-    <p class="msg" id="msg" role="status"></p>
-    <button class="hot" id="ai">Write my blog with AI</button>
-    <p class="note" style="text-align:center">or</p>
-    <button class="ghost" id="plain">Make it from my notes only (no key, nothing sent)</button>
+    <p class="note">Get a key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> (18+). Your photos, names, notes, and the times and places shown go from your phone straight to Google. On the free tier Google may use them to improve its products and people may review them, so skip tickets, IDs and anything private.</p>
+    <p class="msg" id="msg" role="alert"></p>
+    <p class="busy" id="writing" role="status" hidden></p>
+    <br><button class="hot" id="ai">Write my tlog with AI</button>
+    <p class="note" style="text-align:center;margin:8px 0">or</p>
+    <button class="ghost" id="plain">Use my notes only (no key, nothing sent)</button>
   </section>
 </div>
 <div id="out" hidden>
-  <article class="story" id="story"></article>
-  <div class="card no-print">
-    <p class="note" style="margin:0 0 10px">Tap any text to change it. AI can get details wrong, so read it once.</p>
-    <button id="save">Download the blog</button><p></p>
-    <button class="ghost" id="print">Print or save as PDF</button><p></p>
-    <button class="ghost" id="back">Back to photos</button>
+  <div class="tabs no-print" role="group" aria-label="View"><button id="tSlides" aria-pressed="true">Slides</button><button id="tStory" aria-pressed="false">Story</button><button id="tBlog" aria-pressed="false">Blog</button></div>
+  <div id="shareView" class="no-print">
+    <p class="busy" id="drawing" role="status">Making your slides</p>
+    <div class="strip" id="strip" tabindex="0" aria-label="Your slides, scroll sideways"></div>
+    <p class="note" id="hint"></p>
+    <div class="panel">
+      <button class="hot" id="share" disabled>Share to Instagram</button>
+      <p class="note" id="shareHelp"></p>
+      <button class="ghost" id="dl" disabled>Download the pictures</button>
+    </div>
+    <div class="panel" id="capBox">
+      <h2>Caption</h2>
+      <textarea id="cap" aria-label="Instagram caption"></textarea>
+      <button class="ghost" id="copyCap">Copy caption</button>
+    </div>
+    <div class="panel" id="linkBox">
+      <h2>Try yours link</h2>
+      <p>In your Instagram story, tap the sticker icon, choose Link and paste this. Put it over the white box so friends can tap it.</p>
+      <button class="ghost" id="copyLink">Copy link</button>
+    </div>
   </div>
+  <div id="blogView" hidden>
+    <p class="note no-print">Tap any text to change it. The slides update too. AI can get details wrong, so read it once.</p>
+    <article class="story" id="story"></article>
+    <div class="panel no-print"><button class="ghost" id="addAward">Add an award</button><button id="save">Download the blog</button><button class="ghost" id="print">Print or save as PDF</button></div>
+  </div>
+  <div class="panel no-print" id="again"><h2>Not your mood?</h2><label for="tone2">Try another style</label><select id="tone2"></select><button class="ghost" id="rewrite">Rewrite it</button><p class="note">This replaces the words, including your edits.</p><p class="busy" id="writing2" role="status" hidden></p><p class="msg" id="msg2" role="alert"></p></div>
+  <button class="bare no-print" id="back">Back to photos</button><p class="note no-print" style="text-align:center;margin-bottom:20px">Place names from <a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">GeoNames</a></p>
 </div>
 </main>
 <script>
 (()=>{
+const URL_FULL='https://anuragraj12.github.io/kt/blog',URL_SHOW='anuragraj12.github.io/kt/blog';
 const MODELS=['gemini-3.8-flash','gemini-3.5-flash-lite'];
+const MAX=12;
+const STYLES={
+  'Travel blogger':'A personal travel blog people actually follow: first person, opinionated, chatty, a bit untidy. Says what was good and what was not worth it.',
+  'Main character':'Present tense, like the opening of a film where the travellers are the leads. Confident, a little dramatic, self-aware.',
+  'Roast us':'A best friend lovingly roasting the group for what they did. Tease choices and habits, never looks, body, religion or background.',
+  'Movie trailer':'Trailer voice-over. Very short, punchy lines. Build tension out of ordinary moments, then deflate it.',
+  'Family WhatsApp':'An excited Indian aunty or uncle reporting the trip to the family WhatsApp group. Affectionate, over-proud, oddly specific advice. At most one emoji per section.',
+  'Letter to future us':'A short letter to the same people ten years from now. Tender and plain, never syrupy.',
+  'Warm and simple':'Like telling a close friend over chai. Honest, small details, no drama.',
+  'Useful guide':'For a friend going next month. Practical and opinionated, based only on the notes and photos.'
+};
+const AWARDS=['Most likely to miss the train','Took 400 photos, sent none','Official snack manager','Slept through the best view','Said "five minutes", meant fifty','Human Google Maps','Packed for three weeks','First to ask "khana kab hai?"','Best unplanned pose','Will plan the next trip, apparently'];
 const $=id=>document.getElementById(id);
-let photos=[];
-const el=(tag,text,edit)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(edit)e.contentEditable='true';return e};
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const pause=()=>new Promise(r=>setTimeout(r,30));
+let photos=[],blog=null,busy=0;
+for(const id of ['tone','tone2'])for(const s in STYLES)$(id).append(el('option',s));
 try{const k=localStorage.getItem('blog-gemini-key');if(k){$('key').value=k;$('keep').checked=true}}catch(e){}
-$('keep').addEventListener('change',()=>{if(!$('keep').checked)try{localStorage.removeItem('blog-gemini-key')}catch(e){}});
+$('keep').onchange=()=>{if(!$('keep').checked)try{localStorage.removeItem('blog-gemini-key')}catch(e){}};
 
+/* ---------- photos ---------- */
 /* redrawing on a canvas shrinks the photo and drops its location data */
-async function shrink(file,max){
+function scaled(src,w,h,max){
+  const k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');
+  c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c;
+}
+const script=src=>new Promise((res,rej)=>{const s=el('script');s.src=src;s.onload=res;s.onerror=()=>rej(Error(src));document.head.append(s)});
+let exif=null,places=null;
+/* when and where, from the photo's own details; the place is looked up in a list on this site, so no location leaves the phone */
+async function readDetails(file){
+  try{await (exif||(exif=script('face/exifr.js')));const d=await exifr.parse(file,{tiff:true,exif:true,gps:true})||{};
+    const t=d.DateTimeOriginal||d.CreateDate,ok=t instanceof Date&&!isNaN(t)&&t.getFullYear()>1990;
+    const geo=Number.isFinite(d.latitude)&&Number.isFinite(d.longitude)&&(d.latitude||d.longitude);
+    return {taken:ok?t:null,lat:geo?d.latitude:null,lng:geo?d.longitude:null};
+  }catch(e){return {taken:null,lat:null,lng:null}}
+}
+async function placeName(lat,lng){
+  try{const rows=await (places||(places=fetch('places.txt').then(r=>r.ok?r.text():Promise.reject()).then(t=>t.split('\n'))));
+    const k=Math.cos(lat*Math.PI/180);let best=null,min=30;
+    for(const r of rows){const c=r.split('|'),y=(c[2]-lat)*111;if(y>min||y<-min)continue;const x=(c[3]-lng)*111*k,d=Math.hypot(x,y);if(d<min){min=d;best=c[0]}}
+    return best||'';
+  }catch(e){places=null;return ''}
+}
+const day=t=>t.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const clock=t=>t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).toLowerCase();
+async function readPhoto(p,file){
   const url=URL.createObjectURL(file);
   try{const img=new Image();img.src=url;await img.decode();
-    const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
-    const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
-    c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82);
+    const c=scaled(img,img.naturalWidth,img.naturalHeight,1600);
+    p.w=c.width;p.h=c.height;p.big=c.toDataURL('image/jpeg',.84);
+    const s=scaled(c,c.width,c.height,768);p.small=s.toDataURL('image/jpeg',.8);
+    c.width=s.width=0;p.ready=true;
   }finally{URL.revokeObjectURL(url)}
 }
-$('files').addEventListener('change',async e=>{
-  const files=[...e.target.files].sort((a,b)=>a.lastModified-b.lastModified);e.target.value='';
-  $('msg').textContent='';let bad=0;
-  for(const f of files){if(photos.length>=12){$('msg').textContent='12 photos is the limit.';break}
-    try{photos.push({big:await shrink(f,1280),small:await shrink(f,768),note:''})}catch(err){bad++}}
-  if(bad)$('msg').textContent=bad+' photo(s) could not be opened. Try JPG or PNG.';
-  list();
-});
-function list(){
-  const box=$('list');box.textContent='';
-  photos.forEach((p,i)=>{
-    const row=el('div');row.className='ph';const img=el('img');img.src=p.big;img.alt='Photo '+(i+1);
-    const side=el('div'),note=el('textarea');note.placeholder='What happened here?';note.maxLength=300;note.value=p.note;note.oninput=()=>p.note=note.value;
-    note.setAttribute('aria-label','Note for photo '+(i+1));
-    const up=el('button','Move up'),del=el('button','Remove');up.type=del.type='button';up.className=del.className='ghost sm';up.disabled=!i;
-    up.onclick=()=>{[photos[i-1],photos[i]]=[photos[i],photos[i-1]];list()};del.onclick=()=>{photos.splice(i,1);list()};
-    side.append(note,up,' ',del);row.append(img,side);box.append(row);
-  });
+/* phones can take a while to hand over photos after the picker closes, so say so straight away */
+$('files').onclick=()=>{$('photoMsg').textContent='';if(!busy){$('load').hidden=false;$('loadText').textContent='Waiting for your phone to hand over the photos';$('loadBar').style.width='0'}};
+$('files').addEventListener('cancel',()=>{if(!busy)$('load').hidden=true});
+$('files').onchange=async e=>{
+  let files=[...e.target.files];e.target.value='';
+  const room=MAX-photos.length;let note='';
+  if(files.length>room){note=MAX+' photos is the limit, so '+(files.length-room)+' were left out.';files=files.slice(0,room)}
+  if(!files.length){$('photoMsg').textContent=note;if(!busy)$('load').hidden=true;return}
+  busy++;lock();$('load').hidden=false;
+  $('loadText').textContent='Checking when and where they were taken';$('loadBar').style.width='0';
+  const batch=(await Promise.all(files.map(async f=>({file:f,note:'',people:'',place:'',faces:[],ready:false,...await readDetails(f)}))))
+    .sort((a,b)=>(a.taken||a.file.lastModified)-(b.taken||b.file.lastModified));
+  batch.forEach(p=>{photos.push(p);makeRow(p)});order();
+  let done=0,bad=0;
+  for(const p of batch){
+    $('loadText').textContent='Getting photo '+(done+1)+' of '+batch.length+' ready';await pause();
+    try{await readPhoto(p,p.file);p.file=null;paint(p);if(p.lat!=null){const n=await placeName(p.lat,p.lng);if(n&&!p.place)p.place=p.where.value=n}}catch(err){bad++;drop(p)}
+    $('loadBar').style.width=(++done/batch.length*100)+'%';
+  }
+  if(bad)note+=(note?' ':'')+bad+(bad>1?' photos':' photo')+' could not be opened. Try JPG or PNG.';
+  $('photoMsg').textContent=note;busy--;lock();
+  if(!busy){$('load').hidden=true}
+  const blank=photos.length&&photos.every(p=>p.lat==null&&!p.place);$('placeNote').hidden=!blank;
+  $('placeNote').textContent='Your phone did not share where these were taken. Type a place under a photo, or on iPhone tap Options in the photo picker and turn on Location.';
+  findFaces(batch);
+};
+function lock(){for(const id of ['ai','plain'])$(id).disabled=busy>0}
+function makeRow(p){
+  const row=el('div',null,'ph'),side=el('div'),left=el('div'),acts=el('div',null,'acts');
+  p.pic=el('div','Loading','pic load');
+  const note=el('textarea');note.placeholder='What happened here?';note.maxLength=300;note.oninput=()=>p.note=note.value;note.setAttribute('aria-label','What happened in this photo');
+  p.who=el('input');p.who.placeholder="Who's here? Garima, Aniket";p.who.maxLength=120;p.who.oninput=()=>p.people=p.who.value;p.who.setAttribute('aria-label',"Who is in this photo");
+  p.where=el('input');p.where.placeholder='Where?';p.where.maxLength=60;p.where.oninput=()=>p.place=p.where.value;p.where.setAttribute('aria-label','Where was this photo taken');
+  left.append(p.pic);if(p.taken)left.append(el('p',day(p.taken)+', '+clock(p.taken),'when'));
+  p.up=el('button','Move up','ghost sm');const del=el('button','Remove','ghost sm');p.up.type=del.type='button';
+  p.up.onclick=()=>{const i=photos.indexOf(p);if(i>0){[photos[i-1],photos[i]]=[photos[i],photos[i-1]];order()}};
+  del.onclick=()=>drop(p);
+  acts.append(p.up,del);side.append(note,p.who,p.where,acts);row.append(left,side);p.row=row;
 }
+function paint(p){const img=el('img');img.src=p.big;img.alt='Your photo';p.pic.className='pic';p.pic.replaceChildren(img)}
+function order(){photos.forEach((p,i)=>{p.up.disabled=!i;if($('list').children[i]!==p.row)$('list').insertBefore(p.row,$('list').children[i]||null)})}
+function drop(p){photos=photos.filter(x=>x!==p);p.row.remove();for(const x of groups)x.faces=x.faces.filter(f=>f.p!==p);groups=groups.filter(x=>x.faces.length);order();nextFace()}
 
-async function ask(key){
-  const prompt='Write a travel blog about the trip "'+($('name').value.trim()||'Our trip')+'". Style: '+$('tone').value+'. Language: '+$('lang').value+
-    '. Use only what the notes say and what is clearly visible in the photos. Do not invent names, places, prices or events. Do not identify people from their faces. '+
-    'Reply with JSON only: {"title":string,"intro":string,"sections":[{"heading":string,"text":string,"photos":[photo numbers]}],"outro":string}. Use every photo once.';
-  const parts=[{text:prompt}];
-  photos.forEach((p,i)=>{parts.push({text:'Photo '+(i+1)+'. Note: '+(p.note.trim()||'(none)')});parts.push({inline_data:{mime_type:'image/jpeg',data:p.small.split(',')[1]}})});
+/* ---------- people: matched on the phone, named once by the person, never saved ---------- */
+let groups=[],current=null,faceRun=Promise.resolve(),engine=null;
+const SAME=.55,MAYBE=.65;
+const getEngine=()=>engine||(engine=(async()=>{
+  await script('face/face-api.js');const f=faceapi;
+  try{await f.tf.setBackend('webgl');await f.tf.ready()}catch(e){await f.tf.setBackend('cpu');await f.tf.ready()}
+  await Promise.all([f.nets.ssdMobilenetv1,f.nets.faceLandmark68Net,f.nets.faceRecognitionNet].map(n=>n.loadFromUri('face')));
+  return c=>f.detectAllFaces(c,new f.SsdMobilenetv1Options({minConfidence:.5,maxResults:20})).withFaceLandmarks().withFaceDescriptors();
+})().catch(e=>{engine=null;throw e}));
+const overlap=(a,b)=>{const w=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),h=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);return w>0&&h>0?w*h/Math.min(a.w*a.h,b.w*b.h):0};
+async function facesIn(p,find){
+  const img=new Image();img.src=p.big;await img.decode();const all=[];
+  /* whole photo, then four overlapping parts so smaller faces in group shots are found */
+  for(const [x,y,w,h] of [[0,0,1,1],[0,0,.6,.6],[.4,0,.6,.6],[0,.4,.6,.6],[.4,.4,.6,.6]]){
+    const c=document.createElement('canvas');c.width=Math.round(p.w*w);c.height=Math.round(p.h*h);
+    c.getContext('2d').drawImage(img,p.w*x,p.h*y,c.width,c.height,0,0,c.width,c.height);
+    for(const d of await find(c)){const b=d.detection.box,e=4;
+      const cut=(x>0&&b.x<e)||(y>0&&b.y<e)||(x+w<.99&&b.x+b.width>c.width-e)||(y+h<.99&&b.y+b.height>c.height-e);
+      if(!cut)all.push({p,d:d.descriptor,x:x+b.x/p.w,y:y+b.y/p.h,w:b.width/p.w,h:b.height/p.h})}
+    c.width=0;await pause();
+    if(w===1&&all.some(f=>f.w*f.h>.04))break; /* a close-up: no need to hunt for small faces */
+  }
+  const keep=[];for(const f of all)if(f.w*p.w>38&&!keep.some(g=>overlap(f,g)>.4))keep.push(f);
+  return keep.sort((a,b)=>b.w*b.h-a.w*a.h).slice(0,8);
+}
+const far=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=(a[i]-b[i])**2;return Math.sqrt(s)};
+/* average distance between two sets of faces; two faces in one photo are never the same person */
+function gap(a,b){
+  if(a.name&&b.name&&a.name!==b.name)return 9;
+  let s=0;for(const f of a.faces)for(const g of b.faces){if(f.p===g.p)return 9;s+=far(f.d,g.d)}return s/(a.faces.length*b.faces.length);
+}
+function match(){
+  for(;;){let best=SAME,pair=null;
+    for(let i=0;i<groups.length;i++)for(let j=i+1;j<groups.length;j++){const d=gap(groups[i],groups[j]);if(d<best){best=d;pair=[i,j]}}
+    if(!pair)break;const [a,b]=pair.map(i=>groups[i]);
+    a.faces.push(...b.faces);a.name=a.name||b.name;a.skip=a.skip||b.skip;a.not=[...a.not,...b.not];groups.splice(pair[1],1);
+  }
+  groups.filter(x=>x.name).forEach(tagGroup);
+}
+function findFaces(batch){faceRun=faceRun.then(async()=>{
+  const say=t=>{$('scan').hidden=!t;$('scan').textContent=t||''};
+  try{if(!photos.length)return;
+    say('Getting ready to spot people. The first time takes longer');const find=await getEngine();
+    for(const [i,p] of batch.entries()){
+      if(!photos.includes(p))continue;say('Looking for people in photo '+(i+1)+' of '+batch.length);await pause();
+      const faces=await facesIn(p,find);if(!photos.includes(p))continue;
+      p.faces=faces;faces.forEach(f=>groups.push({faces:[f],name:'',skip:false,not:[]}));
+    }
+    match();nextFace();
+  }catch(e){$('placeNote').hidden=false;$('placeNote').textContent='People could not be spotted on this device. You can type names under each photo.'}
+  finally{say('')}
+})}
+const split=t=>t.split(',').map(s=>s.trim()).filter(Boolean);
+const names=()=>[...new Set(photos.flatMap(p=>split(p.people)))];
+const size=f=>f.w*f.h*f.p.w*f.p.h;
+function tagGroup(x){for(const f of x.faces){if(f.name===x.name)continue;f.name=x.name;const l=split(f.p.people);if(!l.includes(x.name))l.push(x.name);f.p.people=f.p.who.value=l.join(', ')}}
+/* people in the most photos first; tiny one-off faces are probably strangers */
+const waiting=()=>groups.filter(x=>!x.name&&!x.skip&&(x.faces.length>1||Math.max(...x.faces.map(f=>f.w*f.p.w))>70)).sort((a,b)=>b.faces.length-a.faces.length||Math.max(...b.faces.map(size))-Math.max(...a.faces.map(size)));
+let guess='',shown=0;
+async function nextFace(){
+  const list=waiting(),me=++shown;current=list[0]||null;$('who').hidden=!current;if(!current)return;
+  const near=groups.filter(x=>x.name&&!current.not.includes(x.name)).map(x=>({n:x.name,d:gap(x,current)})).sort((a,b)=>a.d-b.d)[0];
+  guess=near&&near.d<MAYBE?near.n:'';
+  $('whoQ').textContent=guess?'Is this '+guess+' too?':"Who's this?";const c=current.faces.length;
+  $('left').textContent='In '+c+(c>1?' photos':' photo')+(list.length>1?', '+(list.length-1)+' more to name':'');
+  $('who-name').value='';$('whoAdd').hidden=!!guess;
+  const chip=(t,fn)=>{const b=el('button',t,'sm');b.type='button';b.onclick=fn;return b};
+  if(guess)$('chips').replaceChildren(chip('Yes, '+guess,()=>nameFace(guess)),chip('No, someone else',()=>{current.not.push(guess);nextFace()}));
+  else{const used=new Set(groups.filter(x=>x.name&&gap({faces:x.faces},current)===9).map(x=>x.name)),mine=$('me').value.trim();
+    $('chips').replaceChildren(...[...new Set([mine,...names()])].filter(n=>n&&!used.has(n)).map(n=>chip(n===mine?n+' (me)':n,()=>nameFace(n))))}
+  const f=current.faces.slice().sort((a,b)=>size(b)-size(a))[0],p=f.p,img=new Image();img.src=p.big;await img.decode();if(me!==shown)return;
+  const cx=(f.x+f.w/2)*p.w,cy=(f.y+f.h/2)*p.h,r=Math.max(f.w*p.w,f.h*p.h)*.8,g=$('face').getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,208,208);g.drawImage(img,cx-r,cy-r,2*r,2*r,0,0,208,208);
+}
+function nameFace(n){
+  n=n.trim().replace(/,/g,' ');if(!n||!current)return;
+  n=names().find(x=>x.toLowerCase()===n.toLowerCase())||n;current.name=n;tagGroup(current);
+  const same=groups.find(x=>x!==current&&x.name===n);if(same){same.faces.push(...current.faces);groups=groups.filter(x=>x!==current)}
+  match();nextFace();
+}
+$('who-add').onclick=()=>nameFace($('who-name').value);
+$('who-name').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();nameFace(e.target.value)}};
+$('who-skip').onclick=()=>{if(current)current.skip=true;nextFace()};
+$('who-stop').onclick=()=>{groups.forEach(x=>{if(!x.name)x.skip=true});nextFace()};
+
+/* ---------- writing ---------- */
+function peopleLine(p){
+  const list=p.people.split(',').map(s=>s.trim()).filter(Boolean);
+  return list.map(n=>{const f=p.faces.find(f=>f.name===n);if(!f)return n;const c=f.x+f.w/2;return n+' ('+(c<.38?'left':c>.62?'right':'middle')+')'}).join(', ');
+}
+/* phrases that make writing read as machine-made; any hit sends the draft back for one edit */
+const TELLS=[/[\u2014]|\s\u2013\s/,/\b(unforgettable|breathtaking|picturesque|picture-perfect|hidden gem|paradise|nestled|bustling|vibrant|serene|tapestry|testament|bucket list|must-visit|soul|magical?|whisper(ed|s|ing)?|memories|wanderlust|good vibes|vibes|adventure awaits|golden hour)\b/i,
+  /\bnot (just|only|merely)\b/i,/\b(isn't|wasn't|aren't|weren't) (just|about)\b/i,/\b(somehow|little did we know|the kind of|and honestly\?|here's the thing|there's something about|time (stood|stops?|slowed))\b/i,
+  /(^|[.!?] )(\S+ ){0,2}\S+[.!] (\S+ ){0,2}\S+[.!] (\S+ ){0,2}\S+[.!]/,/\b(no \w+, no \w+|one \w+, (one|two|zero) \w+, (one|zero|no) \w+)\b/i];
+function tells(b){
+  const out=[],all=[b.title,b.hook,...(b.sections||[]).flatMap(s=>[s.heading,s.text])].map(str).filter(Boolean);
+  for(const t of all)for(const r of TELLS){const m=t.match(r);if(m){out.push('"'+m[0].trim().slice(0,60)+'" in: '+t.slice(0,90));break}}
+  const ends=(b.sections||[]).filter(s=>{const l=str(s.text).split(/[.!?]+\s*/).filter(Boolean);return l.length>1&&l[l.length-1].split(/\s+/).length<=4}).length;
+  if(ends>1)out.push('Several sections end on a short punchline. Keep at most one.');
+  return out;
+}
+function photoLine(p,i){
+  const t=p.taken,first=photos.filter(x=>x.taken).map(x=>+x.taken).sort((a,b)=>a-b)[0];
+  const d0=t&&new Date(first),n=t?Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(d0.getFullYear(),d0.getMonth(),d0.getDate()))/864e5)+1:0;
+  return 'Photo '+(i+1)+'. Taken: '+(t?t.toLocaleDateString('en-GB',{weekday:'long'})+' '+day(t)+', '+clock(t)+' (day '+n+' of the photos)':'unknown')+'. Place: '+(p.place.trim()||'unknown')+'. People: '+(peopleLine(p)||'not named')+'. Note: '+(p.note.trim()||'none');
+}
+async function call(key,parts){
   let last;
   for(const model of MODELS){
-    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{method:'POST',
+    const stop=new AbortController(),t=setTimeout(()=>stop.abort(),120000);let r,j;
+    try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{method:'POST',signal:stop.signal,
       headers:{'Content-Type':'application/json','x-goog-api-key':key},
       body:JSON.stringify({contents:[{parts}],generationConfig:{responseMimeType:'application/json'}})});
-    const j=await r.json().catch(()=>({}));
-    if(r.ok){const t=(j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('');return JSON.parse(t)}
+      j=await r.json().catch(()=>({}));
+    }catch(e){throw new Error(stop.signal.aborted?'Google took too long. Try again.':'no connection to Google. Check your internet.')}
+    finally{clearTimeout(t)}
+    if(r.ok){const text=(j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('').replace(/^\s*```(json)?|```\s*$/g,'');
+      try{return JSON.parse(text)}catch(e){last='Google sent back something unreadable. Try again.';continue}}
     last=j.error?.message||('Google returned error '+r.status);
     if(![404,429,500,503].includes(r.status))break;
   }
   throw new Error(last);
 }
-function plain(){
-  return {title:$('name').value.trim()||'Our trip',intro:'',outro:'',
-    sections:photos.map((p,i)=>({heading:'',text:p.note.trim(),photos:[i+1]}))};
+async function ask(key,tone,status){
+  const long=$('len').value==='long',n=photos.length,me=$('me').value.trim(),lang=$('lang').value,mess=$('mess').value.trim(),sample=$('sample').value.trim();
+  const shape='{"title":string,"hook":string,"sections":[{"heading":string,"text":string,"photos":[photo numbers]}],"awards":[{"title":string,"who":string}]}';
+  const prompt=`Write a real person's travel blog post about the trip "${$('name').value.trim()||'Our trip'}".
+The writer is ${me||'one of the group'}. Write as "I" and "we".${me?' Never mention '+me+' in the third person.':''}
+Language: ${lang}${lang==='Hindi'?', in Devanagari, the way people speak and not textbook Hindi':lang==='Hinglish'?', in Latin script, mixed the way friends in India text':', plain and conversational'}.
+Style: ${STYLES[tone]}
+${sample?'\nThis is how the writer writes. Copy the rhythm, slang, punctuation and sentence length. Do not reuse its content:\n<<<'+sample+'>>>\n':''}${mess?'\nWhat the writer says about the trip. This is the best material you have, so build the post around it:\n<<<'+mess+'>>>\n':''}
+How to write it:
+- Before writing, look hard at each photo for the thing a friend would point at: a sign, what is on the plate, who is not looking at the camera, the wrong shoes. Write about that, not about the view.
+- Use the time, day and place the way people do: "by six", "second morning", "still in Kollam". Use them to connect one section to the next and to notice gaps, such as a 5 am photo after a late night. Do not recite timestamps.
+- Have opinions. Say if something was overrated, if you would go back, what you would skip, but only where the notes or photos support it.
+- Uneven sentences. Some run on a bit, with a "because" or an "and then". An aside is fine. Plain words.
+- Sections should flow like one story told by one person, not a set of separate captions.
+- Headings are plain labels a blogger would type, such as a place, a time or the thing itself. Not slogans or puns.
+Never do these, because they make it read as AI:
+- em dashes; groups of three; strings of short fragments; "not just X but Y"; rhetorical questions; a neat moral or punchline closing each section; places or weather described as if they had feelings; a heading followed by a line that explains the joke.
+- unforgettable, breathtaking, hidden gem, paradise, vibrant, bustling, serene, magical, memories, vibes, somehow, "the kind of", or the same ideas in another language.
+Example of what to avoid: "The sunset painted the sky and time stood still. Some places just stay with you."
+Example of the right feel (do not reuse it): "We got to the cliff at ten past six, so it was mostly running down steps in the wrong shoes. Caught the last bit of sun. The photo I have is half somebody's elbow but I'm keeping it."
+Facts: use only the notes, details and what is clearly visible. Do not invent places, prices, dishes, events, quotes or feelings of named people. If you know little about a photo, write less. Use only the names given and never guess who someone is.
+Length: title 2 to 5 words; hook one ordinary sentence of at most 14 words that makes a friend want to read on; at most ${Math.min(n,long?8:6)} sections; heading 1 to 4 words; section text ${long?'50 to 80':'20 to 40'} words. Use every photo once, in order, at most 3 per section.
+Awards: ${names().length?'one funny, kind award for up to 4 of the named people, each tied to something in the notes or photos. Never about looks, body, religion or background. Title at most 7 words, like something the group would say.':'return an empty list.'}
+Reply with JSON only: ${shape}`;
+  const parts=[{text:prompt}];
+  photos.forEach((p,i)=>{parts.push({text:photoLine(p,i)});parts.push({inline_data:{mime_type:'image/jpeg',data:p.small.split(',')[1]}})});
+  let b=await call(key,parts);const hits=tells(b);
+  if(hits.length){status('Taking out the parts that sound like AI');
+    try{const c=await call(key,[{text:`You are a sharp blog editor. This post has lines that read as AI-written. Rewrite only those lines in the writer's plain, chatty voice. Keep the facts, names, language, structure, photo numbers and awards, and keep the length about the same. Add no new facts. No em dashes.
+Problems:\n- ${hits.join('\n- ')}
+${sample?'The writer\'s own writing, for voice only:\n<<<'+sample+'>>>\n':''}Post:\n${JSON.stringify(b)}
+Reply with JSON only, in the same shape: ${shape}`}]);
+      if(Array.isArray(c.sections)&&c.sections.length===b.sections.length&&c.sections.every(s=>str(s.text)))b={...c,sections:c.sections.map((s,i)=>({...s,photos:b.sections[i].photos}))}}catch(e){/* keep the first draft */}}
+  return b;
 }
-function show(b){
-  const s=$('story');s.textContent='';const used=new Set();
-  s.append(el('h1',String(b.title||$('name').value||'Our trip'),true));
-  if(b.intro)s.append(el('p',String(b.intro),true));
-  const pic=i=>{const img=el('img');img.src=photos[i].big;img.alt=photos[i].note||'Trip photo '+(i+1);s.append(img)};
-  (Array.isArray(b.sections)?b.sections:[]).forEach(x=>{
-    if(x.heading)s.append(el('h2',String(x.heading),true));
-    (Array.isArray(x.photos)?x.photos:[]).forEach(n=>{const i=Number(n)-1;if(photos[i]&&!used.has(i)){used.add(i);pic(i)}});
-    if(x.text)s.append(el('p',String(x.text),true));
-  });
-  photos.forEach((_,i)=>{if(!used.has(i))pic(i)});
-  if(b.outro)s.append(el('p',String(b.outro),true));
-  $('form').hidden=true;$('out').hidden=false;scrollTo(0,0);
+const str=x=>x==null?'':String(x).trim().replace(/\s*\u2014\s*/g,', ');
+function tidy(b){
+  const used=new Set(),take=list=>(Array.isArray(list)?list:[]).map(n=>photos[Number(n)-1]).filter(p=>p&&!used.has(p)&&used.add(p));
+  const out={title:str(b.title)||$('name').value.trim()||'Our trip',hook:str(b.hook),sections:[],
+    awards:(Array.isArray(b.awards)?b.awards:[]).map(a=>({title:str(a.title),who:str(a.who)})).filter(a=>a.title&&a.who).slice(0,4)};
+  for(const s of Array.isArray(b.sections)?b.sections:[]){const ph=take(s.photos);if(ph.length||str(s.text))out.sections.push({heading:str(s.heading),text:str(s.text),photos:ph})}
+  photos.filter(p=>!used.has(p)).forEach(p=>{const room=out.sections.find(s=>s.photos.length<3);if(b.ai&&room)room.photos.push(p);else out.sections.push({heading:'',text:p.note.trim(),photos:[p]})});
+  return out;
 }
+const fromNotes=()=>tidy({title:$('name').value,sections:photos.map((p,i)=>({text:p.note,photos:[i+1]}))});
 const need=()=>{if(photos.length)return false;$('msg').textContent='Add at least one photo first.';return true};
-$('plain').onclick=()=>{if(!need())show(plain())};
-$('ai').onclick=async()=>{
-  if(need())return;const key=$('key').value.trim();
-  if(!key){$('msg').textContent='Paste your Gemini key, or use the notes-only button.';return}
+async function write(tone,msg,wait,btn){
+  const key=$('key').value.trim();msg.textContent='';
+  if(!key){msg.textContent='Paste your Gemini key, or use the notes-only button.';return}
   try{if($('keep').checked)localStorage.setItem('blog-gemini-key',key)}catch(e){}
-  $('ai').disabled=true;$('msg').textContent='Writing… this can take a minute.';
-  try{show(await ask(key));$('msg').textContent=''}
-  catch(err){$('msg').textContent='Could not write it: '+err.message}
-  finally{$('ai').disabled=false}
-};
+  const label=btn.textContent;btn.disabled=true;btn.textContent='Writing';wait.hidden=false;const t0=Date.now();
+  let doing='Google is looking at your '+(photos.length>1?photos.length+' photos':'photo');const tick=()=>wait.textContent=doing+' ('+Math.round((Date.now()-t0)/1000)+'s)';tick();const iv=setInterval(tick,1000);
+  try{const b=await ask(key,tone,t=>{doing=t;tick()});b.ai=true;blog=tidy(b);show()}
+  catch(err){msg.textContent='Could not write it: '+err.message}
+  finally{clearInterval(iv);wait.hidden=true;btn.disabled=false;btn.textContent=label}
+}
+$('ai').onclick=()=>{if(!need())write($('tone').value,$('msg'),$('writing'),$('ai'))};
+$('rewrite').onclick=()=>write($('tone2').value,$('msg2'),$('writing2'),$('rewrite'));
+$('plain').onclick=()=>{if(!need()){blog=fromNotes();show()}};
+
+/* ---------- result ---------- */
+let view='post';
+function show(){
+  $('again').hidden=!$('key').value.trim();$('tone2').value=$('tone').value;$('msg2').textContent='';
+  $('form').hidden=true;$('out').hidden=false;drawBlog();setView('post');$('cap').value=caption();scrollTo(0,0);
+}
+function setView(v){
+  view=v;for(const [id,n] of [['tSlides','post'],['tStory','story'],['tBlog','blog']])$(id).setAttribute('aria-pressed',n===v);
+  $('shareView').hidden=v==='blog';$('blogView').hidden=v!=='blog';$('capBox').hidden=v!=='post';$('linkBox').hidden=v!=='story';
+  if(v!=='blog')render(v);
+}
+$('tSlides').onclick=()=>setView('post');$('tStory').onclick=()=>setView('story');$('tBlog').onclick=()=>setView('blog');
 $('back').onclick=()=>{$('out').hidden=true;$('form').hidden=false};
+function edit(tag,obj,key,cls){const e=el(tag,obj[key],cls);e.contentEditable='true';e.oninput=()=>{obj[key]=e.innerText.trim();$('cap').value=caption()};return e}
+function stamp(s,time){
+  const p=s.photos.find(p=>p.place.trim()||p.taken);if(!p)return '';
+  return [p.place.trim(),p.taken&&day(p.taken),time&&p.taken&&clock(p.taken)].filter(Boolean).join(', ');
+}
+function byline(){
+  const t=photos.filter(p=>p.taken).map(p=>p.taken).sort((a,b)=>a-b),a=t[0]&&day(t[0]),z=t[0]&&day(t[t.length-1]),me=$('me').value.trim();
+  return [me&&'By '+me,a&&(a===z?a:a+' to '+z)+' '+t[t.length-1].getFullYear()].filter(Boolean).join(', ');
+}
+function drawBlog(){
+  const s=$('story');s.replaceChildren(edit('h1',blog,'title'));
+  if(blog.hook)s.append(edit('p',blog,'hook','hook'));
+  if(byline())s.append(el('p',byline(),'where'));
+  for(const x of blog.sections){
+    if(x.heading)s.append(edit('h2',x,'heading'));
+    const w=stamp(x,true);if(w)s.append(el('p',w,'where'));
+    for(const p of x.photos){const img=el('img');img.src=p.big;img.alt=p.note||'Trip photo';s.append(img)}
+    if(x.text)s.append(edit('p',x,'text'));
+  }
+  if(blog.awards.length)s.append(el('h2',say('awards')));
+  for(const a of blog.awards){const d=el('div',null,'award'),x=el('button','Remove','ghost sm x no-print');x.type='button';x.onclick=()=>{blog.awards=blog.awards.filter(b=>b!==a);drawBlog();$('cap').value=caption()};d.append(x,edit('b',a,'title'),edit('span',a,'who'));s.append(d)}
+  $('addAward').disabled=blog.awards.length>=4;
+}
+$('addAward').onclick=()=>{
+  const left=AWARDS.filter(t=>!blog.awards.some(a=>a.title===t)),free=names().filter(n=>!blog.awards.some(a=>a.who===n));
+  blog.awards.push({title:left[Math.floor(Math.random()*left.length)],who:free[0]||'Name'});drawBlog();$('cap').value=caption();
+};
+const caption=()=>[blog.title+(blog.hook?'\n'+blog.hook:''),blog.awards.map(a=>'🏆 '+a.title+': '+a.who).join('\n'),say('tag')+'.\nMake your tlog: '+URL_SHOW,'#tlog #travellog'].filter(Boolean).join('\n\n');
+
+const SAY={English:{awards:'Trip awards',tag:"Tag the friend who still hasn't sent the photos",yours:'Your trip here'},
+  Hindi:{awards:'ट्रिप अवॉर्ड्स',tag:'उस दोस्त को टैग करो जिसने अब तक फ़ोटो नहीं भेजीं',yours:'अब आपकी बारी'},
+  Hinglish:{awards:'Trip awards',tag:'Us dost ko tag karo jisne ab tak photos nahi bheji',yours:'Ab aapki baari'}};
+const say=k=>SAY[$('lang').value][k];
+
+/* ---------- slides ---------- */
+const C={y:'#ffd21e',k:'#17150e',b:'#1d4e9e',s:'#d9e9f5'};
+const W=1080,cv=document.createElement('canvas'),g=cv.getContext('2d');
+const font=(w,s)=>w+' '+s+'px '+(w===700?'Khand':'Hind')+',"Noto Sans Devanagari",sans-serif';
+function lines(text,max){
+  const out=[];
+  for(const para of text.split(/\n+/)){let cur='';
+    for(const w of para.split(/\s+/)){const t=cur?cur+' '+w:w;if(cur&&g.measureText(t).width>max){out.push(cur);cur=w}else cur=t}
+    if(cur)out.push(cur)}
+  return out;
+}
+/* largest size that fits the box; trims only when the smallest size still overflows */
+function fit(text,weight,maxW,maxH,size,min,lead){
+  if(weight===700&&/[\u0900-\u097F]/.test(text))lead*=1.25; /* Devanagari marks need room above and below */
+  for(let s=size;;s-=2){g.font=font(weight,s);const l=lines(text,maxW);
+    const ok=l.length*s*lead<=maxH&&l.every(x=>g.measureText(x).width<=maxW);
+    if(ok||s<=min){const n=Math.max(1,Math.floor(maxH/(s*lead)));
+      if(l.length>n){l.length=n;let t=l[n-1];while(t&&g.measureText(t+'…').width>maxW)t=t.slice(0,-1);l[n-1]=t.replace(/[\s,.;:]+$/,'')+'…'}
+      return {l,s,h:l.length*s*lead,lead,weight}}}
+}
+function put(f,x,y,color,align){g.font=font(f.weight,f.s);g.fillStyle=color;g.textAlign=align||'left';g.textBaseline='alphabetic';f.l.forEach((t,i)=>g.fillText(t,x,y+f.s*f.lead*(i+.5)+f.s*.31));return y+f.h}
+async function photo(p,x,y,w,h,aim=.5){
+  const img=new Image();img.src=p.big;await img.decode();
+  const k=Math.max(w/p.w,h/p.h),sw=w/k,sh=h/k;let cx=.5,cy=.5;
+  if(p.faces.length){const l=Math.min(...p.faces.map(f=>f.x)),r=Math.max(...p.faces.map(f=>f.x+f.w)),t=Math.min(...p.faces.map(f=>f.y)),b=Math.max(...p.faces.map(f=>f.y+f.h));cx=(l+r)/2;cy=(t+b)/2+.08}
+  const clamp=(v,m)=>Math.max(0,Math.min(m,v));
+  g.drawImage(img,clamp(cx*p.w-sw/2,p.w-sw),clamp(cy*p.h-sh*aim,p.h-sh),sw,sh,x,y,w,h);
+}
+const box=(x,y,w,h,r,fill)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fillStyle=fill;g.fill()};
+function tag(x,y){box(x,y,168,82,8,C.k);box(x+6,y+6,156,70,4,C.y);g.font=font(700,66);g.fillStyle=C.k;g.textAlign='center';g.textBaseline='alphabetic';g.fillText('tlog',x+84,y+59)}
+/* one route line runs through every slide, so swiping follows the trip */
+function route(H,from,to,stop){
+  const y=H-62;g.fillStyle='#fff';g.fillRect(from,y-13,to-from,26);g.fillStyle=C.b;g.fillRect(from,y-8,to-from,16);
+  g.beginPath();g.arc(stop,y,27,0,7);g.fillStyle=C.b;g.fill();g.beginPath();g.arc(stop,y,15,0,7);g.fillStyle='#fff';g.fill();
+}
+function board(title,sub,bottom,H,measure){
+  const t=fit(title,700,820,330,190,64,.92),s=sub?fit(sub,600,820,110,42,30,1.25):{h:0},h=t.h+s.h+(sub?20:0)+84,y=bottom-h;if(measure)return y;
+  g.fillStyle=C.k;g.fillRect(230,bottom-10,30,H-bottom+10);g.fillRect(W-260,bottom-10,30,H-bottom+10);
+  box(70,y,W-140,h,16,C.k);box(82,y+12,W-164,h-24,8,C.y);
+  let z=put(t,W/2,y+44,C.k,'center');if(sub)put(s,W/2,z+14,C.k,'center');
+}
+function pill(y){const t=fit(URL_SHOW,600,700,60,42,30,1.2);g.font=font(700,62);g.textAlign='center';box(190,y,700,176,16,'#fff');g.fillStyle=C.k;g.fillText('Make your own tlog',W/2,y+74);put(t,W/2,y+98,C.b,'center')}
+const everyone=()=>{const n=names();return n.length>1?n.slice(0,6).join(', ').replace(/, ([^,]*)$/,n.length>6?', $1 and more':' and $1'):n[0]||''};
+async function cover(H){
+  const tall=H>1400,sub=blog.hook||everyone(),low=tall?1330:H-150,top=board(blog.title,sub,low,H,true),ph=Math.round(top+(low-top)*.6);
+  g.fillStyle=C.s;g.fillRect(0,0,W,H);const all=blog.sections.flatMap(s=>s.photos),star=[...all].reverse().sort((a,b)=>b.faces.length-a.faces.length)[0]||photos[0]; /* most faces, else the last photo */
+  await photo(star,0,0,W,ph,top/2/ph);
+  tag(56,tall?260:56);board(blog.title,sub,low,H);
+  if(tall)pill(1400);else route(H,W/2,W,W/2);
+}
+async function chapter(H,s){
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  const text=s.text||'',area=H-(stamp(s)?164:150);
+  const words=text.length+s.heading.length*2,ph=s.photos.length?(words===0?area+20:words<130?area-330:words<240?area-410:area-520):0;
+  const t=s.heading?fit(s.heading,700,940,170,92,56,.95):{h:0};
+  const P=s.photos,gap=8;
+  if(P.length===1)await photo(P[0],0,0,W,ph);
+  else if(P.length===2){const w=(W-gap)/2;await photo(P[0],0,0,w,ph);await photo(P[1],w+gap,0,w,ph)}
+  else if(P.length>2){const w=Math.round(W*.6),r=W-w-gap,h=(ph-gap)/2;await photo(P[0],0,0,w,ph);await photo(P[1],w+gap,0,r,h);await photo(P[2],w+gap,h+gap,r,h)}
+  const b=text?fit(text,400,940,area-ph-t.h-(s.heading?44:30),P.length?48:60,28,1.32):{h:0};
+  let y=ph+Math.max(22,(area-ph-t.h-b.h-(s.heading&&text?10:0))/2);
+  if(s.heading)y=put(t,70,y,C.k)+10;if(text)put(b,70,y,C.k);
+  route(H,0,W,97);
+  const w=stamp(s);if(w)put(fit(w,600,900,44,34,24,1.2),70,H-140,C.b);
+}
+function awards(H){
+  const tall=H>1400;g.fillStyle=C.y;g.fillRect(0,0,W,H);const top=tall?260:70,end=tall?1330:H-140;
+  let y=put(fit(say('awards'),700,940,170,150,80,1),70,top,C.k)+20;
+  const list=blog.awards.slice(0,4),each=Math.min(300,(end-y)/list.length);
+  for(const a of list){g.fillStyle=C.k;g.fillRect(70,y,940,6);
+    const n=fit(a.who,600,940,76,58,30,1.2),t=fit(a.title,700,940,each-n.h-40,90,40,.98);
+    const z=put(t,70,y+20,C.k);put(n,70,z+2,C.b);y+=each}
+  if(tall)pill(1400);else route(H,0,W,97);
+}
+async function finish(H){
+  g.fillStyle=C.s;g.fillRect(0,0,W,H);
+  put(fit(say('tag'),700,900,400,118,60,.95),W/2,110,C.k,'center');
+  board(say('yours'),'Make your tlog: '+URL_SHOW,H-190,H);route(H,0,W/2,W/2);
+}
+let shots=[],run=0;
+async function render(kind){
+  const me=++run,H=kind==='post'?1350:1920;for(const s of shots)URL.revokeObjectURL(s.url);shots=[];
+  $('strip').replaceChildren();$('strip').classList.toggle('story-size',kind==='story');$('drawing').hidden=false;$('share').disabled=$('dl').disabled=true;
+  $('drawing').textContent=kind==='post'?'Making your slides':'Making your story';
+  $('hint').textContent=kind==='post'?'Swipe to see them all. Change any words in Blog.':'';
+  const all='अA';await Promise.all([document.fonts.load('700 40px Khand',all),document.fonts.load('400 40px Hind',all),document.fonts.load('600 40px Hind',all)]).catch(()=>{});
+  const jobs=[()=>cover(H)];
+  if(kind==='post')blog.sections.forEach(s=>jobs.push(()=>chapter(H,s)));
+  if(blog.awards.length)jobs.push(()=>awards(H));
+  if(kind==='post')jobs.push(()=>finish(H));
+  const made=[];
+  try{for(const job of jobs){
+    cv.width=W;cv.height=H;await job();if(me!==run)return;
+    const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));if(me!==run)return;
+    if(!blob)throw Error();
+    const file=new File([blob],'tlog-'+kind+'-'+String(made.length+1).padStart(2,'0')+'.jpg',{type:'image/jpeg'}),url=URL.createObjectURL(blob);
+    made.push({file,url});shots=made;const img=el('img');img.width=W;img.height=H;img.src=url;img.alt=(kind==='post'?'Slide ':'Story ')+made.length;$('strip').append(img);
+  }}catch(e){if(me===run){$('drawing').hidden=true;$('hint').textContent='The pictures could not be made on this device. The Blog tab still works.'}return}
+  $('drawing').hidden=true;$('dl').disabled=false;
+  const can=!!navigator.canShare&&navigator.canShare({files:made.map(s=>s.file)});$('share').hidden=!can;$('share').disabled=!can;
+  $('shareHelp').textContent=can?(kind==='post'?'Copy the caption below first. Then pick Instagram, or save the pictures and choose them all in a new post.':'Pick Instagram, then Story. Or save the pictures and add them to your story.'):'Download the pictures, then add them to Instagram from your phone.';
+}
+$('share').onclick=async()=>{try{await navigator.share({files:shots.map(s=>s.file)})}catch(e){if(e.name!=='AbortError')$('shareHelp').textContent='Sharing did not open. Download the pictures and add them in Instagram.'}};
+$('dl').onclick=async()=>{for(const s of shots){const a=el('a');a.href=s.url;a.download=s.file.name;a.click();await new Promise(r=>setTimeout(r,350))}};
+async function copy(btn,text){const was=btn.dataset.l||(btn.dataset.l=btn.textContent);try{await navigator.clipboard.writeText(text);btn.textContent='Copied'}catch(e){btn.textContent='Could not copy: '+text.slice(0,60)}setTimeout(()=>btn.textContent=was,2500)}
+$('copyCap').onclick=()=>copy($('copyCap'),$('cap').value);$('copyLink').onclick=()=>copy($('copyLink'),URL_FULL);
 $('print').onclick=()=>print();
 $('save').onclick=()=>{
-  const copy=$('story').cloneNode(true);copy.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
-  const title=copy.querySelector('h1')?.textContent||'My trip';const t=el('title',title);
-  const html='<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+t.outerHTML+'<style>'+$('css').textContent+'</style></head><body><main class="wrap"><article class="story">'+copy.innerHTML+'</article></main></body></html>';
+  const c=$('story').cloneNode(true);c.querySelectorAll('.no-print').forEach(e=>e.remove());c.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
+  const t=el('title',blog.title);
+  const html='<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+t.outerHTML+'<style>'+$('css').textContent+'</style></head><body><main class="wrap"><article class="story">'+c.innerHTML+'</article><p style="margin:30px 0">Made with <a href="'+URL_FULL+'">tlog</a>. Try yours.</p></main></body></html>';
   const a=el('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
-  a.download=(title.replace(/[^\p{L}\p{M}\p{N} _-]+/gu,'').trim()||'trip blog')+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  a.download=(blog.title.replace(/[^\p{L}\p{M}\p{N} _-]+/gu,'').trim()||'tlog')+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 };
 })();
 </script>
