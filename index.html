@@ -30,6 +30,15 @@
 @font-face{font-family:"Martel";font-weight:400;src:url(fonts/martel-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
 @font-face{font-family:"Martel";font-weight:400;src:url(fonts/martel-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC}
 @font-face{font-family:VT323;src:url(fonts/vt323-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-style:normal;src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:"Tiro Devanagari Hindi";font-weight:400;font-style:normal;src:url(fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-style:italic;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:"Tiro Devanagari Hindi";font-weight:400;font-style:italic;src:url(fonts/tiro-devanagari-hindi-devanagari-400-italic.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Bodoni Moda";font-weight:600;font-style:normal;src:url(fonts/bodoni-moda-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:"Jost";font-weight:400;font-style:normal;src:url(fonts/jost-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:"Jost";font-weight:600;font-style:normal;src:url(fonts/jost-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:Caveat;font-weight:500;src:url(fonts/caveat-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:Caveat;font-weight:700;src:url(fonts/caveat-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
 </style>
 <style id="css">
 :root{--yellow:#ffd21e;--ink:#17150e;--blue:#1d4e9e;--sky:#d9e9f5;--line:#c4d3e0;--soft:#51606e;--red:#b92d1c}
@@ -86,6 +95,14 @@ button.bare{background:none;color:#143a78;text-decoration:underline;padding:10px
 .ph input[type=range]{padding:0;height:34px;border:0;accent-color:var(--blue)}.story video{width:100%;border-radius:6px;margin:12px 0 8px;max-height:80vh;aspect-ratio:auto}
 .ph .when{font-size:13px;line-height:1.3;color:var(--soft);margin-top:5px;text-align:center}
 .ph .acts{display:flex;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.grid:empty{display:none}
+.grid .pic{position:relative;aspect-ratio:1;width:100%;height:auto;padding:0;border-radius:8px;overflow:hidden;background:var(--sky);display:block}
+.grid .pic img{width:100%;height:100%;object-fit:cover;display:block}.grid .pic.load{animation:pulse 1s ease-in-out infinite alternate}
+.grid .pic[aria-pressed=true]{outline:4px solid var(--blue);outline-offset:-1px}
+.grid .pic b{position:absolute;left:5px;bottom:5px;background:var(--ink);color:#fff;font-size:12px;line-height:1;padding:5px 6px 3px;border-radius:4px}
+#tools{background:var(--sky);border-radius:8px;padding:12px;margin-top:10px}#tools .row>*{min-width:0}#tools input[type=range]{padding:0;height:34px;border:0;accent-color:var(--blue)}#tools button{background:#fff;color:#143a78;padding:12px 6px 10px;font-size:15px}
+.faces{display:flex;gap:12px;overflow-x:auto;padding:12px 2px 4px}.faces button{flex:none;width:76px;height:76px;border-radius:50%;padding:0;background:#fff;overflow:hidden}.faces canvas{width:76px;height:76px;display:block}
+.extras{display:flex;flex-wrap:wrap;gap:0 22px;margin-bottom:8px}.extras label{margin:6px 0;min-height:32px;display:flex;align-items:center}
 .who{background:var(--yellow);border-radius:8px;padding:16px;margin-top:18px}
 .who .ask{display:flex;gap:14px;align-items:center}.who canvas{width:104px;height:104px;border-radius:50%;background:#fff;flex:none}
 .who h3{font-size:30px}.who .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.who .chips:empty{display:none}
@@ -124,55 +141,53 @@ details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;co
   <section class="step" id="wish" hidden>
     <h2>Who is it for?</h2>
     <div class="kinds"><button type="button" class="sm" id="wBirthday" aria-pressed="true">Birthday</button><button type="button" class="sm" id="wAnniversary" aria-pressed="false">Anniversary</button></div>
-    <label for="hero" id="heroL">Their name</label><input id="hero" maxlength="50" autocomplete="off">
     <div class="row">
+      <div><label for="hero" id="heroL">Their name</label><input id="hero" maxlength="50" autocomplete="off"></div>
       <div><label for="rel" id="relL">They are my</label><select id="rel"></select></div>
-      <div><label for="years" id="yearsL">Turning</label><input id="years" type="number" inputmode="numeric" min="1" max="110" placeholder="Optional"></div>
     </div>
-    <p class="note" id="yearsN"></p>
-    <label for="from">From</label><input id="from" maxlength="24" autocomplete="given-name" placeholder="Your name">
   </section>
   <section class="step">
     <h2>Photos and clips</h2>
-    <label class="pick" for="files" id="pick">Add photos and clips</label><input id="files" type="file" accept="image/*,video/*" multiple style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
+    <label class="pick" for="files" id="pick">Add up to 12</label><input id="files" type="file" accept="image/*,video/*" multiple style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
     <p class="note" id="oldTip" hidden>Mix old photos with new ones. I put them in order, so it goes from then to now.</p>
-    <p class="note">Up to 12 in all, and up to 4 can be video. I use about 3 seconds of each clip.</p>
     <div id="load" role="status" hidden><p class="busy" id="loadText"></p><div class="bar"><i id="loadBar"></i></div></div>
     <p class="msg" id="photoMsg" role="alert"></p>
+    <div class="grid" id="list"></div>
+    <div id="tools" hidden><div id="trim"></div><div class="row"><button type="button" id="tEarlier">Earlier</button><button type="button" id="tLater">Later</button><button type="button" id="tRemove">Remove</button></div></div>
+    <p class="busy" id="scan" role="status" hidden></p>
     <div class="who" id="who" hidden>
       <div class="ask"><canvas id="face" width="208" height="208" role="img" aria-label="A face from your photos"></canvas><div><h3 id="whoQ">Who's this?</h3><p id="left"></p></div></div>
+      <div class="faces" id="faces" hidden></div>
       <div class="chips" id="chips"></div>
       <div class="add" id="whoAdd"><input id="who-name" maxlength="24" autocomplete="off" aria-label="Their name" placeholder="Type a name"><button id="who-add" type="button">Add</button></div>
       <div class="row"><button class="bare" id="who-skip" type="button">Skip</button><button class="bare" id="who-stop" type="button">Skip everyone</button></div>
-      <p class="note">Faces are matched on your phone and forgotten when you close this page. Names go to Google only if you write with AI. Wrong match? Fix the names under the photo.</p>
+      <p class="note">Faces are matched on your phone and forgotten when you close this page.</p>
     </div>
-    <p class="busy" id="scan" role="status" hidden></p>
-    <p class="note" id="placeNote" hidden></p>
-    <div id="list"></div>
   </section>
   <section class="step">
-    <h2 id="sayQ">Tell me about these photos</h2>
-    <label for="mess" id="messL" style="margin-top:0">One or two lines, like you'd text a friend</label>
-    <textarea id="mess" rows="3" maxlength="600"></textarea>
-    <p class="note" id="sense" role="status" hidden></p>
-    <button type="button" class="ghost sm" id="toWish" hidden>Make it a wish for them instead</button>
-    <div class="kinds" id="kinds" role="group" aria-label="What are these photos of"></div>
-    <label for="sample">How do you write? Paste 2 or 3 of your old captions or messages</label>
-    <textarea id="sample" rows="3" maxlength="1500" placeholder="I'll copy how you write, not what it says"></textarea>
-    <p class="note">This is what makes it sound like you. It's remembered on this device. Clear the box to forget it.</p>
-    <label><input id="awardsOn" type="checkbox"><span id="awardsL">Add fun awards for my group</span></label>
-    <details><summary>Title, style and language</summary>
-      <label for="name">Title</label><input id="name" maxlength="60" placeholder="Leave empty and I'll write one">
-      <label for="me">Your name</label><input id="me" maxlength="24" autocomplete="given-name" placeholder="It is written as you">
+    <h2 id="sayQ">Say one line about it</h2>
+    <textarea id="mess" rows="2" maxlength="600" aria-labelledby="sayQ"></textarea>
+    <button type="button" class="ghost sm" id="toWish" style="margin-top:10px" hidden>Make it a wish for them instead</button>
+    <details><summary>More options</summary>
+      <label for="sample">Sound more like me: paste a few of your old captions</label>
+      <textarea id="sample" rows="3" maxlength="1500" placeholder="I'll copy how you write, not what it says"></textarea>
+      <div class="row">
+        <div><label for="me">Your name</label><input id="me" maxlength="24" autocomplete="given-name"></div>
+        <div id="yearsBox" hidden><label for="years" id="yearsL">Turning</label><input id="years" type="number" inputmode="numeric" min="1" max="110"></div>
+        <div><label for="name">Title</label><input id="name" maxlength="60" placeholder="I'll write one"></div>
+      </div>
       <div class="row">
         <div><label for="tone">Style</label><select id="tone"></select></div>
-        <div><label for="lang">Language</label><select id="lang"><option>English</option><option>Hindi</option><option>Hinglish</option></select></div>
+        <div><label for="lang">Language</label><select id="lang"><option value="auto">Same as my line</option><option>English</option><option>Hindi</option><option>Hinglish</option></select></div>
         <div><label for="len">Length</label><select id="len"><option value="short">Quick read</option><option value="long">Longer story</option></select></div>
       </div>
+      <button type="button" class="ghost" id="nameAll" style="margin-top:14px">Name the people in my photos</button>
     </details>
   </section>
   <section class="step">
     <h2>Make it</h2>
+    <div id="keySaved" hidden><p>Your Gemini key is saved on this device. <button type="button" class="bare sm" id="keyChange" style="display:inline;padding:4px">Change</button></p></div>
+    <div id="keyBox">
     <div class="keyrow"><label for="key">Your Gemini API key</label><button type="button" class="help" id="keyHelp" aria-expanded="false" aria-controls="keySteps" aria-label="How to get a key">?</button></div>
     <div id="keySteps" hidden>
       <h3>Get your key</h3>
@@ -185,14 +200,13 @@ details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;co
       </ol>
       <p>Treat it like a password: don't send it to anyone or post it. You can delete it in AI Studio at any time.</p>
       <button type="button" class="ghost sm" id="keyClose">Got it</button>
-    </div><input id="key" type="password" autocomplete="off" placeholder="Paste your key">
-    <label><input id="keep" type="checkbox">Remember the key on this device</label>
-    <p class="note">You need to be 18 or older. Your photos, a few stills from each clip, names, notes, and the times and places shown go from your phone straight to Google. On the free tier Google may use them to improve its products and people may review them, so skip tickets, IDs and anything private.</p>
+    </div><input id="key" type="password" autocomplete="off" placeholder="Paste your key, just once">
+    <label><input id="keep" type="checkbox" checked>Remember it on this device</label>
+    </div>
     <p class="msg" id="msg" role="alert"></p>
     <p class="busy" id="writing" role="status" hidden></p>
-    <br><button class="hot" id="ai">Make my tlog with AI</button>
-    <p class="note" style="text-align:center;margin:8px 0">or</p>
-    <button class="ghost" id="plain">Use only my own words (no key, nothing sent)</button>
+    <button class="hot" id="ai" style="margin-top:14px">Make my tlog</button>
+    <p class="note">For ages 18 and over. Your photos, clip stills, words, dates and places go from your phone straight to Google. On its free tier Google may use them to improve its products and people may review them, so skip tickets, IDs and anything private.</p>
   </section>
 </div>
 <div id="out" hidden>
@@ -200,6 +214,7 @@ details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;co
   <div class="tabs no-print" role="group" aria-label="View"><button id="tReel" aria-pressed="false">Reel</button><button id="tSlides" aria-pressed="true">Carousel</button><button id="tStory" aria-pressed="false">Story</button><button id="tBlog" aria-pressed="false">Blog</button></div>
   <div id="shareView" class="no-print">
     <div class="looks" id="looks" role="group" aria-label="Choose a look"></div>
+    <div class="extras"><label><input id="endOn" type="checkbox">Add my tlog link at the end</label><label><input id="awardsOn2" type="checkbox">Add funny awards</label></div>
     <div id="musicBox" hidden>
       <label for="music">Music</label>
       <div class="add"><select id="music"></select><button class="ghost" id="hear" type="button">Listen</button></div>
@@ -232,7 +247,7 @@ details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;co
   <div id="blogView" hidden>
     <p class="note no-print">Tap any text to change it. The slides update too. AI can get details wrong, so read it once.</p>
     <article class="story" id="story"></article>
-    <div class="panel no-print"><label><input id="awardsOn2" type="checkbox">Show awards</label><button class="ghost" id="addAward">Add an award</button><button id="save">Download the blog</button><button class="ghost" id="print">Print or save as PDF</button></div>
+    <div class="panel no-print"><button class="ghost" id="addAward">Add an award</button><button id="save">Download the blog</button><button class="ghost" id="print">Print or save as PDF</button></div>
   </div>
   <div class="panel no-print" id="again"><h2>Not quite you?</h2><button class="ghost" id="plainer">Too cheesy, make it plainer</button><p class="note">Keeps the story and cuts the trying-too-hard.</p><label for="tone2">Try another style</label><select id="tone2"></select><button class="ghost" id="rewrite">Rewrite it</button><p class="note">This replaces the words, including your edits.</p><p class="busy" id="writing2" role="status" hidden></p><p class="msg" id="msg2" role="alert"></p></div>
   <button class="bare no-print" id="back">Back to photos</button><p class="note no-print" style="text-align:center;margin-bottom:20px">Place names from <a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">GeoNames</a></p>
@@ -273,7 +288,9 @@ const WISHES={
 /* 'story' is about the person posting; 'wish' is a birthday or anniversary made for someone else */
 let mode='story',wishKind='birthday';
 function setTones(){const set=mode==='wish'?WISHES:STYLES;for(const id of ['tone','tone2'])$(id).replaceChildren(...Object.keys(set).map(s=>el('option',s)))}setTones();
-try{const k=localStorage.getItem('blog-gemini-key');if(k){$('key').value=k;$('keep').checked=true}}catch(e){}
+const keyState=saved=>{$('keySaved').hidden=!saved;$('keyBox').hidden=saved};
+try{const k=localStorage.getItem('blog-gemini-key');if(k){$('key').value=k;keyState(true)}}catch(e){}
+$('keyChange').onclick=()=>{keyState(false);$('key').value='';$('key').focus()};
 $('keep').onchange=()=>{if(!$('keep').checked)try{localStorage.removeItem('blog-gemini-key')}catch(e){}};
 
 const showSteps=on=>{$('keySteps').hidden=!on;$('keyHelp').setAttribute('aria-expanded',on)};
@@ -287,6 +304,8 @@ function scaled(src,w,h,max){
 }
 const script=src=>new Promise((res,rej)=>{const s=el('script');s.src=src;s.onload=res;s.onerror=()=>rej(Error(src));document.head.append(s)});
 let exif=null,places=null;
+const idle=window.requestIdleCallback||(f=>setTimeout(f,600));
+idle(()=>{exif=exif||script('face/exifr.js').catch(()=>{exif=null})});
 /* when and where, from the photo's own details; the place is looked up in a list on this site, so no location leaves the phone */
 async function readDetails(file){
   try{await (exif||(exif=script('face/exifr.js')));const d=await exifr.parse(file,{tiff:true,exif:true,gps:true})||{};
@@ -295,11 +314,13 @@ async function readDetails(file){
     return {taken:ok?t:null,lat:geo?d.latitude:null,lng:geo?d.longitude:null};
   }catch(e){return {taken:null,lat:null,lng:null}}
 }
+const spots={};
 async function placeName(lat,lng){
-  try{const rows=await (places||(places=fetch('places.txt').then(r=>r.ok?r.text():Promise.reject()).then(t=>t.split('\n'))));
-    const k=Math.cos(lat*Math.PI/180);let best=null,min=30;
-    for(const r of rows){const c=r.split('|'),y=(c[2]-lat)*111;if(y>min||y<-min)continue;const x=(c[3]-lng)*111*k,d=Math.hypot(x,y);if(d<min){min=d;best=c[0]}}
-    return best||'';
+  const id=lat.toFixed(2)+','+lng.toFixed(2);if(spots[id]!==undefined)return spots[id];
+  try{const g=await (places||(places=fetch('places.txt').then(r=>r.ok?r.text():Promise.reject()).then(t=>{const rows=t.split('\n'),y=new Float32Array(rows.length),x=new Float32Array(rows.length);rows.forEach((r,i)=>{const c=r.split('|');y[i]=c[2];x[i]=c[3]});return {rows,x,y}})));
+    const k=Math.cos(lat*Math.PI/180);let best=-1,min=30;
+    for(let i=0;i<g.y.length;i++){const y=(g.y[i]-lat)*111;if(y>min||y<-min)continue;const d=Math.hypot((g.x[i]-lng)*111*k,y);if(d<min){min=d;best=i}}
+    return spots[id]=best<0?'':g.rows[best].split('|')[0];
   }catch(e){places=null;return ''}
 }
 const isClip=f=>/^video\//.test(f.type)||/\.(mov|mp4|m4v|webm)$/i.test(f.name);
@@ -336,20 +357,23 @@ async function readClip(p,file){
 /* the clip's picture for slides, plus three small stills so the AI can follow what happens */
 async function stills(p){
   const room=p.clip.room(),small=c=>{const s=scaled(c,c.width,c.height,640),u=s.toDataURL('image/jpeg',.78);s.width=0;return u};
-  const a=small(await p.clip.at(0)),c=await p.clip.at(room*.5);p.big=c.toDataURL('image/jpeg',.86);p.small=small(c);const z=small(await p.clip.at(room));
-  p.frames=[a,p.small,z];p.img=null;p.cut=undefined;
+  const a=small(await p.clip.at(0)),c=await p.clip.at(room*.5);p.big=c.toDataURL('image/jpeg',.86);const b=small(c),z=small(await p.clip.at(room));
+  p.frames=[a,b,z];p.img=null;p.cut=undefined;
 }
 const day=t=>t.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const clock=t=>t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).toLowerCase();
+const asBlob=c=>new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(Error('photo')),'image/jpeg',.86));
 async function readPhoto(p,file){
-  const url=URL.createObjectURL(file);
-  try{const img=new Image();img.src=url;await img.decode();
-    const c=scaled(img,img.naturalWidth,img.naturalHeight,1600);
-    p.w=c.width;p.h=c.height;p.big=c.toDataURL('image/jpeg',.84);
-    const s=scaled(c,c.width,c.height,768);p.small=s.toDataURL('image/jpeg',.8);
-    c.width=s.width=0;p.ready=true;
-  }finally{URL.revokeObjectURL(url)}
+  let src,w,h,url;
+  /* decodes off the main thread where it can, so several photos open at once */
+  try{src=await createImageBitmap(file);w=src.width;h=src.height}
+  catch(e){url=URL.createObjectURL(file);src=new Image();src.src=url;try{await src.decode()}catch(x){URL.revokeObjectURL(url);throw x}w=src.naturalWidth;h=src.naturalHeight}
+  const c=scaled(src,w,h,1600);if(src.close)src.close();if(url)URL.revokeObjectURL(url);
+  p.w=c.width;p.h=c.height;p.big=URL.createObjectURL(await asBlob(c));c.width=0;p.ready=true;
 }
+const open1=async p=>{if(!p.img){const i=new Image();i.src=p.big;await i.decode();p.img=i}return p.img};
+/* the size the AI sees, made only when it is needed */
+const forAI=async p=>p.frames||[scaled(await open1(p),p.w,p.h,768).toDataURL('image/jpeg',.8)];
 /* phones can take a while to hand over photos after the picker closes, so say so straight away */
 $('files').onclick=()=>{$('photoMsg').textContent='';if(!busy){$('load').hidden=false;$('loadText').textContent='Waiting for your phone to hand over the photos';$('loadBar').style.width='0'}};
 $('files').addEventListener('cancel',()=>{if(!busy)$('load').hidden=true});
@@ -359,59 +383,54 @@ $('files').onchange=async e=>{
   files=files.filter(f=>!isClip(f)||clipRoom-->0||(skipped++,false));if(skipped)note='Up to '+MAXCLIPS+' clips, so '+skipped+(skipped>1?' were':' was')+' left out. ';
   if(files.length>room){note+=MAX+' is the limit, so '+(files.length-room)+' were left out.';files=files.slice(0,room)}
   if(!files.length){$('photoMsg').textContent=note;if(!busy)$('load').hidden=true;return}
-  busy++;lock();$('load').hidden=false;
-  $('loadText').textContent='Checking when and where they were taken';$('loadBar').style.width='0';
-  const batch=(await Promise.all(files.map(async f=>({file:f,video:isClip(f),note:'',people:'',place:'',faces:[],ready:false,...await (isClip(f)?clipDetails(f):readDetails(f))}))))
-    .sort((a,b)=>(a.taken||a.file.lastModified)-(b.taken||b.file.lastModified));
-  batch.forEach(p=>{photos.push(p);makeRow(p)});order();
-  let done=0,bad=0;
-  for(const p of batch){
-    $('loadText').textContent='Getting '+(p.video?'clip':'photo')+' ready, '+(done+1)+' of '+batch.length;await pause();
-    try{await (p.video?readClip:readPhoto)(p,p.file);p.file=null;paint(p);if(p.lat!=null){const n=await placeName(p.lat,p.lng);if(n&&!p.place)p.place=p.where.value=n}}catch(err){bad++;drop(p)}
-    $('loadBar').style.width=(++done/batch.length*100)+'%';
-  }
+  busy++;lock();$('load').hidden=false;$('loadBar').style.width='0';
+  const batch=files.map(f=>({file:f,video:isClip(f),note:'',people:'',place:'',faces:[],ready:false}));let done=0,bad=0;
+  const step=()=>{$('loadText').textContent='Opening '+Math.min(done+1,batch.length)+' of '+batch.length;$('loadBar').style.width=(done/batch.length*100)+'%'};step();
+  batch.forEach(p=>{photos.push(p);tile(p)});order();await pause();
+  const queue=[...batch].sort((a,b)=>a.video-b.video),places1=[];
+  const worker=async()=>{for(let p;(p=queue.shift());){
+    const f=p.file;Object.assign(p,await (p.video?clipDetails(f):readDetails(f)));p.when=+(p.taken||f.lastModified);
+    try{await (p.video?readClip:readPhoto)(p,f);p.file=null;paint(p);if(p.lat!=null)places1.push(placeName(p.lat,p.lng).then(n=>p.place=n))}catch(err){bad++;drop(p)}
+    done++;step();await pause()}};
+  await Promise.all([worker(),worker(),worker()]);
+  const mine=new Set(batch),kept=photos.filter(p=>!mine.has(p));photos=[...kept,...photos.filter(p=>mine.has(p)).sort((a,b)=>a.when-b.when)];
+  if(isFresh(kept))photos.sort((a,b)=>a.when-b.when);order();
   if(bad)note+=(note?' ':'')+bad+' could not be opened. Try JPG photos or MP4 clips.';
-  $('photoMsg').textContent=note;busy--;lock();
-  if(!busy){$('load').hidden=true}
-  const blank=photos.length&&photos.every(p=>p.lat==null&&!p.place);$('placeNote').hidden=!blank;
-  $('placeNote').textContent='Your phone did not share where these were taken. Type a place under a photo, or on iPhone tap Options in the photo picker and turn on Location.';
-  sense();findFaces(batch);
+  $('photoMsg').textContent=note;busy--;lock();if(!busy)$('load').hidden=true;
+  findFaces(batch);Promise.all(places1).then(sense);sense();
 };
-function lock(){for(const id of ['ai','plain'])$(id).disabled=busy>0}
-function makeRow(p){
-  const row=el('div',null,'ph'),side=el('div'),left=el('div'),acts=el('div',null,'acts');
-  p.pic=el('div','Loading','pic load');
-  const note=el('textarea');note.placeholder='Add a note (optional)';note.maxLength=300;note.oninput=()=>p.note=note.value;note.setAttribute('aria-label','What happened in this photo');
-  p.who=el('input');p.who.placeholder="Who's here? Garima, Aniket";p.who.maxLength=120;p.who.oninput=()=>p.people=p.who.value;p.who.setAttribute('aria-label',"Who is in this photo");
-  p.where=el('input');p.where.placeholder='Where?';p.where.maxLength=60;p.where.oninput=()=>p.place=p.where.value;p.where.setAttribute('aria-label','Where was this photo taken');
-  left.append(p.pic);if(p.taken)left.append(el('p',day(p.taken)+', '+clock(p.taken),'when'));
-  p.up=el('button','Move up','ghost sm');const del=el('button','Remove','ghost sm');p.up.type=del.type='button';
-  p.up.onclick=()=>{const i=photos.indexOf(p);if(i>0){[photos[i-1],photos[i]]=[photos[i],photos[i-1]];order()}};
-  del.onclick=()=>drop(p);
-  acts.append(p.up,del);const more=el('details');more.append(el('summary','Who and where'),p.who,p.where);side.append(note,more,acts);row.append(left,side);p.row=row;
+/* keep everything in time order until the person moves something by hand */
+let moved=false;const isFresh=()=>!moved;
+function lock(){$('ai').disabled=busy>0}
+let chosenPic=null;
+function tile(p){p.pic=el('button',null,'pic load');p.pic.type='button';p.pic.setAttribute('aria-label',p.video?'Clip':'Photo');p.pic.onclick=()=>p.ready&&pickPic(chosenPic===p?null:p)}
+function paint(p){const img=el('img');img.src=p.big;img.alt='';p.pic.className='pic';p.pic.replaceChildren(img);if(p.clip)p.pic.append(el('b','Clip'))}
+function order(){photos.forEach((p,i)=>{if($('list').children[i]!==p.pic)$('list').insertBefore(p.pic,$('list').children[i]||null)});if(chosenPic)pickPic(chosenPic)}
+function pickPic(p){
+  chosenPic=p;for(const q of photos)q.pic.setAttribute('aria-pressed',q===p);$('tools').hidden=!p;$('trim').replaceChildren();if(!p)return;
+  const i=photos.indexOf(p);$('tEarlier').disabled=i<=0;$('tLater').disabled=i>=photos.length-1;
+  if(p.clip&&p.clip.len>CLIP+.4){const l=el('label','Start the clip at '),n=el('span'),r=el('input'),t=()=>n.textContent=Math.floor(r.value/60)+':'+String(Math.floor(r.value%60)).padStart(2,'0');r.type='range';r.min=0;r.max=(p.clip.len-CLIP).toFixed(1);r.step=.1;r.value=p.clip.start;t();r.oninput=t;
+    r.onchange=async()=>{p.clip.start=+r.value;busy++;lock();try{await stills(p);paint(p);if(blog)clearMade();forget(p);p.faces=[];findFaces([p])}finally{busy--;lock()}};l.append(n,r);$('trim').append(l)}
 }
-function paint(p){const img=el('img');img.src=p.big;img.alt='Your photo';p.pic.className='pic';p.pic.replaceChildren(img);
-  if(!p.clip)return;p.pic.append(el('b','Clip'));
-  if(p.clip.len>CLIP+.4&&!p.slide){const l=el('label','Start the clip at '),n=el('span'),r=el('input'),t=()=>n.textContent=Math.floor(r.value/60)+':'+String(Math.floor(r.value%60)).padStart(2,'0');r.type='range';r.min=0;r.max=(p.clip.len-CLIP).toFixed(1);r.step=.1;r.value=p.clip.start;t();r.oninput=t;
-    r.onchange=async()=>{p.clip.start=+r.value;busy++;lock();try{await stills(p);paint(p);if(blog)clearMade();for(const x of groups)x.faces=x.faces.filter(f=>f.p!==p);groups=groups.filter(x=>x.faces.length);p.faces=[];findFaces([p])}finally{busy--;lock()}};
-    l.append(n);l.append(r);p.slide=l;p.row.lastChild.prepend(l)}
-}
-function order(){photos.forEach((p,i)=>{p.up.disabled=!i;if($('list').children[i]!==p.row)$('list').insertBefore(p.row,$('list').children[i]||null)})}
-function drop(p){if(p.clip)p.clip.free();photos=photos.filter(x=>x!==p);p.row.remove();for(const x of groups)x.faces=x.faces.filter(f=>f.p!==p);groups=groups.filter(x=>x.faces.length);order();nextFace();sense()}
+function shift(d){const p=chosenPic,i=photos.indexOf(p),j=i+d;if(j<0||j>=photos.length)return;moved=true;[photos[i],photos[j]]=[photos[j],photos[i]];$('list').replaceChildren(...photos.map(q=>q.pic));pickPic(p)}
+$('tEarlier').onclick=()=>shift(-1);$('tLater').onclick=()=>shift(1);$('tRemove').onclick=()=>drop(chosenPic);
+const forget=p=>{for(const x of groups)x.faces=x.faces.filter(f=>f.p!==p);groups=groups.filter(x=>x.faces.length)};
+function drop(p){if(chosenPic===p)pickPic(null);if(p.clip)p.clip.free();else if(p.big)URL.revokeObjectURL(p.big);photos=photos.filter(x=>x!==p);p.pic.remove();forget(p);order();nextFace();sense()}
 
 /* ---------- people: matched on the phone, named once by the person, never saved ---------- */
 let groups=[],current=null,faceRun=Promise.resolve(),engine=null;
 const SAME=.55,MAYBE=.65;
-const getEngine=()=>engine||(engine=(async()=>{
-  await script('face/face-api.js');const f=faceapi;
-  try{await f.tf.setBackend('webgl');await f.tf.ready()}catch(e){await f.tf.setBackend('cpu');await f.tf.ready()}
-  await Promise.all([f.nets.ssdMobilenetv1,f.nets.faceLandmark68Net,f.nets.faceRecognitionNet].map(n=>n.loadFromUri('face')));
-  return c=>f.detectAllFaces(c,new f.SsdMobilenetv1Options({minConfidence:.5,maxResults:20})).withFaceLandmarks().withFaceDescriptors();
-})().catch(e=>{engine=null;throw e}));
+/* a quick look finds where faces are, to frame photos well; matching who is who runs only for a wish, or when asked */
+let quick=null,naming=false;
+const loadFace=()=>engine||(engine=(async()=>{await script('face/face-api.js');const f=faceapi;try{await f.tf.setBackend('webgl');await f.tf.ready()}catch(e){await f.tf.setBackend('cpu');await f.tf.ready()}return f})().catch(e=>{engine=null;throw e}));
+const getQuick=()=>quick||(quick=loadFace().then(async f=>{await f.nets.tinyFaceDetector.loadFromUri('face');const o=new f.TinyFaceDetectorOptions({inputSize:416,scoreThreshold:.45});return c=>f.detectAllFaces(c,o)}).catch(e=>{quick=null;throw e}));
+let full=null;
+const getFull=()=>full||(full=loadFace().then(async f=>{await Promise.all([f.nets.ssdMobilenetv1,f.nets.faceLandmark68Net,f.nets.faceRecognitionNet].map(n=>n.loadFromUri('face')));const o=new f.SsdMobilenetv1Options({minConfidence:.5,maxResults:20});return c=>f.detectAllFaces(c,o).withFaceLandmarks().withFaceDescriptors()}).catch(e=>{full=null;throw e}));
+const matching=()=>mode==='wish'||naming;
 const overlap=(a,b)=>{const w=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),h=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);return w>0&&h>0?w*h/Math.min(a.w*a.h,b.w*b.h):0};
 async function facesIn(p,find){
-  const img=new Image();img.src=p.big;await img.decode();const all=[];
-  /* whole photo, then four overlapping parts so smaller faces in group shots are found */
+  const img=await open1(p),all=[];
+  /* whole photo; only crowded ones are also searched in four overlapping parts */
   for(const [x,y,w,h] of [[0,0,1,1],[0,0,.6,.6],[.4,0,.6,.6],[0,.4,.6,.6],[.4,.4,.6,.6]]){
     const c=document.createElement('canvas');c.width=Math.round(p.w*w);c.height=Math.round(p.h*h);
     c.getContext('2d').drawImage(img,p.w*x,p.h*y,c.width,c.height,0,0,c.width,c.height);
@@ -419,7 +438,7 @@ async function facesIn(p,find){
       const cut=(x>0&&b.x<e)||(y>0&&b.y<e)||(x+w<.99&&b.x+b.width>c.width-e)||(y+h<.99&&b.y+b.height>c.height-e);
       if(!cut)all.push({p,d:d.descriptor,x:x+b.x/p.w,y:y+b.y/p.h,w:b.width/p.w,h:b.height/p.h})}
     c.width=0;await pause();
-    if(w===1&&all.some(f=>f.w*f.h>.04))break; /* a close-up: no need to hunt for small faces */
+    if(w===1&&all.length<4)break;
   }
   const keep=[];for(const f of all)if(f.w*p.w>38&&!keep.some(g=>overlap(f,g)>.4))keep.push(f);
   return keep.sort((a,b)=>b.w*b.h-a.w*a.h).slice(0,8);
@@ -440,25 +459,42 @@ function match(){
 }
 function findFaces(batch){faceRun=faceRun.then(async()=>{
   const say=t=>{$('scan').hidden=!t;$('scan').textContent=t||''};
-  try{if(!photos.length)return;
-    say('Getting ready to spot people. The first time takes longer');const find=await getEngine();
-    for(const [i,p] of batch.entries()){
-      if(!photos.includes(p))continue;say('Looking for people in photo '+(i+1)+' of '+batch.length);await pause();
-      const faces=await facesIn(p,find);if(!photos.includes(p))continue;
-      p.faces=faces;faces.forEach(f=>groups.push({faces:[f],name:'',skip:false,not:[]}));
-    }
-    match();nextFace();
-  }catch(e){$('placeNote').hidden=false;$('placeNote').textContent='People could not be spotted on this device. You can type names under each photo.'}
+  try{
+    const todo=batch.filter(p=>photos.includes(p)&&!p.faces.length);
+    if(todo.length){const find=await getQuick();
+      for(const p of todo){if(!photos.includes(p))continue;const c=scaled(await open1(p),p.w,p.h,800),r=await find(c);
+        p.faces=r.map(d=>({p,x:d.box.x/c.width,y:d.box.y/c.height,w:d.box.width/c.width,h:d.box.height/c.height})).filter(f=>f.w*p.w>36).sort((a,b)=>b.w*b.h-a.w*a.h).slice(0,8);c.width=0;await pause()}}
+    if(!matching())return;
+    const need=photos.filter(p=>!p.matched&&p.faces.length);if(need.length){say('Getting ready to match faces');const find=await getFull();let i=0;
+      for(const p of need){say('Matching faces, '+(++i)+' of '+need.length);await pause();const faces=await facesIn(p,find);if(!photos.includes(p))continue;p.matched=true;if(faces.length){p.faces=faces;forget(p);faces.forEach(f=>groups.push({faces:[f],name:'',skip:false,not:[]}))}}
+      match()}
+    nextFace();
+  }catch(e){if(matching()){$('photoMsg').textContent='Faces could not be matched on this phone. Your tlog still works without it.'}}
   finally{say('')}
-})}
+});return faceRun}
+$('nameAll').onclick=()=>{if(!photos.length){$('photoMsg').textContent='Add photos first.';$('pick').scrollIntoView({block:'center'});return}naming=true;groups.forEach(x=>x.skip=false);$('list').scrollIntoView();findFaces(photos)};
 const split=t=>t.split(',').map(s=>s.trim()).filter(Boolean);
 const names=()=>[...new Set(photos.flatMap(p=>split(p.people)))];
 const size=f=>f.w*f.h*f.p.w*f.p.h;
-function tagGroup(x){for(const f of x.faces){if(f.name===x.name)continue;f.name=x.name;const l=split(f.p.people);if(!l.includes(x.name))l.push(x.name);f.p.people=f.p.who.value=l.join(', ')}}
+function tagGroup(x){for(const f of x.faces){if(f.name===x.name)continue;f.name=x.name;const l=split(f.p.people);if(!l.includes(x.name))l.push(x.name);f.p.people=l.join(', ')}}
 /* people in the most photos first; tiny one-off faces are probably strangers */
 const waiting=()=>groups.filter(x=>!x.name&&!x.skip&&(x.faces.length>1||Math.max(...x.faces.map(f=>f.w*f.p.w))>70)).sort((a,b)=>b.faces.length-a.faces.length||Math.max(...b.faces.map(size))-Math.max(...a.faces.map(size)));
 let guess='',shown=0;
+const drawFace=async(canvas,f)=>{const p=f.p,img=await open1(p),cx=(f.x+f.w/2)*p.w,cy=(f.y+f.h/2)*p.h,r=Math.max(f.w*p.w,f.h*p.h)*.8,g=canvas.getContext('2d'),z=canvas.width;g.fillStyle='#fff';g.fillRect(0,0,z,z);g.drawImage(img,cx-r,cy-r,2*r,2*r,0,0,z,z)};
+const bestFace=x=>x.faces.slice().sort((a,b)=>size(b)-size(a))[0];
+/* a wish needs one tap: which of these is the person it is for? */
+let passed=new Set();
+function askHero(){
+  const h=heroes().find(n=>!passed.has(n)&&!groups.some(x=>x.name===n)),list=groups.filter(x=>!x.name).sort((a,b)=>b.faces.length-a.faces.length||size(bestFace(b))-size(bestFace(a))).slice(0,12);
+  const on=!!h&&list.length>0;$('who').hidden=!on;if(!on)return;
+  $('face').hidden=true;$('faces').hidden=false;$('chips').replaceChildren();$('whoAdd').hidden=true;$('who-stop').hidden=true;$('who-skip').textContent='Not in these';$('whoQ').textContent='Tap '+h;$('left').textContent='So the cover and photos centre on them.';
+  $('who-skip').onclick=()=>{passed.add(h);nextFace()};
+  $('faces').replaceChildren(...list.map((x,i)=>{const b=el('button'),c=el('canvas');c.width=c.height=152;b.type='button';b.setAttribute('aria-label','Face '+(i+1));b.append(c);drawFace(c,bestFace(x));b.onclick=()=>{x.name=h;tagGroup(x);match();nextFace()};return b}));
+}
 async function nextFace(){
+  if(mode==='wish'&&!naming)return askHero();
+  if(!naming){$('who').hidden=true;return}
+  $('face').hidden=false;$('faces').hidden=true;$('who-stop').hidden=false;$('who-skip').textContent='Skip';$('who-skip').onclick=()=>{if(current)current.skip=true;nextFace()};
   const list=waiting(),me=++shown;current=list[0]||null;$('who').hidden=!current;if(!current)return;
   const near=groups.filter(x=>x.name&&!current.not.includes(x.name)).map(x=>({n:x.name,d:gap(x,current)})).sort((a,b)=>a.d-b.d)[0];
   guess=near&&near.d<MAYBE?near.n:'';
@@ -469,9 +505,7 @@ async function nextFace(){
   if(guess)$('chips').replaceChildren(chip('Yes, '+guess,()=>nameFace(guess)),chip('No, someone else',()=>{current.not.push(guess);nextFace()}));
   else{const used=new Set(groups.filter(x=>x.name&&gap({faces:x.faces},current)===9).map(x=>x.name)),mine=$('me').value.trim();
     $('chips').replaceChildren(...[...new Set([...(mode==='wish'?heroes():[]),mine,...names()])].filter(n=>n&&!used.has(n)).map(n=>chip(n===mine?n+' (me)':n,()=>nameFace(n))))}
-  const f=current.faces.slice().sort((a,b)=>size(b)-size(a))[0],p=f.p,img=new Image();img.src=p.big;await img.decode();if(me!==shown)return;
-  const cx=(f.x+f.w/2)*p.w,cy=(f.y+f.h/2)*p.h,r=Math.max(f.w*p.w,f.h*p.h)*.8,g=$('face').getContext('2d');
-  g.fillStyle='#fff';g.fillRect(0,0,208,208);g.drawImage(img,cx-r,cy-r,2*r,2*r,0,0,208,208);
+  drawFace($('face'),bestFace(current));
 }
 function nameFace(n){
   n=n.trim().replace(/,/g,' ');if(!n||!current)return;
@@ -481,7 +515,6 @@ function nameFace(n){
 }
 $('who-add').onclick=()=>nameFace($('who-name').value);
 $('who-name').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();nameFace(e.target.value)}};
-$('who-skip').onclick=()=>{if(current)current.skip=true;nextFace()};
 $('who-stop').onclick=()=>{groups.forEach(x=>{if(!x.name)x.skip=true});nextFace()};
 
 /* ---------- trip, festival or event? a first guess here from words, dates and places; with AI the photos decide ---------- */
@@ -499,32 +532,30 @@ function setMode(m,k=wishKind){
   const changed=m!==mode;mode=m;const w=m==='wish',bd=k==='birthday',kindChanged=k!==wishKind||!$('rel').options.length;wishKind=k;if(changed)setTones();
   $('mStory').setAttribute('aria-pressed',!w);$('mWish').setAttribute('aria-pressed',w);$('wish').hidden=$('oldTip').hidden=!w;$('wBirthday').setAttribute('aria-pressed',bd);$('wAnniversary').setAttribute('aria-pressed',!bd);
   if(kindChanged)$('rel').replaceChildren(...RELS[k].map(r=>el('option',r)));
-  $('heroL').textContent=bd?'Their name':'Their names';$('hero').placeholder=bd?'Riya':'Riya and Dev';$('relL').textContent=bd?'They are my':'Whose is it?';$('yearsL').textContent=bd?'Turning':'Years together';
-  $('yearsN').textContent=bd?'Leave the age empty and it stays a secret.':'';
-  $('sayQ').textContent=w?(bd?'Tell me about them':'Tell me about the two of them'):'Tell me about these photos';
-  $('messL').textContent=w?'One or two lines. What do they always say or do?':"One or two lines, like you'd text a friend";
-  $('awardsL').textContent=w?'Add funny titles for them':'Add fun awards for my group';sense();
+  $('heroL').textContent=bd?'Their name':'Their names';$('hero').placeholder=bd?'Riya':'Riya and Dev';$('relL').textContent=bd?'They are my':'Whose is it?';$('yearsL').textContent=bd?'Turning':'Years together';$('yearsBox').hidden=!w;
+  $('sayQ').textContent=w?(bd?'What do they always say or do?':'What are the two of them like?'):'Say one line about it';sense();
+  if(w&&photos.length)findFaces(photos);else if(!w)$('who').hidden=!naming;
 }
 $('mStory').onclick=()=>setMode('story');$('mWish').onclick=()=>setMode('wish');$('wBirthday').onclick=()=>setMode('wish','birthday');$('wAnniversary').onclick=()=>setMode('wish','anniversary');
-$('from').oninput=()=>$('me').value=$('from').value;$('me').oninput=()=>$('from').value=$('me').value;$('hero').onchange=()=>{if(current)nextFace()};
+let heroWait=0;$('hero').oninput=()=>{clearTimeout(heroWait);heroWait=setTimeout(()=>{passed=new Set();if(photos.length&&mode==='wish')findFaces(photos)},700)};
 $('toWish').onclick=()=>{setMode('wish',/anniversary|सालगिरह/i.test($('mess').value)?'anniversary':'birthday');$('wish').scrollIntoView();$('hero').focus({preventScroll:true})};
+/* "Same as my line": Devanagari means Hindi, common Hindi words in Latin letters mean Hinglish */
+function tongue(){const v=$('lang').value;if(v!=='auto')return v;const t=$('mess').value+' '+$('sample').value;
+  if(/[\u0900-\u097F]/.test(t))return 'Hindi';return (t.toLowerCase().match(/\b(hai|hain|tha|thi|nahi|nahin|kya|kyun|bhai|yaar|aur|mein|mera|meri|hum|humne|woh|ghar|bahut|accha|acha|kal|raat|gaye|gaya|gayi|karte|karta|karti|hota|wala|wali|maza|khana|sab|ek|toh|bhi|ke|ki|ka|ko|se)\b/g)||[]).length>1?'Hinglish':'English'}
 const HINTS={trip:"Four of us in Kerala, missed the early train because of one person's hair",festival:'First Diwali in the new flat, the rangoli took four hours and one cat',event:"Riya's sangeet, we practised for two weeks and still forgot step three"};
 let picked='',guessed={kind:'',occasion:''};
 const cap1=t=>t.charAt(0).toUpperCase()+t.slice(1).toLowerCase();
 const iso=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
 function sense(){
-  const w=mode==='wish';$('kinds').hidden=w;$('toWish').hidden=w||!/\b(birthday|bday|b'day|anniversary)\b|जन्मदिन|सालगिरह/i.test($('mess').value+' '+$('name').value);
-  if(w){$('sense').hidden=true;guessed={kind:wishKind,occasion:''};$('mess').placeholder=wishKind==='birthday'?'Says "five minutes" and means fifty. Feeds everyone before eating.':'He drives, she tells him the way, both are lost. Still share one ice cream.';return}
+  const w=mode==='wish';$('toWish').hidden=w||!/\b(birthday|bday|b'day|anniversary)\b|जन्मदिन|सालगिरह/i.test($('mess').value+' '+$('name').value);
+  if(w){guessed={kind:wishKind,occasion:''};$('mess').placeholder=wishKind==='birthday'?'Says "five minutes" and means fifty. Feeds everyone before eating.':'He drives, she tells him the way, both are lost. Still share one ice cream.';return}
   const said=[$('mess').value,$('name').value,...photos.map(p=>p.note)].join(' '),dated=photos.filter(p=>p.taken),days=[...new Set(dated.map(p=>iso(p.taken)))],spots=new Set(photos.map(p=>p.place.trim()).filter(Boolean));
   let kind='',occasion='',why='';
   for(const [k,r] of WORDS){const m=said.match(r);if(m){kind=k;occasion=k==='trip'?'':cap1(m[0]);why='from what you wrote';break}}
   if(!kind&&days.length&&days.length<=2){const d=days.map(x=>DATES[x]||DATES[x.slice(5)]).find(Boolean);if(d){kind='festival';occasion=d;why='from the date'}}
   if(!kind&&(spots.size>1||days.length>2)){kind='trip';why=spots.size>1?'from the places':'from the dates'}
   guessed={kind,occasion};
-  $('sense').hidden=!photos.length;
-  $('sense').textContent=picked?'':kind?'Looks like '+(occasion||'a '+KINDS[kind].toLowerCase())+', '+why+'. Tap to change.':'I can\'t tell yet if this is a trip, festival or event. Tap one, or let the AI work it out from the photos.';
-  if(picked)$('sense').hidden=true;
-  drawKinds($('kinds'),picked||kind,k=>{picked=k;sense()});$('mess').placeholder=HINTS[picked||kind||'trip'];
+  $('mess').placeholder=HINTS[picked||kind||'trip'];
 }
 function drawKinds(box,on,fn){box.replaceChildren(...Object.entries(KINDS).map(([k,t])=>{const b=el('button',t,'sm');b.type='button';b.setAttribute('aria-pressed',k===on);b.onclick=()=>fn(k);return b}))}
 try{$('sample').value=localStorage.getItem('tlog-voice')||''}catch(e){}
@@ -553,7 +584,7 @@ function photoLine(p,i){
   return 'Photo '+(i+1)+(p.clip?' (a video clip, shown as 3 stills in order; write about what happens in it)':'')+'. Taken: '+(t?t.toLocaleDateString('en-GB',{weekday:'long'})+' '+day(t)+', '+clock(t)+' (day '+n+' of the photos)':'unknown')+'. Place: '+(p.place.trim()||'unknown')+'. People: '+(peopleLine(p)||'not named')+'. Note: '+(p.note.trim()||'none');
 }
 /* Google is often busy for a few seconds: try each model, wait, then go round again */
-const BUSY='Google is very busy right now. Nothing is lost: wait a minute and tap again, or use only your own words.';
+const BUSY='Google is very busy right now. Nothing is lost: wait a minute and tap again.';
 async function call(key,parts,status=()=>{}){
   let last='';
   for(const wait of [0,4,12]){
@@ -571,7 +602,7 @@ async function call(key,parts,status=()=>{}){
         try{return JSON.parse(text)}catch(e){last='Google sent back something unreadable. Try again.';busyNow=true;continue}}
       const m=j.error?.message||'';
       if([500,502,503,504].includes(r.status)){last=BUSY;busyNow=true;continue}
-      if(r.status===429){last=last||'Your key has used up its free limit for now. Try again later, or use only your own words.';continue}
+      if(r.status===429){last=last||'Your key has used up its free limit for now. Try again later.';continue}
       if(r.status===404){last=last||m;continue}
       if(/api key/i.test(m))throw new Error('Google did not accept that key. Check it and paste it again.');
       throw new Error(m||('Google returned error '+r.status));
@@ -582,7 +613,7 @@ async function call(key,parts,status=()=>{}){
 }
 const CHEESE=`Do not be cheesy. That means: no line that could be printed on a mug, a card or a fridge magnet; no summing up what it meant; no wordplay in titles or headings; no teasing that sounds written for an audience; no praising the place, the people or the friendship in general terms; no exclamation marks; adjectives only when they carry a fact. If the writer gave you a sentence, use their own words nearly as they are, instead of improving them. When unsure between a clever line and a plain one, write the plain one. Read each line back: if a person would be embarrassed to say it out loud to a friend, cut it.`;
 async function ask(key,tone,status){
-  const long=$('len').value==='long',n=photos.length,me=$('me').value.trim(),lang=$('lang').value,mess=$('mess').value.trim(),sample=$('sample').value.trim();
+  const long=$('len').value==='long',n=photos.length,me=$('me').value.trim(),lang=tongue(),mess=$('mess').value.trim(),sample=$('sample').value.trim();
   const want=picked,hint=guessed;
   const shape='{"kind":"trip"|"festival"|"event","occasion":string,"title":string,"hook":string,"sections":[{"heading":string,"text":string,"line":string,"photos":[photo numbers]}],"awards":[{"title":string,"who":string}]}';
   const wish=mode==='wish';
@@ -609,7 +640,7 @@ Example of the right feel (do not reuse it): "We got to the cliff at ten past si
 Never ask readers to tag anyone, or ask friends to send or share photos.
 Facts: use only the notes, details and what is clearly visible. Do not invent places, prices, dishes, events, quotes or feelings of named people. If you know little about a photo, write less. Use only the names given and never guess who someone is.
 Length: title 2 to 5 words; hook one ordinary sentence of at most 14 words, a fact from the trip and not a teaser; at most ${Math.min(n,long?8:6)} sections; heading 1 to 4 words; line is the section said in at most 9 words, as a film subtitle; section text ${long?'50 to 80':tone===PLAIN?'10 to 30':'20 to 40'} words. Use every photo once, in order, at most 3 per section.
-Awards: ${names().length?'one funny, kind award for up to 4 of the named people, each tied to something in the notes or photos. Never about looks, body, religion or background. Title at most 7 words, like something the group would say. Nothing about sending or sharing photos.':'return an empty list.'}
+Awards: ${names().length?'one funny, kind award for up to 4 of the named people, each tied to something in the notes or photos. Never about looks, body, religion or background. Title at most 7 words, like something the group would say. Nothing about sending or sharing photos.':'two or three small joke awards for things you can see or that the writer mentions, such as a scooter or a plate of food; "who" is the thing.'}
 Reply with JSON only: ${shape}`;
   if(wish){
     const bd=wishKind==='birthday',who=heroes().join(' and ')||'them',yrs=$('years').value,we=ours();
@@ -627,12 +658,12 @@ Never: em dashes; groups of three; rhetorical questions; lists of virtues; "anot
 ${CHEESE}
 Facts: use only the notes, details and what is clearly visible. Do not invent shared memories, places, quotes, how they met or how they feel. If you know little, write less. Use only the names given and never guess who someone is.
 Length: title 2 to 5 words; hook one sentence of at most 14 words; at most ${Math.min(n,long?8:6)} sections; heading 1 to 4 words; section text ${tone==='Few words'?'at most 12':long?'40 to 60':tone===PLAIN?'8 to 25':'15 to 35'} words. Use every photo once, in order, at most 3 per section.
-Awards: ${$('awardsOn').checked?'2 to 4 affectionate, funny titles that '+(bd?who+' has':'the two of them have')+' earned, each tied to the notes or photos. Title at most 7 words; "who" is the name it belongs to.':'return an empty list.'}
+Awards: ${true?'2 to 4 affectionate, funny titles that '+(bd?who+' has':'the two of them have')+' earned, each tied to the notes or photos. Title at most 7 words; "who" is the name it belongs to.':'return an empty list.'}
 "kind" is "${wishKind}" and "occasion" is empty.
 Reply with JSON only: ${shape}`;
   }
   const parts=[{text:prompt}];
-  photos.forEach((p,i)=>{parts.push({text:photoLine(p,i)});for(const u of p.frames||[p.small])parts.push({inline_data:{mime_type:'image/jpeg',data:u.split(',')[1]}})});
+  for(const [i,p] of photos.entries()){parts.push({text:photoLine(p,i)});for(const u of await forAI(p))parts.push({inline_data:{mime_type:'image/jpeg',data:u.split(',')[1]}})}
   let b=await call(key,parts,status);const hits=tells(b);
   if(hits.length){status('Taking out the parts that sound like AI');
     try{const c=await call(key,[{text:`You are a sharp blog editor. This post has lines that read as AI-written. Rewrite only those lines in the writer's plain, chatty voice. Keep the facts, names, kind, occasion, language, structure, photo numbers and awards, and keep the length about the same. Add no new facts. No em dashes.
@@ -649,23 +680,20 @@ function tidy(b){
     awards:(Array.isArray(b.awards)?b.awards:[]).map(a=>({title:str(a.title),who:str(a.who)})).filter(a=>a.title&&a.who).slice(0,4)};
   for(const s of Array.isArray(b.sections)?b.sections:[]){const ph=take(s.photos);if(ph.length||str(s.text))out.sections.push({heading:str(s.heading),text:str(s.text),line:str(s.line),photos:ph})}
   photos.filter(p=>!used.has(p)).forEach(p=>{const room=out.sections.find(s=>s.photos.length<3);if(b.ai&&room)room.photos.push(p);else out.sections.push({heading:'',text:p.note.trim(),line:'',photos:[p]})});
-  out.showAwards=$('awardsOn').checked;return out;
+  out.showAwards=$('awardsOn2').checked;return out;
 }
-const fromNotes=()=>tidy({kind:picked||guessed.kind||'trip',occasion:guessed.occasion,title:$('name').value||(mode==='wish'?wishLine():guessed.occasion?guessed.occasion+' '+(photos.find(p=>p.taken)?.taken.getFullYear()||''):[...new Set(photos.map(p=>p.place.trim()).filter(Boolean))].slice(0,2).join(' to ')),hook:$('mess').value.trim().replace(/\s+/g,' ').slice(0,140),sections:photos.map((p,i)=>({text:p.note,photos:[i+1]}))});
-let nudged=false;
 const need=()=>{
   if(!photos.length){$('msg').textContent='Add at least one photo first.';return true}
   if(mode==='wish'&&!heroes().length){$('msg').textContent='Add their name at the top first.';$('hero').focus();return true}
-  if(!nudged&&!$('mess').value.trim()&&!photos.some(p=>p.note.trim())){nudged=true;$('msg').textContent='Add one or two lines '+(mode==='wish'?'about them':'about the photos')+' first. It makes a much better tlog. Tap again to go without.';$('mess').focus();return true}
   return false;
 };
 async function write(tone,msg,wait,btn){
   const key=$('key').value.trim();msg.textContent='';
-  if(!key){msg.textContent='Paste your Gemini key, or use only your own words. The steps to get a key are above.';showSteps(true);return}
-  try{if($('keep').checked)localStorage.setItem('blog-gemini-key',key)}catch(e){}
+  if(!key){msg.textContent='Paste your Gemini key first. The steps to get one are above.';keyState(false);showSteps(true);return}
+  try{if($('keep').checked)localStorage.setItem('blog-gemini-key',key);else localStorage.removeItem('blog-gemini-key')}catch(e){}
   const label=btn.textContent;btn.disabled=true;btn.textContent='Writing';wait.hidden=false;const t0=Date.now();
   let doing='Google is looking at your '+(photos.length>1?photos.length+' photos':'photo');const tick=()=>wait.textContent=doing+' ('+Math.round((Date.now()-t0)/1000)+'s)';tick();const iv=setInterval(tick,1000);
-  try{const b=await ask(key,tone,t=>{doing=t;tick()});b.ai=true;blog=tidy(b);show()}
+  try{const b=await ask(key,tone,t=>{doing=t;tick()});b.ai=true;blog=tidy(b);if($('keep').checked)keyState(true);show()}
   catch(err){msg.textContent=err.message}
   finally{clearInterval(iv);wait.hidden=true;btn.disabled=false;btn.textContent=label}
 }
@@ -683,12 +711,12 @@ Reply with JSON only, in exactly the same shape.`}],t=>wait.textContent=t);
     clearMade();drawBlog();$('cap').value=caption();setView(view);scrollTo(0,0);
   }catch(e){msg.textContent=e.message}finally{btn.disabled=$('rewrite').disabled=false;btn.textContent=label;wait.hidden=true}
 };
-$('plain').onclick=()=>{if(!need()){blog=fromNotes();show()}};
+
 
 /* ---------- result ---------- */
 const isWish=()=>blog.kind==='birthday'||blog.kind==='anniversary';
 let view='post',look='scrapbook';
-const BEST={trip:'scrapbook',festival:'scrapbook',event:'filmi',birthday:'scrapbook',anniversary:'film'};
+const BEST={trip:'sketchbook',festival:'jharokha',event:'cinema',birthday:'bigtype',anniversary:'jharokha'};
 function show(){
   $('again').hidden=!$('key').value.trim();$('tone2').value=$('tone').value;$('msg2').textContent='';
   look=BEST[blog.kind];clearMade();$('form').hidden=true;document.querySelector('.top').hidden=true;$('out').hidden=false;drawBlog();kindLine();setView('post');$('cap').value=caption();scrollTo(0,0);
@@ -700,7 +728,7 @@ function kindLine(){
 }
 function setView(v){
   view=v;for(const [id,n] of [['tReel','reel'],['tSlides','post'],['tStory','story'],['tBlog','blog']])$(id).setAttribute('aria-pressed',n===v);
-  $('shareView').hidden=v==='blog';$('blogView').hidden=v!=='blog';$('capBox').hidden=v==='story';$('linkBox').hidden=v!=='story';
+  $('shareView').hidden=v==='blog';$('blogView').hidden=v!=='blog';$('capBox').hidden=v==='story';$('linkBox').hidden=v!=='story'||!$('endOn').checked;
   if(v==='blog'){$('video').pause();hush()}else render(v);
 }
 $('tReel').onclick=()=>setView('reel');$('tSlides').onclick=()=>setView('post');$('tStory').onclick=()=>setView('story');$('tBlog').onclick=()=>setView('blog');
@@ -730,20 +758,22 @@ function drawBlog(){
   for(const a of prizes()){const d=el('div',null,'award'),x=el('button','Remove','ghost sm x no-print');x.type='button';x.onclick=()=>{blog.awards=blog.awards.filter(b=>b!==a);clearMade();drawBlog();$('cap').value=caption()};d.append(x,edit('b',a,'title'),edit('span',a,'who'));s.append(d)}
   $('addAward').disabled=blog.awards.length>=4;
 }
-$('awardsOn2').onchange=()=>{blog.showAwards=$('awardsOn').checked=$('awardsOn2').checked;if(blog.showAwards&&!blog.awards.length){$('addAward').onclick();return}clearMade();drawBlog();$('cap').value=caption()};
+const redo=()=>{clearMade();drawBlog();$('cap').value=caption();setView(view)};
+$('awardsOn2').onchange=()=>{blog.showAwards=$('awardsOn2').checked;if(blog.showAwards&&!blog.awards.length)$('addAward').onclick();redo()};
+$('endOn').onchange=redo;
 $('addAward').onclick=()=>{
   const left=AWARDS.filter(t=>!blog.awards.some(a=>a.title===t)),free=names().filter(n=>!blog.awards.some(a=>a.who===n));
   blog.awards.push({title:left[Math.floor(Math.random()*left.length)],who:(isWish()?heroes()[0]:free[0])||'Name'});clearMade();drawBlog();$('cap').value=caption();
 };
-const caption=()=>[(isWish()&&blog.title!==wishLine()?wishLine()+'\n':'')+blog.title+(blog.hook?'\n'+blog.hook:''),prizes().map(a=>'🏆 '+a.title+': '+a.who).join('\n'),(isWish()?'Made on ':say('tag')+': ')+URL_SHOW,'#tlog '+(isWish()?'#happy'+blog.kind:blog.occasion?'#'+blog.occasion.replace(/[^\p{L}\p{M}\p{N}]/gu,'').toLowerCase():{trip:'#travellog',festival:'#festival',event:'#photodump'}[blog.kind])].filter(Boolean).join('\n\n');
+const caption=()=>[(isWish()&&blog.title!==wishLine()?wishLine()+'\n':'')+blog.title+(blog.hook?'\n'+blog.hook:''),prizes().map(a=>'🏆 '+a.title+': '+a.who).join('\n'),$('endOn').checked?(isWish()?'Made on ':say('tag')+': ')+URL_SHOW:'','#tlog '+(isWish()?'#happy'+blog.kind:blog.occasion?'#'+blog.occasion.replace(/[^\p{L}\p{M}\p{N}]/gu,'').toLowerCase():{trip:'#travellog',festival:'#festival',event:'#photodump'}[blog.kind])].filter(Boolean).join('\n\n');
 
 const SAY={English:{awards:'awards',trip:'Trip',festival:'Festival',event:'Party',tag:'Make your own tlog',yours:'Your turn',scene:'Scene',starring:'Starring',film:'A film by ',paper:'The Daily Tlog',price:'Price: 2 chai'},
   Hindi:{awards:'अवॉर्ड्स',trip:'ट्रिप',festival:'त्योहार',event:'पार्टी',tag:'अपना tlog बनाओ',yours:'अब आपकी बारी',scene:'सीन',starring:'कलाकार:',film:'निर्देशक: ',paper:'आज की ताज़ा ख़बर',price:'दाम: 2 चाय'},
   Hinglish:{awards:'awards',trip:'Trip',festival:'Festival',event:'Party',tag:'Apna tlog banao',yours:'Ab aapki baari',scene:'Scene',starring:'Starring',film:'A film by ',paper:'Aaj Ki Taaza Khabar',price:'Daam: 2 chai'}};
-const wishLine=()=>{const l=$('lang').value,bd=wishKind==='birthday',n=ours()?'':heroes().join(l==='Hindi'?' और ':l==='Hinglish'?' aur ':' and ');return (l==='Hindi'?(bd?'जन्मदिन मुबारक':'सालगिरह मुबारक'):(bd?'Happy birthday':'Happy anniversary'))+(n?', '+n:'')};
+const wishLine=()=>{const l=tongue(),bd=wishKind==='birthday',n=ours()?'':heroes().join(l==='Hindi'?' और ':l==='Hinglish'?' aur ':' and ');return (l==='Hindi'?(bd?'जन्मदिन मुबारक':'सालगिरह मुबारक'):(bd?'Happy birthday':'Happy anniversary'))+(n?', '+n:'')};
 const WISHSAY={English:{price:'Price: 1 slice of cake',hit:n=>'Superhit for '+n+' years',from:n=>n?'From '+n:'With love',years:'years'},Hindi:{price:'दाम: एक पीस केक',hit:n=>n+' साल से सुपरहिट',from:n=>n?n+' की तरफ़ से':'ढेर सारा प्यार',years:'साल'},Hinglish:{price:'Daam: ek piece cake',hit:n=>n+' saal se superhit',from:n=>n?n+' ki taraf se':'Dher saara pyaar',years:'saal'}};
-const say=k=>{const t=SAY[$('lang').value];
-  if(blog&&isWish()){const w=WISHSAY[$('lang').value];if(k==='awards')return (blog.kind==='birthday'&&heroes()[0]?heroes()[0]:{English:'Anniversary',Hindi:'सालगिरह',Hinglish:'Anniversary'}[$('lang').value])+' '+t.awards;if(k==='yours')return wishLine();if(k==='tag')return w.from($('me').value.trim());if(k==='price')return w.price;if(k===blog.kind)return ALLK[k]}
+const say=k=>{const t=SAY[tongue()];
+  if(blog&&isWish()){const w=WISHSAY[tongue()];if(k==='awards')return (blog.kind==='birthday'&&heroes()[0]?heroes()[0]:{English:'Anniversary',Hindi:'सालगिरह',Hinglish:'Anniversary'}[tongue()])+' '+t.awards;if(k==='yours')return wishLine();if(k==='tag')return w.from($('me').value.trim());if(k==='price')return w.price;if(k===blog.kind)return ALLK[k]}
   return k==='awards'?(blog.occasion||t[blog.kind])+' '+t.awards:t[k]};
 
 /* ---------- pictures and reel (the looks themselves are in looks.js) ---------- */
@@ -756,7 +786,7 @@ let cutter=null;
 const getCutter=()=>cutter||(cutter=new Promise((res,rej)=>{const f=el('iframe');f.hidden=true;f.title='Cut-out helper';const t=setTimeout(()=>rej(Error('slow')),25000);
   addEventListener('message',function ready(e){if(e.source!==f.contentWindow||!e.data.cutReady)return;removeEventListener('message',ready);clearTimeout(t);res(f.contentWindow)});f.src='cut.html';document.body.append(f)}).catch(e=>{cutter=null;throw e}));
 async function cutPeople(p){
-  if(p.cut!==undefined)return;p.cut=null;
+  if(p.cut!==undefined)return;p.cut=p.body=p.cutClean=null;
   if(!p.faces.some(f=>f.h>.07))return;
   try{const win=await getCutter(),small=await createImageBitmap(scaled(p.img,p.w,p.h,900)),ch=new MessageChannel();
     const r=await new Promise((res,rej)=>{const t=setTimeout(()=>rej(Error('slow')),30000);ch.port1.onmessage=e=>{clearTimeout(t);e.data.mask?res(e.data.mask):rej(Error('mask'))};win.postMessage({photo:small},location.origin,[ch.port2,small])});
@@ -771,7 +801,7 @@ async function cutPeople(p){
       if(top<n*.04)for(let i=0;i<top;i++)a[stack[i]*4+3]=0;
       else for(let i=0;i<top;i++){const x=stack[i]%w,y=(stack[i]/w)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
     q.putImageData(d,0,0);const body=T.canvas(w,h),b=body.getContext('2d');b.drawImage(m,0,0);b.globalCompositeOperation='source-in';b.drawImage(p.img,0,0,w,h);
-    const white=T.canvas(w,h),z=white.getContext('2d');z.drawImage(m,0,0);z.globalCompositeOperation='source-in';z.fillStyle='#fff';z.fillRect(0,0,w,h);
+    p.body=body;const clean=T.canvas(x1-x0+1,y1-y0+1);clean.getContext('2d').drawImage(body,-x0,-y0);p.cutClean=clean;const white=T.canvas(w,h),z=white.getContext('2d');z.drawImage(m,0,0);z.globalCompositeOperation='source-in';z.fillStyle='#fff';z.fillRect(0,0,w,h);
     const cw=x1-x0+1,chh=y1-y0+1,out=T.canvas(cw+2*pad,chh+pad),o=out.getContext('2d');
     for(let i=0;i<28;i++){const t=i/28*Math.PI*2;o.drawImage(white,pad-x0+Math.cos(t)*13,pad-y0+Math.sin(t)*13)}o.drawImage(body,pad-x0,pad-y0);p.cut=out;
   }catch(e){/* no cut-out on this device: the looks use framed photos instead */}
@@ -784,26 +814,28 @@ function story(kind){
   const st=star(),all=blog.sections.flatMap(s=>s.photos),t=photos.filter(p=>p.taken).map(p=>p.taken).sort((a,b)=>a-b),places=photos.map(p=>p.place.trim()).filter(Boolean),me=$('me').value.trim(),n=names();
   const span=t[0]?day(t[0])+(day(t[0])===day(t[t.length-1])?'':' to '+day(t[t.length-1]))+' '+t[t.length-1].getFullYear():'';
   const many=isWish()&&t.length&&t[0].getFullYear()!==t[t.length-1].getFullYear();
-  const S={kind:blog.kind,kindName:say(blog.kind),occasion:blog.occasion,title:blog.title||'tlog',hook:blog.hook,star:st,cut:st.cut||null,photos:all,names:isWish()?heroes():[...new Set([me,...n].filter(Boolean))],awards:prizes().slice(0,4),
-    starring:say('starring'),credit:isWish()&&+$('years').value>1?WISHSAY[$('lang').value].hit(+$('years').value):me?say('film')+me:'',scene:say('scene'),paper:say('paper'),price:say('price'),date:many?t[0].getFullYear()+' to '+t[t.length-1].getFullYear():span,place:places[0]||'',mark:isWish()&&+$('years').value>1?$('years').value+'|'+WISHSAY[$('lang').value].years:places[0]||t[0]?[places[0],t[0]&&(places[0]?t[0].getFullYear():day(t[0]))].filter(Boolean).join('|'):'',stampDate:dateStamp(st),tag:say('tag'),url:URL_SHOW,
+  const S={kind:blog.kind,kindName:say(blog.kind),occasion:blog.occasion,title:blog.title||'tlog',hook:blog.hook,star:st,cut:st.cut||null,cutClean:st.cutClean||null,photos:all,names:isWish()?heroes():[...new Set([me,...n].filter(Boolean))],awards:prizes().slice(0,4),
+    starring:say('starring'),credit:isWish()&&+$('years').value>1?WISHSAY[tongue()].hit(+$('years').value):me?say('film')+me:'',scene:say('scene'),paper:say('paper'),price:say('price'),date:many?t[0].getFullYear()+' to '+t[t.length-1].getFullYear():span,place:places[0]||'',mark:isWish()&&+$('years').value>1?$('years').value+'|'+WISHSAY[tongue()].years:places[0]||t[0]?[places[0],t[0]&&(places[0]?t[0].getFullYear():day(t[0]))].filter(Boolean).join('|'):'',stampDate:dateStamp(st),tag:say('tag'),url:$('endOn').checked?URL_SHOW:'',
     photoOf:w=>{const l=all.filter(p=>p.faces.some(f=>f.name===w));return l[0]&&{p:l[0],f:l[0].faces.find(f=>f.name===w)}},
     face:(g,o,w)=>{const {p,f}=o,r=Math.max(f.w*p.w,f.h*p.h)*.8,cx=(f.x+f.w/2)*p.w,cy=(f.y+f.h/2)*p.h;g.drawImage(p.img,cx-r,cy-r,2*r,2*r,0,0,w,w)}};
-  const parts=(kind==='reel'?blog.sections.slice(0,9):blog.sections.slice(0,16)).map((s,i)=>({type:'part',no:i+1,heading:s.heading,text:kind==='reel'?short(s):s.text,line:kind==='post'&&s.text.length<90?s.text:short(s),photos:s.photos.slice(0,3),mark:many?[s.photos[0]?.place.trim(),s.photos[0]?.taken?.getFullYear()].filter(Boolean).join('|'):mark(s),stampDate:dateStamp(s.photos[0])}));
-  const pages=[{type:'cover',photos:[st]},...(kind==='story'?[]:parts),...(S.awards.length?[{type:'awards',heading:say('awards'),photos:[]}]:[]),{type:'end',heading:say('yours'),photos:[]}];
-  pages.forEach((p,i)=>p.i=i);return {S,pages};
+  const parts=(kind==='reel'?blog.sections.slice(0,9):blog.sections.slice(0,16)).map((s,i)=>({type:'part',no:i+1,heading:s.heading,text:kind==='reel'?short(s):s.text,line:kind==='post'&&s.text.length<90?s.text:short(s),photos:s.photos.slice(0,3),mark:many?[s.photos[0]?.place.trim(),s.photos[0]?.taken?.getFullYear()].filter(Boolean).join('|'):mark(s),stampDate:dateStamp(s.photos[0]),clock:!many&&s.photos[0]?.taken?clock(s.photos[0].taken):''}));
+  const pages=[{type:'cover',photos:[st]},...(kind==='story'?parts.slice(0,6):parts),...(S.awards.length?[{type:'awards',heading:say('awards'),photos:[]}]:[]),...($('endOn').checked||isWish()?[{type:'end',heading:say('yours'),photos:[]}]:[])];
+  pages.forEach((p,i)=>p.i=i);S.count=pages.length;return {S,pages};
 }
-async function ready(){for(const p of photos)if(!p.img){const i=new Image();i.src=p.big;await i.decode();p.img=i}}
-function drawLooks(me){
+const ready=()=>Promise.all(photos.map(open1));
+function drawLooks(){
   $('looks').replaceChildren(...Object.entries(T.LOOKS).map(([id,L])=>{const b=el('button'),c=T.canvas(184,230);b.type='button';b.setAttribute('aria-pressed',id===look);b.dataset.id=id;b.append(c,L.name);b.onclick=()=>{look=id;for(const x of $('looks').children)x.setAttribute('aria-pressed',x===b);render(view)};return b}));
-  return (async()=>{const {S,pages}=story('post');for(const b of [...$('looks').children]){await T.loadFonts(b.dataset.id);if(me!==run)return;const c=T.canvas(540,675),g=c.getContext('2d');g.scale(.5,.5);T.still(g,b.dataset.id,pages,0,1350,S,false);b.firstChild.getContext('2d').drawImage(c,0,0,184,230);await pause()}})();
+  return async()=>{const no=$('looks').dataset.for,{S,pages}=story('post');for(const b of [...$('looks').children].sort((x,y)=>(y.dataset.id===look)-(x.dataset.id===look))){await T.loadFonts(b.dataset.id);if(no!==$('looks').dataset.for)return;const c=T.canvas(540,675),g=c.getContext('2d');g.scale(.5,.5);T.still(g,b.dataset.id,pages,0,1350,S,false);b.firstChild.getContext('2d').drawImage(c,0,0,184,230);await new Promise(r=>setTimeout(r,40))}};
 }
+let thumbs=null;const runThumbs=()=>{const t=thumbs;thumbs=null;if(t)t().catch(()=>{})};
 /* ---------- music ---------- */
-const FITS={trip:'road',festival:'dhol',event:'filmi',birthday:'birthday',anniversary:'soft'};
+const FITS={trip:'sunday',festival:'dhol',event:'filmi',birthday:'birthday',anniversary:'soft'};
 let music='',chosen=false,song=null;const player=new Audio();player.preload='none';
 function drawMusic(){
   if(!chosen)music=FITS[blog.kind]||'road';
   const o=(v,t)=>{const e=el('option',t);e.value=v;return e};
-  $('music').replaceChildren(...Object.entries(TlogMusic.BEATS).map(([k,b])=>o(k,b.name)),...(song?[o('own',song.name)]:[]),o('pick',song?'Choose another song from my phone':'Use a song from my phone'),o('','No music, I will add it in Instagram'));
+  const sets={};for(const [k,b] of Object.entries(TlogMusic.BEATS)){if(!sets[b.set]){sets[b.set]=el('optgroup');sets[b.set].label=b.set}sets[b.set].append(o(k,b.name))}
+  $('music').replaceChildren(...Object.values(sets),...(song?[o('own',song.name)]:[]),o('pick',song?'Choose another song from my phone':'Use a song from my phone'),o('','No music, I will add it in Instagram'));
   $('music').value=music;$('hear').hidden=!music;$('songBox').hidden=music!=='own';
   $('musicNote').textContent=music==='own'?'Use songs you have the right to use. Instagram may mute or block others. For famous songs, choose No music and add the song in Instagram.':music?'':'In Instagram, tap the music icon before you post and search for any song.';
 }
@@ -828,8 +860,9 @@ async function render(kind){
   $('share').disabled=$('dl').disabled=$('openIg').disabled=true;$('hint').textContent='';$('shareHelp').textContent='';shots=[];
   try{
     wait('Opening your photos');await ready();if(me!==run)return;
+    if(!star().clip){wait('Framing your photos');await Promise.race([faceRun,new Promise(r=>setTimeout(r,12000))]);if(me!==run)return}
     if(star().cut===undefined&&star().faces.length){wait('Cutting people out for the cover');await cutPeople(star());if(me!==run)return;made={}}
-    if(!$('looks').children.length||$('looks').dataset.for!==String(blogId())){$('looks').dataset.for=blogId();wait('Trying on the looks');await drawLooks(me);if(me!==run)return}
+    if(!$('looks').children.length||$('looks').dataset.for!==String(blogId())){$('looks').dataset.for=blogId();thumbs=drawLooks()}
     await T.loadFonts(look);if(me!==run)return;
     if(!made[id]){
       const {S,pages}=story(kind),list=[];
@@ -850,11 +883,11 @@ async function render(kind){
     shots=made[id];$('reelBar').hidden=true;wait('');
     if(kind==='reel'){const v=$('video');v.hidden=false;v.src=shots[0].url;hush();v.muted=!music;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});if(music)$('hint').textContent='Tap the speaker on the video to hear the music.'});$('hint').textContent=''}
     else{shots.forEach((s,i)=>{const img=el('img');img.width=1080;img.height=H;img.src=s.url;img.alt=(kind==='post'?'Slide ':'Story ')+(i+1);$('strip').append(img)});$('strip').scrollLeft=0;$('hint').textContent=kind==='post'?(photos.some(p=>p.clip)?'Clips are still pictures here. They play in Reel. ':'')+'Swipe to see them all. Change any words in Blog.':''}
-    shareState(kind);
+    shareState(kind);runThumbs();
   }catch(e){if(me===run){console.error(e);wait('');$('reelBar').hidden=true;$('hint').textContent=(kind==='reel'?'The reel':'The pictures')+' could not be made on this device. Try another look, or the Blog tab.'}}
 }
 let blogNo=0,lastBlog='';
-function blogId(){const k=JSON.stringify([blog.kind,blog.title,blog.hook,$('lang').value,$('hero').value,$('years').value,$('me').value,photos.length,star().big.length,photos.filter(p=>p.clip).map(p=>p.clip.start)]);if(k!==lastBlog){lastBlog=k;blogNo++}return blogNo}
+function blogId(){const k=JSON.stringify([blog.kind,blog.title,blog.hook,tongue(),$('hero').value,$('years').value,$('me').value,photos.length,photos.map(p=>p.big.length+p.big.slice(-12)).join(),$('endOn').checked,photos.filter(p=>p.clip).map(p=>p.clip.start)]);if(k!==lastBlog){lastBlog=k;blogNo++}return blogNo}
 
 /* ---------- sharing: websites may not post into Instagram, so hand the files to the phone, which can ---------- */
 const ANDROID=/Android/i.test(navigator.userAgent);
@@ -873,10 +906,11 @@ $('openIg').onclick=async()=>{grabCaption();await saveAll();await new Promise(r=
 async function copy(btn,text){const was=btn.dataset.l||(btn.dataset.l=btn.textContent);try{await navigator.clipboard.writeText(text);btn.textContent='Copied'}catch(e){btn.textContent='Could not copy: '+text.slice(0,60)}setTimeout(()=>btn.textContent=was,2500)}
 $('copyCap').onclick=()=>copy($('copyCap'),$('cap').value);$('copyLink').onclick=()=>copy($('copyLink'),URL_FULL);
 $('print').onclick=()=>print();
-$('save').onclick=()=>{
-  const c=$('story').cloneNode(true);c.querySelectorAll('.no-print').forEach(e=>e.remove());c.querySelectorAll('video').forEach(v=>{const i=el('img');i.src=v.poster;v.replaceWith(i)});c.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
+$('save').onclick=async()=>{
+  await ready();const inside=new Map(photos.map(p=>[p.big,p.clip?p.big:scaled(p.img,p.w,p.h,1400).toDataURL('image/jpeg',.84)]));
+  const c=$('story').cloneNode(true);c.querySelectorAll('.no-print').forEach(e=>e.remove());c.querySelectorAll('video').forEach(v=>{const i=el('img');i.src=v.poster;v.replaceWith(i)});c.querySelectorAll('img').forEach(i=>{i.src=inside.get(i.getAttribute('src'))||i.src});c.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
   const t=el('title',blog.title);
-  const html='<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+t.outerHTML+'<style>'+$('css').textContent+'</style></head><body><main class="wrap"><article class="story">'+c.innerHTML+'</article><p style="margin:30px 0">Made with <a href="'+URL_FULL+'">tlog</a>. Try yours.</p></main></body></html>';
+  const html='<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+t.outerHTML+'<style>'+$('css').textContent+'</style></head><body><main class="wrap"><article class="story">'+c.innerHTML+'</article>'+($('endOn').checked?'<p style="margin:30px 0">Made with <a href="'+URL_FULL+'">tlog</a>. Try yours.</p>':'')+'</main></body></html>';
   const a=el('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
   a.download=(blog.title.replace(/[^\p{L}\p{M}\p{N} _-]+/gu,'').trim()||'tlog')+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 };

@@ -3,8 +3,11 @@
 'use strict';
 /* from: where the beat gets going, so a reel starts on the good part */
 const BEATS={
-  road:{name:'Road trip',bpm:112,bar:4},chill:{name:'Chill',bpm:84,bar:4},dhol:{name:'Dhol',bpm:100,bar:4},
-  filmi:{name:'Filmi',bpm:118,bar:4},birthday:{name:'Birthday',bpm:124,bar:0},soft:{name:'Soft piano',bpm:72,bar:0}
+  sunday:{name:'Sunday drive',bpm:98,bar:4,set:'Easy trip'},seaside:{name:'Seaside',bpm:104,bar:4,set:'Easy trip'},hills:{name:'Morning in the hills',bpm:80,bar:0,set:'Easy trip'},backwaters:{name:'Backwaters',bpm:82,bar:4,set:'Easy trip'},sunset:{name:'Sunset',bpm:88,bar:4,set:'Easy trip'},cloud:{name:'Cloud nine',bpm:108,bar:4,set:'Easy trip'},train:{name:'Slow train',bpm:92,bar:4,set:'Easy trip'},firefly:{name:'Fireflies',bpm:76,bar:4,set:'Easy trip'},
+  dhol:{name:'Dhol',bpm:100,bar:4,set:'Desi'},baraat:{name:'Baraat',bpm:112,bar:4,set:'Desi'},garba:{name:'Garba',bpm:132,bar:4,set:'Desi'},qawwali:{name:'Qawwali claps',bpm:108,bar:0,set:'Desi'},tabla:{name:'Tabla and sitar',bpm:88,bar:4,set:'Desi'},filmi:{name:'Filmi',bpm:118,bar:4,set:'Desi'},
+  road:{name:'Road trip',bpm:112,bar:4,set:'Upbeat'},birthday:{name:'Birthday',bpm:124,bar:0,set:'Upbeat'},house:{name:'House party',bpm:124,bar:4,set:'Upbeat'},disco:{name:'Disco',bpm:116,bar:4,set:'Upbeat'},afro:{name:'Afro',bpm:106,bar:4,set:'Upbeat'},trap:{name:'Trap',bpm:140,bar:0,set:'Upbeat'},synthwave:{name:'Night drive',bpm:100,bar:4,set:'Upbeat'},
+  chill:{name:'Chill',bpm:84,bar:4,set:'Calm'},lofi:{name:'Lo-fi',bpm:74,bar:4,set:'Calm'},campfire:{name:'Campfire guitar',bpm:92,bar:4,set:'Calm'},monsoon:{name:'Monsoon flute',bpm:76,bar:0,set:'Calm'},jazz:{name:'Jazz café',bpm:126,bar:4,set:'Calm'},
+  soft:{name:'Soft piano',bpm:72,bar:0,set:'Emotional'},epic:{name:'Big film moment',bpm:88,bar:4,set:'Emotional'}
 };
 for(const [k,b] of Object.entries(BEATS)){b.url='music/'+k+'.mp3';b.from=b.bar*4*60/b.bpm;b.len=64*60/b.bpm}
 const RATE=48000,decode=data=>new OfflineAudioContext(2,1,RATE).decodeAudioData(data);
