@@ -155,6 +155,9 @@ details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;co
     <p class="note" id="sense" role="status" hidden></p>
     <button type="button" class="ghost sm" id="toWish" hidden>Make it a wish for them instead</button>
     <div class="kinds" id="kinds" role="group" aria-label="What are these photos of"></div>
+    <label for="sample">How do you write? Paste 2 or 3 of your old captions or messages</label>
+    <textarea id="sample" rows="3" maxlength="1500" placeholder="I'll copy how you write, not what it says"></textarea>
+    <p class="note">This is what makes it sound like you. It's remembered on this device. Clear the box to forget it.</p>
     <label><input id="awardsOn" type="checkbox"><span id="awardsL">Add fun awards for my group</span></label>
     <details><summary>Title, style and language</summary>
       <label for="name">Title</label><input id="name" maxlength="60" placeholder="Leave empty and I'll write one">
@@ -164,7 +167,6 @@ details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;co
         <div><label for="lang">Language</label><select id="lang"><option>English</option><option>Hindi</option><option>Hinglish</option></select></div>
         <div><label for="len">Length</label><select id="len"><option value="short">Quick read</option><option value="long">Longer story</option></select></div>
       </div>
-      <label for="sample">Paste a caption or message you wrote</label><textarea id="sample" rows="3" maxlength="1500" placeholder="I'll copy how you write, not what it says"></textarea>
     </details>
   </section>
   <section class="step">
@@ -223,7 +225,7 @@ details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;co
     <article class="story" id="story"></article>
     <div class="panel no-print"><label><input id="awardsOn2" type="checkbox">Show awards</label><button class="ghost" id="addAward">Add an award</button><button id="save">Download the blog</button><button class="ghost" id="print">Print or save as PDF</button></div>
   </div>
-  <div class="panel no-print" id="again"><h2>Not your mood?</h2><label for="tone2">Try another style</label><select id="tone2"></select><button class="ghost" id="rewrite">Rewrite it</button><p class="note">This replaces the words, including your edits.</p><p class="busy" id="writing2" role="status" hidden></p><p class="msg" id="msg2" role="alert"></p></div>
+  <div class="panel no-print" id="again"><h2>Not quite you?</h2><button class="ghost" id="plainer">Too cheesy, make it plainer</button><p class="note">Keeps the story and cuts the trying-too-hard.</p><label for="tone2">Try another style</label><select id="tone2"></select><button class="ghost" id="rewrite">Rewrite it</button><p class="note">This replaces the words, including your edits.</p><p class="busy" id="writing2" role="status" hidden></p><p class="msg" id="msg2" role="alert"></p></div>
   <button class="bare no-print" id="back">Back to photos</button><p class="note no-print" style="text-align:center;margin-bottom:20px">Place names from <a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">GeoNames</a></p>
 </div>
 </main>
@@ -233,7 +235,9 @@ details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;co
 const URL_FULL='https://anuragraj12.github.io/kt',URL_SHOW='anuragraj12.github.io/kt';
 const MODELS=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite'];
 const MAX=12,MAXCLIPS=4,CLIP=3.6;
+const PLAIN='Just me';
 const STYLES={
+  'Just me':'What this person would really type to friends. Say what happened and stop. Flat and a little dry is good. No performing, no building up, no trying to be funny; if something is funny, the fact alone is enough.',
   'Travel blogger':'A personal travel blog people actually follow: first person, opinionated, chatty, a bit untidy. Says what was good and what was not worth it.',
   'Main character':'Present tense, like the opening of a film where the travellers are the leads. Confident, a little dramatic, self-aware.',
   'Roast us':'A best friend lovingly roasting the group for what they did. Tease choices and habits, never looks, body, religion or background.',
@@ -249,6 +253,7 @@ const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.te
 const pause=()=>new Promise(r=>setTimeout(r,30));
 let photos=[],blog=null,busy=0;
 const WISHES={
+  'Just me':'What this person would really say to them. A few true things, said once, in ordinary words. Affection shows in what they noticed, not in declarations.',
   'Funny, then sweet':'Tease them about one real habit for most of it, then say one plain, kind thing near the end and leave it there.',
   'From the heart':'Plain and honest, the way you would say it across a table. Specific, not flowery.',
   'Filmi':'Like the narrator of a big Hindi film introducing the hero. Over the top on purpose, about small everyday things.',
@@ -512,6 +517,8 @@ function sense(){
   drawKinds($('kinds'),picked||kind,k=>{picked=k;sense()});$('mess').placeholder=HINTS[picked||kind||'trip'];
 }
 function drawKinds(box,on,fn){box.replaceChildren(...Object.entries(KINDS).map(([k,t])=>{const b=el('button',t,'sm');b.type='button';b.setAttribute('aria-pressed',k===on);b.onclick=()=>fn(k);return b}))}
+try{$('sample').value=localStorage.getItem('tlog-voice')||''}catch(e){}
+$('sample').onchange=()=>{try{const v=$('sample').value.trim();v?localStorage.setItem('tlog-voice',v):localStorage.removeItem('tlog-voice')}catch(e){}};
 $('mess').oninput=$('name').oninput=()=>{$('msg').textContent='';sense()};setMode('story');
 
 /* ---------- writing ---------- */
@@ -520,7 +527,7 @@ function peopleLine(p){
   return list.map(n=>{const f=p.faces.find(f=>f.name===n);if(!f)return n;const c=f.x+f.w/2;return n+' ('+(c<.38?'left':c>.62?'right':'middle')+')'}).join(', ');
 }
 /* phrases that make writing read as machine-made; any hit sends the draft back for one edit */
-const TELLS=[/[\u2014]|\s\u2013\s/,/\b(unforgettable|breathtaking|picturesque|picture-perfect|hidden gem|paradise|nestled|bustling|vibrant|serene|tapestry|testament|bucket list|must-visit|soul|magical?|whisper(ed|s|ing)?|memories|wanderlust|good vibes|vibes|adventure awaits|golden hour|trip around the sun|partner in crime|couple goals|better half|fine wine|many more)\b/i,
+const TELLS=[/[\u2014]|\s\u2013\s/,/\b(unforgettable|breathtaking|picturesque|picture-perfect|hidden gem|paradise|nestled|bustling|vibrant|serene|tapestry|testament|bucket list|must-visit|soul|magical?|whisper(ed|s|ing)?|memories|wanderlust|good vibes|vibes|adventure awaits|golden hour|trip around the sun|partner in crime|couple goals|better half|fine wine|many more|forever grateful|blessed|heart is full|heart full|core memory|main character|chaos|squad goals|worth it|for the books|made of|stole the show)\b/i,
   /\bnot (just|only|merely)\b/i,/\b(isn't|wasn't|aren't|weren't) (just|about)\b/i,/\b(somehow|little did we know|the kind of|and honestly\?|here's the thing|there's something about|time (stood|stops?|slowed))\b/i,
   /(^|[.!?] )(\S+ ){0,2}\S+[.!] (\S+ ){0,2}\S+[.!] (\S+ ){0,2}\S+[.!]/,/\b(no \w+, no \w+|one \w+, (one|two|zero) \w+, (one|zero|no) \w+)\b/i];
 function tells(b){
@@ -563,6 +570,7 @@ async function call(key,parts,status=()=>{}){
   }
   throw new Error(last||BUSY);
 }
+const CHEESE=`Do not be cheesy. That means: no line that could be printed on a mug, a card or a fridge magnet; no summing up what it meant; no wordplay in titles or headings; no teasing that sounds written for an audience; no praising the place, the people or the friendship in general terms; no exclamation marks; adjectives only when they carry a fact. If the writer gave you a sentence, use their own words nearly as they are, instead of improving them. When unsure between a clever line and a plain one, write the plain one. Read each line back: if a person would be embarrassed to say it out loud to a friend, cut it.`;
 async function ask(key,tone,status){
   const long=$('len').value==='long',n=photos.length,me=$('me').value.trim(),lang=$('lang').value,mess=$('mess').value.trim(),sample=$('sample').value.trim();
   const want=picked,hint=guessed;
@@ -578,18 +586,19 @@ ${sample?'\nThis is how the writer writes. Copy the rhythm, slang, punctuation a
 How to write it:
 - Before writing, look hard at each photo for the thing a friend would point at: a sign, what is on the plate, who is not looking at the camera, the wrong shoes. Write about that, not about the view.
 - Use the time, day and place the way people do: "by six", "second morning", "still in Kollam". Use them to connect one section to the next and to notice gaps, such as a 5 am photo after a late night. Do not recite timestamps.
-- Have opinions. Say if something was overrated, if you would go back, what you would skip, but only where the notes or photos support it.
+- ${tone===PLAIN?'At most one opinion in the whole post. Say if':'Have opinions. Say if'} something was overrated, if you would go back, what you would skip, but only where the notes or photos support it.
 - Uneven sentences. Some run on a bit, with a "because" or an "and then". An aside is fine. Plain words.
 - Sections should flow like one story told by one person, not a set of separate captions.
 - Headings are plain labels a blogger would type, such as a place, a time or the thing itself. Not slogans or puns.
 Never do these, because they make it read as AI:
 - em dashes; groups of three; strings of short fragments; "not just X but Y"; rhetorical questions; a neat moral or punchline closing each section; places or weather described as if they had feelings; a heading followed by a line that explains the joke.
 - unforgettable, breathtaking, hidden gem, paradise, vibrant, bustling, serene, magical, memories, vibes, somehow, "the kind of", or the same ideas in another language.
+${CHEESE}
 Example of what to avoid: "The sunset painted the sky and time stood still. Some places just stay with you."
 Example of the right feel (do not reuse it): "We got to the cliff at ten past six, so it was mostly running down steps in the wrong shoes. Caught the last bit of sun. The photo I have is half somebody's elbow but I'm keeping it."
 Never ask readers to tag anyone, or ask friends to send or share photos.
 Facts: use only the notes, details and what is clearly visible. Do not invent places, prices, dishes, events, quotes or feelings of named people. If you know little about a photo, write less. Use only the names given and never guess who someone is.
-Length: title 2 to 5 words; hook one ordinary sentence of at most 14 words that makes a friend want to read on; at most ${Math.min(n,long?8:6)} sections; heading 1 to 4 words; line is the section said in at most 9 words, as a film subtitle; section text ${long?'50 to 80':'20 to 40'} words. Use every photo once, in order, at most 3 per section.
+Length: title 2 to 5 words; hook one ordinary sentence of at most 14 words, a fact from the trip and not a teaser; at most ${Math.min(n,long?8:6)} sections; heading 1 to 4 words; line is the section said in at most 9 words, as a film subtitle; section text ${long?'50 to 80':tone===PLAIN?'10 to 30':'20 to 40'} words. Use every photo once, in order, at most 3 per section.
 Awards: ${names().length?'one funny, kind award for up to 4 of the named people, each tied to something in the notes or photos. Never about looks, body, religion or background. Title at most 7 words, like something the group would say. Nothing about sending or sharing photos.':'return an empty list.'}
 Reply with JSON only: ${shape}`;
   if(wish){
@@ -597,7 +606,7 @@ Reply with JSON only: ${shape}`;
     prompt=`Make a ${bd?'birthday':'wedding anniversary'} post ${we?'by '+(me||'one of the couple')+' about their own marriage ('+who+')':'for '+who+' from '+(me||'someone who loves them')}. ${we?'':'To the writer they are: '+$('rel').value+'. '}${yrs?(bd?'They are turning '+yrs+'.':'It is '+yrs+' years.'):(bd?'Do not mention or guess their age.':'The number of years is not known, so do not mention one.')}
 ${we?'Speak to the other partner as "you", and say "we" for both.':bd?'Speak to '+who+' as "you".':'Speak to both of them as "you two".'} It should read like it could only be about them.
 Language: ${lang}${lang==='Hindi'?', in Devanagari, the way people speak':lang==='Hinglish'?', in Latin script, mixed the way friends in India text':', plain and conversational'}. In Hindi or Hinglish, choose tum, tu or aap to suit who they are.
-Style: ${WISHES[tone]||WISHES['Funny, then sweet']}
+Style: ${WISHES[tone]||WISHES[PLAIN]}
 ${mess?'\nWhat the writer says about them. This is the heart of it, so build everything around it and come back to it at the end:\n<<<'+mess+'>>>\n':''}${sample?'\nThis is how the writer writes. Copy the rhythm, slang and punctuation, not the content:\n<<<'+sample+'>>>\n':''}
 How to write it:
 - The photos run from oldest to newest. Let that show: what has changed between years and what has not (same pose, same expression, same seat). Use the years, not dates or clock times.
@@ -605,8 +614,9 @@ How to write it:
 - The last section is the wish itself, in one or two plain sentences.
 - Headings are plain: a year, a place or the thing itself. "line" is the section in at most 9 words.
 Never: em dashes; groups of three; rhetorical questions; lists of virtues; "another trip around the sun", "partner in crime", "couple goals", "beautiful soul", "better half", "aging like fine wine", "here's to many more", "words can't describe", or the same ideas in another language. No jokes about looks, weight, getting old, being single, having children, or money. If they are a child, be gentle and leave out their school and where they live. Never ask readers to tag anyone or share photos.
+${CHEESE}
 Facts: use only the notes, details and what is clearly visible. Do not invent shared memories, places, quotes, how they met or how they feel. If you know little, write less. Use only the names given and never guess who someone is.
-Length: title 2 to 5 words; hook one sentence of at most 14 words; at most ${Math.min(n,long?8:6)} sections; heading 1 to 4 words; section text ${tone==='Few words'?'at most 12':long?'40 to 60':'15 to 35'} words. Use every photo once, in order, at most 3 per section.
+Length: title 2 to 5 words; hook one sentence of at most 14 words; at most ${Math.min(n,long?8:6)} sections; heading 1 to 4 words; section text ${tone==='Few words'?'at most 12':long?'40 to 60':tone===PLAIN?'8 to 25':'15 to 35'} words. Use every photo once, in order, at most 3 per section.
 Awards: ${$('awardsOn').checked?'2 to 4 affectionate, funny titles that '+(bd?who+' has':'the two of them have')+' earned, each tied to the notes or photos. Title at most 7 words; "who" is the name it belongs to.':'return an empty list.'}
 "kind" is "${wishKind}" and "occasion" is empty.
 Reply with JSON only: ${shape}`;
@@ -651,6 +661,18 @@ async function write(tone,msg,wait,btn){
 }
 $('ai').onclick=()=>{if(!need())write($('tone').value,$('msg'),$('writing'),$('ai'))};
 $('rewrite').onclick=()=>write($('tone2').value,$('msg2'),$('writing2'),$('rewrite'));
+$('plainer').onclick=async()=>{
+  const key=$('key').value.trim(),btn=$('plainer'),wait=$('writing2'),msg=$('msg2'),label=btn.textContent;msg.textContent='';btn.disabled=$('rewrite').disabled=true;wait.hidden=false;wait.textContent='Making it plainer';
+  try{const now={title:blog.title,hook:blog.hook,sections:blog.sections.map(({heading,text,line})=>({heading,text,line}))},voice=$('sample').value.trim();
+    const c=await call(key,[{text:`This post sounds cheesy to the person who has to put their name on it. Rewrite it the way they would really say it: plainer, shorter, drier. ${CHEESE}
+Cut jokes that are trying. Cut any sentence that only adds feeling. Keep every fact and name, the language, and the number and order of sections. Add nothing new. No em dashes.
+${voice?'This is how they write, so copy it:\n<<<'+voice+'>>>\n':''}${$('mess').value.trim()?'Their own words about it:\n<<<'+$('mess').value.trim()+'>>>\n':''}Post:\n${JSON.stringify(now)}
+Reply with JSON only, in exactly the same shape.`}],t=>wait.textContent=t);
+    if(!Array.isArray(c.sections)||c.sections.length!==blog.sections.length)throw Error('Google sent back something unreadable. Try again.');
+    blog.title=str(c.title)||blog.title;blog.hook=str(c.hook);blog.sections.forEach((s,i)=>{const n=c.sections[i];s.heading=str(n.heading);s.text=str(n.text)||s.text;s.line=str(n.line)});
+    clearMade();drawBlog();$('cap').value=caption();setView(view);scrollTo(0,0);
+  }catch(e){msg.textContent=e.message}finally{btn.disabled=$('rewrite').disabled=false;btn.textContent=label;wait.hidden=true}
+};
 $('plain').onclick=()=>{if(!need()){blog=fromNotes();show()}};
 
 /* ---------- result ---------- */
