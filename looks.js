@@ -250,12 +250,33 @@ async function reelConfig(){
   for(const codec of ['avc1.640028','avc1.4d0028','avc1.42e028']){const c={codec,width:1080,height:1920,bitrate:9e6,framerate:30};try{if((await VideoEncoder.isConfigSupported(c)).supported)return c}catch(e){}}
   return null;
 }
-async function reel(look,pages,S,cfg,tick,stopped){
-  const H=1920,fps=30,m=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H},fastStart:'in-memory'});
-  let bad=null;const enc=new VideoEncoder({output:(c,meta)=>m.addVideoChunk(c,meta),error:e=>bad=e});enc.configure(cfg);
+let bunny=null;
+const getBunny=()=>bunny||(bunny=(async()=>{
+  const M=await import('./lib/mediabunny.min.mjs');
+  return M;
+})().catch(e=>{bunny=null;throw e}));
+/* older iPhones can't make AAC sound themselves, so they get a small encoder */
+let sound=null;
+const canSound=M=>sound||(sound=setSound(M).catch(e=>{sound=null;throw e}));
+async function setSound(M){
+  if(await M.canEncodeAudio('aac',{numberOfChannels:2,sampleRate:48000,bitrate:128000}))return;
+  window.Mediabunny=M;window[Symbol.for('@mediabunny/aac-encoder:workerUrl')]=new URL('lib/mediabunny-aac-encoder.worker.js',location.href).href;
+  await new Promise((res,rej)=>{const s=document.createElement('script');s.src='lib/mediabunny-aac-encoder.min.js';s.onload=res;s.onerror=()=>rej(Error('sound'));document.head.append(s)});
+  MediabunnyAacEncoder.registerAacEncoder();
+}
+async function reel(look,pages,S,cfg,tick,stopped,track){
+  const H=1920,fps=30,M=await getBunny();if(track)await canSound(M);
   const c=canvas(W,H),g=c.getContext('2d'),clips=p=>p.type==='part'?p.photos.filter(q=>q.clip):[],secs=p=>clips(p).length?Math.max(2.2,Math.min(3.6,Math.max(...clips(p).map(q=>q.clip.room())))):p.type==='cover'?2.6:p.type==='awards'?1.4+S.awards.length*.7:p.type==='end'?2.4:p.photos.length>1?2.6:2.2;
-  const total=pages.reduce((a,p)=>a+Math.round(secs(p)*fps),0);let n=0,prev=null;
-  try{for(const p of pages){const frames=Math.round(secs(p)*fps),draw=moving(look,p,H,S),C=clips(p);let every=1,spent=0,steps=0;
+  /* with music, every page lasts a whole number of beats, so it changes on the beat */
+  const beat=track&&track.bpm?60/track.bpm:0,unit=beat?beat*(beat<.62?2:1):0,ends=[];let sum=0;
+  for(const p of pages){const s=secs(p);sum+=unit?Math.max(1,Math.round(s/unit))*unit:s;ends.push(Math.round(sum*fps))}
+  const total=ends[ends.length-1],out=new M.Output({format:new M.Mp4OutputFormat({fastStart:'in-memory'}),target:new M.BufferTarget()}),vid=new M.EncodedVideoPacketSource('avc');out.addVideoTrack(vid,{frameRate:fps});
+  const aud=track?new M.AudioBufferSource({codec:'aac',bitrate:128000}):null;if(aud)out.addAudioTrack(aud);
+  await out.start();let bad=null,adding=Promise.resolve();
+  if(aud){await aud.add(await TlogMusic.mix(track,total/fps));aud.close()}
+  const enc=new VideoEncoder({output:(k,meta)=>{adding=adding.then(()=>vid.add(M.EncodedPacket.fromEncodedChunk(k),meta)).catch(e=>bad=e)},error:e=>bad=e});enc.configure(cfg);
+  let n=0,prev=null,done=false;
+  try{for(const [pi,p] of pages.entries()){const frames=ends[pi]-n,draw=moving(look,p,H,S),C=clips(p);let every=1,spent=0,steps=0;
     for(let i=0;i<frames;i++){
       if(bad)throw bad;if(stopped())return null;
       const t=i/fps;
@@ -269,8 +290,8 @@ async function reel(look,pages,S,cfg,tick,stopped){
     for(const q of C)q.live=null;
     prev=canvas(W,H);prev.getContext('2d').drawImage(c,0,0);
   }
-  await enc.flush();if(bad)throw bad;m.finalize();return new Blob([m.target.buffer],{type:'video/mp4'})}
-  finally{for(const p of pages)for(const q of p.photos)q.live=null;if(enc.state!=='closed')enc.close()}
+  await enc.flush();await adding;if(bad)throw bad;vid.close();await out.finalize();done=true;return new Blob([out.target.buffer],{type:'video/mp4'})}
+  finally{for(const p of pages)for(const q of p.photos)q.live=null;if(enc.state!=='closed')enc.close();if(!done)out.cancel().catch(()=>{})}
 }
 window.TlogLooks={LOOKS,W,still,moving,loadFonts,reel,reelConfig,canvas};
 })();

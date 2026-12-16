@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffd21e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src blob:; frame-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317150e'/%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='%23ffd21e'/%3E%3Cpath d='M9 9h14v4h-5v11h-4V13H9z' fill='%2317150e'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'; worker-src 'self'">
 <title>tlog: turn your photos into a reel, carousel and blog</title>
 <meta name="description" content="Add photos and clips from a trip, festival or party. Get a reel, a carousel and a short blog, ready for Instagram.">
 <meta property="og:title" content="Make your tlog">
@@ -103,6 +104,7 @@ button.bare{background:none;color:#143a78;text-decoration:underline;padding:10px
 .looks{display:flex;gap:10px;overflow-x:auto;margin:0 -18px 14px;padding:4px 18px 6px}
 .looks button{flex:none;width:92px;padding:0;background:none;color:var(--ink);font-size:14px}.looks canvas{display:block;width:92px;height:115px;border-radius:6px;background:var(--sky);margin-bottom:5px}
 .looks button[aria-pressed=true] canvas{outline:4px solid var(--blue);outline-offset:-1px}
+#musicBox{margin-bottom:16px}#musicBox .add{display:flex;gap:8px}#musicBox .add button{width:auto;flex:none}#songAt{padding:0;border:0;height:34px;accent-color:var(--blue)}
 .kinds{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.kinds button{background:var(--sky);color:var(--ink);min-height:44px}.kinds button[aria-pressed=true]{background:var(--ink);color:#fff}
 video{display:block;width:min(74vw,300px);aspect-ratio:9/16;margin:0 auto;background:var(--sky);border-radius:8px}
 details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;color:#143a78}
@@ -198,6 +200,13 @@ details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;co
   <div class="tabs no-print" role="group" aria-label="View"><button id="tReel" aria-pressed="false">Reel</button><button id="tSlides" aria-pressed="true">Carousel</button><button id="tStory" aria-pressed="false">Story</button><button id="tBlog" aria-pressed="false">Blog</button></div>
   <div id="shareView" class="no-print">
     <div class="looks" id="looks" role="group" aria-label="Choose a look"></div>
+    <div id="musicBox" hidden>
+      <label for="music">Music</label>
+      <div class="add"><select id="music"></select><button class="ghost" id="hear" type="button">Listen</button></div>
+      <input id="songFile" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav" hidden>
+      <div id="songBox" hidden><label for="songAt">Start the song at <span id="songTime"></span></label><input id="songAt" type="range" min="0" step=".5"></div>
+      <p class="note" id="musicNote"></p><p class="msg" id="musicMsg" role="alert"></p>
+    </div>
     <p class="busy" id="drawing" role="status">Making your slides</p>
     <div class="bar" id="reelBar" hidden><i id="reelFill"></i></div>
     <video id="video" playsinline loop muted controls hidden></video>
@@ -230,6 +239,7 @@ details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;co
 </div>
 </main>
 <script src="looks.js"></script>
+<script src="music.js"></script>
 <script>
 (()=>{
 const URL_FULL='https://anuragraj12.github.io/kt',URL_SHOW='anuragraj12.github.io/kt';
@@ -691,10 +701,10 @@ function kindLine(){
 function setView(v){
   view=v;for(const [id,n] of [['tReel','reel'],['tSlides','post'],['tStory','story'],['tBlog','blog']])$(id).setAttribute('aria-pressed',n===v);
   $('shareView').hidden=v==='blog';$('blogView').hidden=v!=='blog';$('capBox').hidden=v==='story';$('linkBox').hidden=v!=='story';
-  if(v==='blog')$('video').pause();else render(v);
+  if(v==='blog'){$('video').pause();hush()}else render(v);
 }
 $('tReel').onclick=()=>setView('reel');$('tSlides').onclick=()=>setView('post');$('tStory').onclick=()=>setView('story');$('tBlog').onclick=()=>setView('blog');
-$('back').onclick=()=>{run++;$('video').pause();$('out').hidden=true;document.querySelector('.top').hidden=false;$('form').hidden=false;sense()};
+$('back').onclick=()=>{run++;hush();$('video').pause();$('out').hidden=true;document.querySelector('.top').hidden=false;$('form').hidden=false;sense()};
 function edit(tag,obj,key,cls){const e=el(tag,obj[key],cls);e.contentEditable='true';e.oninput=()=>{obj[key]=e.innerText.trim();if(key==='text')obj.line='';clearMade();$('cap').value=caption()};return e}
 function stamp(s,time){
   const p=s.photos.find(p=>p.place.trim()||p.taken);if(!p)return '';
@@ -787,8 +797,33 @@ function drawLooks(me){
   $('looks').replaceChildren(...Object.entries(T.LOOKS).map(([id,L])=>{const b=el('button'),c=T.canvas(184,230);b.type='button';b.setAttribute('aria-pressed',id===look);b.dataset.id=id;b.append(c,L.name);b.onclick=()=>{look=id;for(const x of $('looks').children)x.setAttribute('aria-pressed',x===b);render(view)};return b}));
   return (async()=>{const {S,pages}=story('post');for(const b of [...$('looks').children]){await T.loadFonts(b.dataset.id);if(me!==run)return;const c=T.canvas(540,675),g=c.getContext('2d');g.scale(.5,.5);T.still(g,b.dataset.id,pages,0,1350,S,false);b.firstChild.getContext('2d').drawImage(c,0,0,184,230);await pause()}})();
 }
+/* ---------- music ---------- */
+const FITS={trip:'road',festival:'dhol',event:'filmi',birthday:'birthday',anniversary:'soft'};
+let music='',chosen=false,song=null;const player=new Audio();player.preload='none';
+function drawMusic(){
+  if(!chosen)music=FITS[blog.kind]||'road';
+  const o=(v,t)=>{const e=el('option',t);e.value=v;return e};
+  $('music').replaceChildren(...Object.entries(TlogMusic.BEATS).map(([k,b])=>o(k,b.name)),...(song?[o('own',song.name)]:[]),o('pick',song?'Choose another song from my phone':'Use a song from my phone'),o('','No music, I will add it in Instagram'));
+  $('music').value=music;$('hear').hidden=!music;$('songBox').hidden=music!=='own';
+  $('musicNote').textContent=music==='own'?'Use songs you have the right to use. Instagram may mute or block others. For famous songs, choose No music and add the song in Instagram.':music?'':'In Instagram, tap the music icon before you post and search for any song.';
+}
+const musicKey=()=>music==='own'?'own'+song.no+'@'+song.from:music;
+function hush(){player.pause();$('hear').textContent='Listen'}
+player.onended=hush;
+$('hear').onclick=()=>{if(!player.paused)return hush();const t=music==='own'?song:TlogMusic.BEATS[music];$('video').pause();const go=()=>{try{player.currentTime=t.from}catch(e){}};player.src=t.url;player.addEventListener('loadedmetadata',go,{once:true});player.play().then(()=>$('hear').textContent='Stop').catch(()=>{$('musicMsg').textContent='The sound did not play. Try again.'})};
+$('music').onchange=()=>{hush();$('musicMsg').textContent='';const v=$('music').value;if(v==='pick'){$('music').value=music;$('songFile').click();return}music=v;chosen=true;drawMusic();render('reel')};
+$('songFile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;$('musicMsg').textContent='';$('musicNote').textContent='Opening your song';
+  try{const t=await TlogMusic.own(f);if(song)URL.revokeObjectURL(song.url);t.no=(song?song.no:0)+1;song=t;music='own';chosen=true;
+    const r=$('songAt');r.max=Math.max(0,Math.floor(t.len-10));r.value=t.from=Math.min(+r.max,0);showAt();drawMusic();render('reel')}
+  catch(err){drawMusic();$('musicMsg').textContent=err.message}
+};
+const showAt=()=>$('songTime').textContent=Math.floor($('songAt').value/60)+':'+String(Math.floor($('songAt').value%60)).padStart(2,'0');
+$('songAt').oninput=showAt;$('songAt').onchange=()=>{hush();song.from=+$('songAt').value;render('reel')};
+
 async function render(kind){
-  const me=++run,H=kind==='post'?1350:1920,id=kind+look,wait=t=>{$('drawing').hidden=!t;if(t)$('drawing').textContent=t};
+  $('musicBox').hidden=kind!=='reel';if(kind==='reel')drawMusic();else hush();
+  const me=++run,H=kind==='post'?1350:1920,id=kind+look+(kind==='reel'?musicKey():''),wait=t=>{$('drawing').hidden=!t;if(t)$('drawing').textContent=t};
   $('strip').replaceChildren();$('strip').classList.toggle('story-size',kind==='story');$('strip').hidden=kind==='reel';$('video').hidden=true;$('video').pause();$('video').removeAttribute('src');$('reelBar').hidden=true;
   $('share').disabled=$('dl').disabled=$('openIg').disabled=true;$('hint').textContent='';$('shareHelp').textContent='';shots=[];
   try{
@@ -801,8 +836,8 @@ async function render(kind){
       if(kind==='reel'){
         if(reelOk===undefined)reelOk=await T.reelConfig();
         if(!reelOk){wait('');$('hint').textContent='This browser cannot make videos. Use the latest Safari or Chrome, or post the carousel.';return}
-        wait('Making your reel. Keep this page open');$('reelBar').hidden=false;$('reelFill').style.width='0';if(!window.Mp4Muxer)await script('mp4-muxer.js');
-        const blob=await T.reel(look,pages,S,reelOk,x=>$('reelFill').style.width=Math.round(x*100)+'%',()=>me!==run);if(me!==run||!blob)return;
+        wait('Making your reel. Keep this page open');$('reelBar').hidden=false;$('reelFill').style.width='0';const track=music==='own'?song:music?await TlogMusic.beat(music):null;
+        const blob=await T.reel(look,pages,S,reelOk,x=>$('reelFill').style.width=Math.round(x*100)+'%',()=>me!==run,track);if(me!==run||!blob)return;
         list.push({file:new File([blob],'tlog-reel-'+look+'.mp4',{type:'video/mp4'}),url:URL.createObjectURL(blob)});
       }else{
         wait(kind==='post'?'Making your carousel':'Making your story');const c=T.canvas(1080,H),g=c.getContext('2d');
@@ -813,7 +848,7 @@ async function render(kind){
       made[id]=list;
     }
     shots=made[id];$('reelBar').hidden=true;wait('');
-    if(kind==='reel'){const v=$('video');v.hidden=false;v.src=shots[0].url;v.play().catch(()=>{});$('hint').textContent='No sound yet on purpose: add a trending song inside Instagram.'}
+    if(kind==='reel'){const v=$('video');v.hidden=false;v.src=shots[0].url;hush();v.muted=!music;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});if(music)$('hint').textContent='Tap the speaker on the video to hear the music.'});$('hint').textContent=''}
     else{shots.forEach((s,i)=>{const img=el('img');img.width=1080;img.height=H;img.src=s.url;img.alt=(kind==='post'?'Slide ':'Story ')+(i+1);$('strip').append(img)});$('strip').scrollLeft=0;$('hint').textContent=kind==='post'?(photos.some(p=>p.clip)?'Clips are still pictures here. They play in Reel. ':'')+'Swipe to see them all. Change any words in Blog.':''}
     shareState(kind);
   }catch(e){if(me===run){console.error(e);wait('');$('reelBar').hidden=true;$('hint').textContent=(kind==='reel'?'The reel':'The pictures')+' could not be made on this device. Try another look, or the Blog tab.'}}
