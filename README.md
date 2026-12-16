@@ -5,7 +5,7 @@ Turn photos and short clips into an Instagram reel, carousel, story and a short 
 Open it: https://anuragraj12.github.io/kt/
 
 - `index.html`: the app
-- `looks.js`: the five looks and the reel maker
+- `looks.js`: the looks and the reel maker
 - `cut.html`, `mp/`: cuts people out of the cover photo, on the device
 - `face/`: matches faces and reads photo details, on the device
 - `music.js`, `music/`: beats, and songs from the phone
