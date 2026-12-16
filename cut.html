@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; connect-src 'self'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>People cut-out</title><script src="mp/selfie_segmentation.js"></script>
+<script>
+/* Runs on the device inside a hidden frame of blog.html: photo in, outline of the people out. Kept apart because this library needs eval. */
+const seg=new SelfieSegmentation({locateFile:f=>'mp/'+f});seg.setOptions({modelSelection:0});
+let port=null;seg.onResults(async r=>{const c=document.createElement('canvas');c.width=r.segmentationMask.width;c.height=r.segmentationMask.height;c.getContext('2d').drawImage(r.segmentationMask,0,0);const b=await createImageBitmap(c);port.postMessage({mask:b},[b])});
+addEventListener('message',async e=>{if(e.origin!==location.origin||!e.data.photo)return;port=e.ports[0];try{await seg.send({image:e.data.photo})}catch(err){port.postMessage({error:true})}});
+parent.postMessage({cutReady:true},location.origin);
+</script>

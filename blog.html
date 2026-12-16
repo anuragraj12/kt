@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffd21e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'">
-<title>tlog: turn your trip photos into a travel blog</title>
-<meta name="description" content="Add your trip photos. Get a short travel blog and slides ready for Instagram.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src blob:; frame-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'">
+<title>tlog: turn your photos into a reel, carousel and blog</title>
+<meta name="description" content="Add photos from a trip, festival or party. Get a reel, a carousel and a short blog, ready for Instagram.">
 <meta property="og:title" content="Make your tlog">
-<meta property="og:description" content="Add your trip photos. Get a short travel blog and slides ready for Instagram.">
+<meta property="og:description" content="Add photos from a trip, festival or party. Get a reel, a carousel and a short blog, ready for Instagram.">
 <meta property="og:image" content="https://anuragraj12.github.io/kt/tlog-preview.jpg">
 <meta property="og:url" content="https://anuragraj12.github.io/kt/blog">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,6 +20,15 @@
 @font-face{font-family:Hind;font-weight:400;font-display:swap;src:url(fonts/hind-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC}
 @font-face{font-family:Hind;font-weight:600;font-display:swap;src:url(fonts/hind-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
 @font-face{font-family:Hind;font-weight:600;font-display:swap;src:url(fonts/hind-devanagari-600-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Kalam";font-weight:700;src:url(fonts/kalam-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:"Kalam";font-weight:700;src:url(fonts/kalam-devanagari-700-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Rozha One";font-weight:400;src:url(fonts/rozha-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:"Rozha One";font-weight:400;src:url(fonts/rozha-one-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Yatra One";font-weight:400;src:url(fonts/yatra-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:"Yatra One";font-weight:400;src:url(fonts/yatra-one-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Martel";font-weight:400;src:url(fonts/martel-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:"Martel";font-weight:400;src:url(fonts/martel-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:VT323;src:url(fonts/vt323-latin-400-normal.woff2) format("woff2")}
 </style>
 <style id="css">
 :root{--yellow:#ffd21e;--ink:#17150e;--blue:#1d4e9e;--sky:#d9e9f5;--line:#c4d3e0;--soft:#51606e;--red:#b92d1c}
@@ -87,6 +96,14 @@ button.bare{background:none;color:#143a78;text-decoration:underline;padding:10px
 .panel{margin:26px 0}.panel button{margin-top:10px}
 #cap{height:190px;line-height:1.4}
 [contenteditable]{border-radius:4px}[contenteditable]:focus{outline:2px dashed var(--blue);outline-offset:4px}
+.looks{display:flex;gap:10px;overflow-x:auto;margin:0 -18px 14px;padding:4px 18px 6px}
+.looks button{flex:none;width:92px;padding:0;background:none;color:var(--ink);font-size:14px}.looks canvas{display:block;width:92px;height:115px;border-radius:6px;background:var(--sky);margin-bottom:5px}
+.looks button[aria-pressed=true] canvas{outline:4px solid var(--blue);outline-offset:-1px}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.kinds button{background:var(--sky);color:var(--ink);min-height:44px}.kinds button[aria-pressed=true]{background:var(--ink);color:#fff}
+video{display:block;width:min(74vw,300px);aspect-ratio:9/16;margin:0 auto;background:var(--sky);border-radius:8px}
+details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;color:#143a78}
+#mess{font-size:18px;border:2.5px solid var(--ink)}
+.ph details{margin:2px 0 0}.ph summary{font-size:15px;padding:4px 0}
 .x{float:right;margin:-4px -6px 0 8px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:3s!important;transition:none!important}}
 @media print{.no-print,.top,.lead{display:none!important}#blogView{display:block!important}.story img{max-height:80vh;object-fit:contain}}
@@ -96,17 +113,7 @@ button.bare{background:none;color:#143a78;text-decoration:underline;padding:10px
 <header class="top"><div class="board"><h1>tlog</h1><p>AI travel blog</p></div><div class="track"></div></header>
 <main class="wrap">
 <div id="form" class="no-print">
-  <p class="lead">Add your trip photos. Get a short blog and slides ready for Instagram.</p><br>
-  <section class="step">
-    <h2>Your trip</h2>
-    <label for="name">Trip name</label><input id="name" maxlength="60" placeholder="Four of us in Kerala">
-    <label for="me">Your name</label><input id="me" maxlength="24" autocomplete="given-name" placeholder="The blog is written as you">
-    <div class="row">
-      <div><label for="tone">Style</label><select id="tone"></select></div>
-      <div><label for="lang">Language</label><select id="lang"><option>English</option><option>Hindi</option><option>Hinglish</option></select></div>
-      <div><label for="len">Length</label><select id="len"><option value="short">Quick read</option><option value="long">Longer story</option></select></div>
-    </div>
-  </section>
+  <p class="lead">Add photos from a trip, festival or party. Get a reel, a carousel and a short blog for Instagram.</p><br>
   <section class="step">
     <h2>Photos</h2>
     <label class="pick" for="files" id="pick">Add up to 12 photos</label><input id="files" type="file" accept="image/*" multiple style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
@@ -124,33 +131,49 @@ button.bare{background:none;color:#143a78;text-decoration:underline;padding:10px
     <div id="list"></div>
   </section>
   <section class="step">
-    <h2>Make it sound like you</h2>
-    <p class="note" style="margin:0">Both are optional, and they make the biggest difference.</p>
-    <label for="mess">What went wrong, or the joke only your group gets?</label><textarea id="mess" rows="3" maxlength="600" placeholder="We missed the 6 am train because of one person's hair"></textarea>
-    <label for="sample">Paste a caption or message you wrote</label><textarea id="sample" rows="3" maxlength="1500" placeholder="The blog will copy how you write, not what it says"></textarea>
+    <h2 id="sayQ">Tell me about these photos</h2>
+    <label for="mess" id="messL" style="margin-top:0">One or two lines, like you'd text a friend</label>
+    <textarea id="mess" rows="3" maxlength="600"></textarea>
+    <p class="note" id="sense" role="status" hidden></p>
+    <div class="kinds" id="kinds" role="group" aria-label="What are these photos of"></div>
+    <details><summary>Title, style and language</summary>
+      <label for="name">Title</label><input id="name" maxlength="60" placeholder="Leave empty and I'll write one">
+      <label for="me">Your name</label><input id="me" maxlength="24" autocomplete="given-name" placeholder="It is written as you">
+      <div class="row">
+        <div><label for="tone">Style</label><select id="tone"></select></div>
+        <div><label for="lang">Language</label><select id="lang"><option>English</option><option>Hindi</option><option>Hinglish</option></select></div>
+        <div><label for="len">Length</label><select id="len"><option value="short">Quick read</option><option value="long">Longer story</option></select></div>
+      </div>
+      <label for="sample">Paste a caption or message you wrote</label><textarea id="sample" rows="3" maxlength="1500" placeholder="I'll copy how you write, not what it says"></textarea>
+    </details>
   </section>
   <section class="step">
-    <h2>Write it</h2>
+    <h2>Make it</h2>
     <label for="key">Your Gemini API key</label><input id="key" type="password" autocomplete="off" placeholder="Paste your key">
     <label><input id="keep" type="checkbox">Remember the key on this device</label>
     <p class="note">Get a key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> (18+). Your photos, names, notes, and the times and places shown go from your phone straight to Google. On the free tier Google may use them to improve its products and people may review them, so skip tickets, IDs and anything private.</p>
     <p class="msg" id="msg" role="alert"></p>
     <p class="busy" id="writing" role="status" hidden></p>
-    <br><button class="hot" id="ai">Write my tlog with AI</button>
+    <br><button class="hot" id="ai">Make my tlog with AI</button>
     <p class="note" style="text-align:center;margin:8px 0">or</p>
-    <button class="ghost" id="plain">Use my notes only (no key, nothing sent)</button>
+    <button class="ghost" id="plain">Use only my own words (no key, nothing sent)</button>
   </section>
 </div>
 <div id="out" hidden>
-  <div class="tabs no-print" role="group" aria-label="View"><button id="tSlides" aria-pressed="true">Slides</button><button id="tStory" aria-pressed="false">Story</button><button id="tBlog" aria-pressed="false">Blog</button></div>
+  <p class="note no-print" id="kindNote"></p><div class="kinds no-print" id="kinds2" role="group" aria-label="What are these photos of"></div>
+  <div class="tabs no-print" role="group" aria-label="View"><button id="tReel" aria-pressed="false">Reel</button><button id="tSlides" aria-pressed="true">Carousel</button><button id="tStory" aria-pressed="false">Story</button><button id="tBlog" aria-pressed="false">Blog</button></div>
   <div id="shareView" class="no-print">
+    <div class="looks" id="looks" role="group" aria-label="Choose a look"></div>
     <p class="busy" id="drawing" role="status">Making your slides</p>
+    <div class="bar" id="reelBar" hidden><i id="reelFill"></i></div>
+    <video id="video" playsinline loop muted controls hidden></video>
     <div class="strip" id="strip" tabindex="0" aria-label="Your slides, scroll sideways"></div>
     <p class="note" id="hint"></p>
     <div class="panel">
       <button class="hot" id="share" disabled>Share to Instagram</button>
       <p class="note" id="shareHelp"></p>
-      <button class="ghost" id="dl" disabled>Download the pictures</button>
+      <button id="openIg" hidden>Save and open Instagram</button>
+      <button class="ghost" id="dl" disabled>Save to this device</button>
     </div>
     <div class="panel" id="capBox">
       <h2>Caption</h2>
@@ -159,7 +182,7 @@ button.bare{background:none;color:#143a78;text-decoration:underline;padding:10px
     </div>
     <div class="panel" id="linkBox">
       <h2>Try yours link</h2>
-      <p>In your Instagram story, tap the sticker icon, choose Link and paste this. Put it over the white box so friends can tap it.</p>
+      <p>In your Instagram story, tap the sticker icon, choose Link and paste this. Put it over the web address on the last picture so friends can tap it.</p>
       <button class="ghost" id="copyLink">Copy link</button>
     </div>
   </div>
@@ -172,10 +195,11 @@ button.bare{background:none;color:#143a78;text-decoration:underline;padding:10px
   <button class="bare no-print" id="back">Back to photos</button><p class="note no-print" style="text-align:center;margin-bottom:20px">Place names from <a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">GeoNames</a></p>
 </div>
 </main>
+<script src="looks.js"></script>
 <script>
 (()=>{
 const URL_FULL='https://anuragraj12.github.io/kt/blog',URL_SHOW='anuragraj12.github.io/kt/blog';
-const MODELS=['gemini-3.8-flash','gemini-3.5-flash-lite'];
+const MODELS=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite'];
 const MAX=12;
 const STYLES={
   'Travel blogger':'A personal travel blog people actually follow: first person, opinionated, chatty, a bit untidy. Says what was good and what was not worth it.',
@@ -254,24 +278,24 @@ $('files').onchange=async e=>{
   if(!busy){$('load').hidden=true}
   const blank=photos.length&&photos.every(p=>p.lat==null&&!p.place);$('placeNote').hidden=!blank;
   $('placeNote').textContent='Your phone did not share where these were taken. Type a place under a photo, or on iPhone tap Options in the photo picker and turn on Location.';
-  findFaces(batch);
+  sense();findFaces(batch);
 };
 function lock(){for(const id of ['ai','plain'])$(id).disabled=busy>0}
 function makeRow(p){
   const row=el('div',null,'ph'),side=el('div'),left=el('div'),acts=el('div',null,'acts');
   p.pic=el('div','Loading','pic load');
-  const note=el('textarea');note.placeholder='What happened here?';note.maxLength=300;note.oninput=()=>p.note=note.value;note.setAttribute('aria-label','What happened in this photo');
+  const note=el('textarea');note.placeholder='Add a note (optional)';note.maxLength=300;note.oninput=()=>p.note=note.value;note.setAttribute('aria-label','What happened in this photo');
   p.who=el('input');p.who.placeholder="Who's here? Garima, Aniket";p.who.maxLength=120;p.who.oninput=()=>p.people=p.who.value;p.who.setAttribute('aria-label',"Who is in this photo");
   p.where=el('input');p.where.placeholder='Where?';p.where.maxLength=60;p.where.oninput=()=>p.place=p.where.value;p.where.setAttribute('aria-label','Where was this photo taken');
   left.append(p.pic);if(p.taken)left.append(el('p',day(p.taken)+', '+clock(p.taken),'when'));
   p.up=el('button','Move up','ghost sm');const del=el('button','Remove','ghost sm');p.up.type=del.type='button';
   p.up.onclick=()=>{const i=photos.indexOf(p);if(i>0){[photos[i-1],photos[i]]=[photos[i],photos[i-1]];order()}};
   del.onclick=()=>drop(p);
-  acts.append(p.up,del);side.append(note,p.who,p.where,acts);row.append(left,side);p.row=row;
+  acts.append(p.up,del);const more=el('details');more.append(el('summary','Who and where'),p.who,p.where);side.append(note,more,acts);row.append(left,side);p.row=row;
 }
 function paint(p){const img=el('img');img.src=p.big;img.alt='Your photo';p.pic.className='pic';p.pic.replaceChildren(img)}
 function order(){photos.forEach((p,i)=>{p.up.disabled=!i;if($('list').children[i]!==p.row)$('list').insertBefore(p.row,$('list').children[i]||null)})}
-function drop(p){photos=photos.filter(x=>x!==p);p.row.remove();for(const x of groups)x.faces=x.faces.filter(f=>f.p!==p);groups=groups.filter(x=>x.faces.length);order();nextFace()}
+function drop(p){photos=photos.filter(x=>x!==p);p.row.remove();for(const x of groups)x.faces=x.faces.filter(f=>f.p!==p);groups=groups.filter(x=>x.faces.length);order();nextFace();sense()}
 
 /* ---------- people: matched on the phone, named once by the person, never saved ---------- */
 let groups=[],current=null,faceRun=Promise.resolve(),engine=null;
@@ -358,6 +382,33 @@ $('who-name').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();nameFace(e.ta
 $('who-skip').onclick=()=>{if(current)current.skip=true;nextFace()};
 $('who-stop').onclick=()=>{groups.forEach(x=>{if(!x.name)x.skip=true});nextFace()};
 
+/* ---------- trip, festival or event? a first guess here from words, dates and places; with AI the photos decide ---------- */
+const WORDS=[['festival',/\b(diwali|deepavali|holi|eid|christmas|xmas|navratri|garba|dandiya|durga puja|pujo|dussehra|onam|pongal|lohri|sankranti|uttarayan|ganesh|ganpati|janmashtami|raksha bandhan|rakhi|chhath|karwa chauth|bihu|baisakhi|halloween|thanksgiving)\b/i],
+  ['festival',/(दिवाली|दीवाली|दीपावली|होली|ईद|क्रिसमस|नवरात्रि|गरबा|दुर्गा पूजा|दशहरा|ओणम|पोंगल|लोहड़ी|संक्रांति|गणेश|जन्माष्टमी|राखी|छठ)/],
+  ['event',/\b(wedding|shaadi|sangeet|mehendi|haldi|reception|engagement|birthday|bday|anniversary|concert|gig|farewell|graduation|convocation|baby shower|housewarming|griha pravesh|reunion|party|match|marathon|conference|office party|team outing)\b/i],
+  ['event',/(शादी|संगीत|मेहंदी|हल्दी|सगाई|जन्मदिन|सालगिरह|पार्टी)/],
+  ['trip',/\b(trip|trek|hike|road ?trip|travel(led|ling)?|vacation|holiday|flight|train|beach|itinerary|backpacking|ghoom\w*|safar|yatra)\b/i],['trip',/(यात्रा|सफ़र|सफर|घूमने|ट्रिप)/]];
+const DATES={'12-24':'Christmas','12-25':'Christmas','2025-10-20':'Diwali','2026-11-08':'Diwali','2027-10-29':'Diwali','2025-03-14':'Holi','2026-03-04':'Holi','2027-03-22':'Holi'};
+const KINDS={trip:'Trip',festival:'Festival',event:'Event'};
+const HINTS={trip:"Four of us in Kerala, missed the early train because of one person's hair",festival:'First Diwali in the new flat, the rangoli took four hours and one cat',event:"Riya's sangeet, we practised for two weeks and still forgot step three"};
+let picked='',guessed={kind:'',occasion:''};
+const cap1=t=>t.charAt(0).toUpperCase()+t.slice(1).toLowerCase();
+const iso=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+function sense(){
+  const said=[$('mess').value,$('name').value,...photos.map(p=>p.note)].join(' '),dated=photos.filter(p=>p.taken),days=[...new Set(dated.map(p=>iso(p.taken)))],spots=new Set(photos.map(p=>p.place.trim()).filter(Boolean));
+  let kind='',occasion='',why='';
+  for(const [k,r] of WORDS){const m=said.match(r);if(m){kind=k;occasion=k==='trip'?'':cap1(m[0]);why='from what you wrote';break}}
+  if(!kind&&days.length&&days.length<=2){const d=days.map(x=>DATES[x]||DATES[x.slice(5)]).find(Boolean);if(d){kind='festival';occasion=d;why='from the date'}}
+  if(!kind&&(spots.size>1||days.length>2)){kind='trip';why=spots.size>1?'from the places':'from the dates'}
+  guessed={kind,occasion};
+  $('sense').hidden=!photos.length;
+  $('sense').textContent=picked?'':kind?'Looks like '+(occasion||'a '+KINDS[kind].toLowerCase())+', '+why+'. Tap to change.':'I can\'t tell yet if this is a trip, festival or event. Tap one, or let the AI work it out from the photos.';
+  if(picked)$('sense').hidden=true;
+  drawKinds($('kinds'),picked||kind,k=>{picked=k;sense()});$('mess').placeholder=HINTS[picked||kind||'trip'];
+}
+function drawKinds(box,on,fn){box.replaceChildren(...Object.entries(KINDS).map(([k,t])=>{const b=el('button',t,'sm');b.type='button';b.setAttribute('aria-pressed',k===on);b.onclick=()=>fn(k);return b}))}
+$('mess').oninput=$('name').oninput=()=>{$('msg').textContent='';sense()};sense();
+
 /* ---------- writing ---------- */
 function peopleLine(p){
   const list=p.people.split(',').map(s=>s.trim()).filter(Boolean);
@@ -368,7 +419,7 @@ const TELLS=[/[\u2014]|\s\u2013\s/,/\b(unforgettable|breathtaking|picturesque|pi
   /\bnot (just|only|merely)\b/i,/\b(isn't|wasn't|aren't|weren't) (just|about)\b/i,/\b(somehow|little did we know|the kind of|and honestly\?|here's the thing|there's something about|time (stood|stops?|slowed))\b/i,
   /(^|[.!?] )(\S+ ){0,2}\S+[.!] (\S+ ){0,2}\S+[.!] (\S+ ){0,2}\S+[.!]/,/\b(no \w+, no \w+|one \w+, (one|two|zero) \w+, (one|zero|no) \w+)\b/i];
 function tells(b){
-  const out=[],all=[b.title,b.hook,...(b.sections||[]).flatMap(s=>[s.heading,s.text])].map(str).filter(Boolean);
+  const out=[],all=[b.title,b.hook,...(b.sections||[]).flatMap(s=>[s.heading,s.text,s.line])].map(str).filter(Boolean);
   for(const t of all)for(const r of TELLS){const m=t.match(r);if(m){out.push('"'+m[0].trim().slice(0,60)+'" in: '+t.slice(0,90));break}}
   const ends=(b.sections||[]).filter(s=>{const l=str(s.text).split(/[.!?]+\s*/).filter(Boolean);return l.length>1&&l[l.length-1].split(/\s+/).length<=4}).length;
   if(ends>1)out.push('Several sections end on a short punchline. Keep at most one.');
@@ -379,31 +430,45 @@ function photoLine(p,i){
   const d0=t&&new Date(first),n=t?Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(d0.getFullYear(),d0.getMonth(),d0.getDate()))/864e5)+1:0;
   return 'Photo '+(i+1)+'. Taken: '+(t?t.toLocaleDateString('en-GB',{weekday:'long'})+' '+day(t)+', '+clock(t)+' (day '+n+' of the photos)':'unknown')+'. Place: '+(p.place.trim()||'unknown')+'. People: '+(peopleLine(p)||'not named')+'. Note: '+(p.note.trim()||'none');
 }
-async function call(key,parts){
-  let last;
-  for(const model of MODELS){
-    const stop=new AbortController(),t=setTimeout(()=>stop.abort(),120000);let r,j;
-    try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{method:'POST',signal:stop.signal,
-      headers:{'Content-Type':'application/json','x-goog-api-key':key},
-      body:JSON.stringify({contents:[{parts}],generationConfig:{responseMimeType:'application/json'}})});
-      j=await r.json().catch(()=>({}));
-    }catch(e){throw new Error(stop.signal.aborted?'Google took too long. Try again.':'no connection to Google. Check your internet.')}
-    finally{clearTimeout(t)}
-    if(r.ok){const text=(j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('').replace(/^\s*```(json)?|```\s*$/g,'');
-      try{return JSON.parse(text)}catch(e){last='Google sent back something unreadable. Try again.';continue}}
-    last=j.error?.message||('Google returned error '+r.status);
-    if(![404,429,500,503].includes(r.status))break;
+/* Google is often busy for a few seconds: try each model, wait, then go round again */
+const BUSY='Google is very busy right now. Nothing is lost: wait a minute and tap again, or use only your own words.';
+async function call(key,parts,status=()=>{}){
+  let last='';
+  for(const wait of [0,4,12]){
+    if(wait)for(let s=wait;s>0;s--){status('Google is busy. Trying again in '+s);await new Promise(r=>setTimeout(r,1000))}
+    let busyNow=false;
+    for(const model of MODELS){
+      const stop=new AbortController(),t=setTimeout(()=>stop.abort(),90000);let r,j;
+      try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{method:'POST',signal:stop.signal,
+        headers:{'Content-Type':'application/json','x-goog-api-key':key},
+        body:JSON.stringify({contents:[{parts}],generationConfig:{responseMimeType:'application/json'}})});
+        j=await r.json().catch(()=>({}));
+      }catch(e){if(!stop.signal.aborted)throw new Error('There is no connection to Google. Check your internet.');last='Google took too long. Try again.';busyNow=true;continue}
+      finally{clearTimeout(t)}
+      if(r.ok){const text=(j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('').replace(/^\s*```(json)?|```\s*$/g,'');
+        try{return JSON.parse(text)}catch(e){last='Google sent back something unreadable. Try again.';busyNow=true;continue}}
+      const m=j.error?.message||'';
+      if([500,502,503,504].includes(r.status)){last=BUSY;busyNow=true;continue}
+      if(r.status===429){last=last||'Your key has used up its free limit for now. Try again later, or use only your own words.';continue}
+      if(r.status===404){last=last||m;continue}
+      if(/api key/i.test(m))throw new Error('Google did not accept that key. Check it and paste it again.');
+      throw new Error(m||('Google returned error '+r.status));
+    }
+    if(!busyNow)break;
   }
-  throw new Error(last);
+  throw new Error(last||BUSY);
 }
 async function ask(key,tone,status){
   const long=$('len').value==='long',n=photos.length,me=$('me').value.trim(),lang=$('lang').value,mess=$('mess').value.trim(),sample=$('sample').value.trim();
-  const shape='{"title":string,"hook":string,"sections":[{"heading":string,"text":string,"photos":[photo numbers]}],"awards":[{"title":string,"who":string}]}';
-  const prompt=`Write a real person's travel blog post about the trip "${$('name').value.trim()||'Our trip'}".
+  const want=picked,hint=guessed;
+  const shape='{"kind":"trip"|"festival"|"event","occasion":string,"title":string,"hook":string,"sections":[{"heading":string,"text":string,"line":string,"photos":[photo numbers]}],"awards":[{"title":string,"who":string}]}';
+  const prompt=`Write a real person's blog post about these photos.${$('name').value.trim()?' They call it "'+$('name').value.trim()+'".':''}
+First work out what the photos are of. ${want?'The writer says it is a '+want+(hint.occasion&&hint.kind===want?' ('+hint.occasion+')':'')+'.':'Decide from the clothes, food, lights, decorations, rituals, places, dates and the writer\'s words.'+(hint.kind?' A first guess is '+(hint.occasion||hint.kind)+', which may be wrong.':'')} Return "kind" (trip = going somewhere, festival = a public or religious celebration, event = a wedding, birthday, concert, party and so on) and "occasion" (its name in 1 to 3 words in ${lang==='Hindi'?'Hindi':'English'}, such as Diwali or Wedding, or empty for a trip or if you are not sure). Do not guess anyone's religion.
+Write for that occasion. A trip is about getting there and what happened. A festival is about this home and these people and the preparations that went wrong, not what the festival means. An event is about who did what, the food, the dancing, the late arrivals.
 The writer is ${me||'one of the group'}. Write as "I" and "we".${me?' Never mention '+me+' in the third person.':''}
 Language: ${lang}${lang==='Hindi'?', in Devanagari, the way people speak and not textbook Hindi':lang==='Hinglish'?', in Latin script, mixed the way friends in India text':', plain and conversational'}.
 Style: ${STYLES[tone]}
-${sample?'\nThis is how the writer writes. Copy the rhythm, slang, punctuation and sentence length. Do not reuse its content:\n<<<'+sample+'>>>\n':''}${mess?'\nWhat the writer says about the trip. This is the best material you have, so build the post around it:\n<<<'+mess+'>>>\n':''}
+${sample?'\nThis is how the writer writes. Copy the rhythm, slang, punctuation and sentence length. Do not reuse its content:\n<<<'+sample+'>>>\n':''}${mess?'\nWhat the writer says about the photos. This is the best material you have, so build the post around it:\n<<<'+mess+'>>>\n':''}
 How to write it:
 - Before writing, look hard at each photo for the thing a friend would point at: a sign, what is on the plate, who is not looking at the camera, the wrong shoes. Write about that, not about the view.
 - Use the time, day and place the way people do: "by six", "second morning", "still in Kollam". Use them to connect one section to the next and to notice gaps, such as a 5 am photo after a late night. Do not recite timestamps.
@@ -417,31 +482,36 @@ Never do these, because they make it read as AI:
 Example of what to avoid: "The sunset painted the sky and time stood still. Some places just stay with you."
 Example of the right feel (do not reuse it): "We got to the cliff at ten past six, so it was mostly running down steps in the wrong shoes. Caught the last bit of sun. The photo I have is half somebody's elbow but I'm keeping it."
 Facts: use only the notes, details and what is clearly visible. Do not invent places, prices, dishes, events, quotes or feelings of named people. If you know little about a photo, write less. Use only the names given and never guess who someone is.
-Length: title 2 to 5 words; hook one ordinary sentence of at most 14 words that makes a friend want to read on; at most ${Math.min(n,long?8:6)} sections; heading 1 to 4 words; section text ${long?'50 to 80':'20 to 40'} words. Use every photo once, in order, at most 3 per section.
+Length: title 2 to 5 words; hook one ordinary sentence of at most 14 words that makes a friend want to read on; at most ${Math.min(n,long?8:6)} sections; heading 1 to 4 words; line is the section said in at most 9 words, as a film subtitle; section text ${long?'50 to 80':'20 to 40'} words. Use every photo once, in order, at most 3 per section.
 Awards: ${names().length?'one funny, kind award for up to 4 of the named people, each tied to something in the notes or photos. Never about looks, body, religion or background. Title at most 7 words, like something the group would say.':'return an empty list.'}
 Reply with JSON only: ${shape}`;
   const parts=[{text:prompt}];
   photos.forEach((p,i)=>{parts.push({text:photoLine(p,i)});parts.push({inline_data:{mime_type:'image/jpeg',data:p.small.split(',')[1]}})});
-  let b=await call(key,parts);const hits=tells(b);
+  let b=await call(key,parts,status);const hits=tells(b);
   if(hits.length){status('Taking out the parts that sound like AI');
-    try{const c=await call(key,[{text:`You are a sharp blog editor. This post has lines that read as AI-written. Rewrite only those lines in the writer's plain, chatty voice. Keep the facts, names, language, structure, photo numbers and awards, and keep the length about the same. Add no new facts. No em dashes.
+    try{const c=await call(key,[{text:`You are a sharp blog editor. This post has lines that read as AI-written. Rewrite only those lines in the writer's plain, chatty voice. Keep the facts, names, kind, occasion, language, structure, photo numbers and awards, and keep the length about the same. Add no new facts. No em dashes.
 Problems:\n- ${hits.join('\n- ')}
 ${sample?'The writer\'s own writing, for voice only:\n<<<'+sample+'>>>\n':''}Post:\n${JSON.stringify(b)}
 Reply with JSON only, in the same shape: ${shape}`}]);
-      if(Array.isArray(c.sections)&&c.sections.length===b.sections.length&&c.sections.every(s=>str(s.text)))b={...c,sections:c.sections.map((s,i)=>({...s,photos:b.sections[i].photos}))}}catch(e){/* keep the first draft */}}
+      if(Array.isArray(c.sections)&&c.sections.length===b.sections.length&&c.sections.every(s=>str(s.text)))b={...b,...c,kind:b.kind,occasion:b.occasion,sections:c.sections.map((s,i)=>({...s,line:str(s.line)||b.sections[i].line,photos:b.sections[i].photos}))}}catch(e){/* keep the first draft */}}
   return b;
 }
 const str=x=>x==null?'':String(x).trim().replace(/\s*\u2014\s*/g,', ');
 function tidy(b){
   const used=new Set(),take=list=>(Array.isArray(list)?list:[]).map(n=>photos[Number(n)-1]).filter(p=>p&&!used.has(p)&&used.add(p));
-  const out={title:str(b.title)||$('name').value.trim()||'Our trip',hook:str(b.hook),sections:[],
+  const out={title:str(b.title)||$('name').value.trim()||[{trip:'Our trip',festival:'Our festival',event:'The big day'}[b.kind]||'Our photos'][0],hook:str(b.hook),kind:KINDS[b.kind]?b.kind:'trip',occasion:b.kind==='trip'?'':str(b.occasion).slice(0,30),sections:[],
     awards:(Array.isArray(b.awards)?b.awards:[]).map(a=>({title:str(a.title),who:str(a.who)})).filter(a=>a.title&&a.who).slice(0,4)};
-  for(const s of Array.isArray(b.sections)?b.sections:[]){const ph=take(s.photos);if(ph.length||str(s.text))out.sections.push({heading:str(s.heading),text:str(s.text),photos:ph})}
-  photos.filter(p=>!used.has(p)).forEach(p=>{const room=out.sections.find(s=>s.photos.length<3);if(b.ai&&room)room.photos.push(p);else out.sections.push({heading:'',text:p.note.trim(),photos:[p]})});
+  for(const s of Array.isArray(b.sections)?b.sections:[]){const ph=take(s.photos);if(ph.length||str(s.text))out.sections.push({heading:str(s.heading),text:str(s.text),line:str(s.line),photos:ph})}
+  photos.filter(p=>!used.has(p)).forEach(p=>{const room=out.sections.find(s=>s.photos.length<3);if(b.ai&&room)room.photos.push(p);else out.sections.push({heading:'',text:p.note.trim(),line:'',photos:[p]})});
   return out;
 }
-const fromNotes=()=>tidy({title:$('name').value,sections:photos.map((p,i)=>({text:p.note,photos:[i+1]}))});
-const need=()=>{if(photos.length)return false;$('msg').textContent='Add at least one photo first.';return true};
+const fromNotes=()=>tidy({kind:picked||guessed.kind||'trip',occasion:guessed.occasion,title:$('name').value||(guessed.occasion?guessed.occasion+' '+(photos.find(p=>p.taken)?.taken.getFullYear()||''):[...new Set(photos.map(p=>p.place.trim()).filter(Boolean))].slice(0,2).join(' to ')),hook:$('mess').value.trim().replace(/\s+/g,' ').slice(0,140),sections:photos.map((p,i)=>({text:p.note,photos:[i+1]}))});
+let nudged=false;
+const need=()=>{
+  if(!photos.length){$('msg').textContent='Add at least one photo first.';return true}
+  if(!nudged&&!$('mess').value.trim()&&!photos.some(p=>p.note.trim())){nudged=true;$('msg').textContent='Add one or two lines about the photos first. It makes a much better tlog. Tap again to go without.';$('mess').focus();return true}
+  return false;
+};
 async function write(tone,msg,wait,btn){
   const key=$('key').value.trim();msg.textContent='';
   if(!key){msg.textContent='Paste your Gemini key, or use the notes-only button.';return}
@@ -449,7 +519,7 @@ async function write(tone,msg,wait,btn){
   const label=btn.textContent;btn.disabled=true;btn.textContent='Writing';wait.hidden=false;const t0=Date.now();
   let doing='Google is looking at your '+(photos.length>1?photos.length+' photos':'photo');const tick=()=>wait.textContent=doing+' ('+Math.round((Date.now()-t0)/1000)+'s)';tick();const iv=setInterval(tick,1000);
   try{const b=await ask(key,tone,t=>{doing=t;tick()});b.ai=true;blog=tidy(b);show()}
-  catch(err){msg.textContent='Could not write it: '+err.message}
+  catch(err){msg.textContent=err.message}
   finally{clearInterval(iv);wait.hidden=true;btn.disabled=false;btn.textContent=label}
 }
 $('ai').onclick=()=>{if(!need())write($('tone').value,$('msg'),$('writing'),$('ai'))};
@@ -457,19 +527,24 @@ $('rewrite').onclick=()=>write($('tone2').value,$('msg2'),$('writing2'),$('rewri
 $('plain').onclick=()=>{if(!need()){blog=fromNotes();show()}};
 
 /* ---------- result ---------- */
-let view='post';
+let view='post',look='scrapbook';
+const BEST={trip:'scrapbook',festival:'scrapbook',event:'filmi'};
 function show(){
   $('again').hidden=!$('key').value.trim();$('tone2').value=$('tone').value;$('msg2').textContent='';
-  $('form').hidden=true;$('out').hidden=false;drawBlog();setView('post');$('cap').value=caption();scrollTo(0,0);
+  look=BEST[blog.kind];clearMade();$('form').hidden=true;document.querySelector('.top').hidden=true;$('out').hidden=false;drawBlog();kindLine();setView('post');$('cap').value=caption();scrollTo(0,0);
+}
+function kindLine(){
+  $('kindNote').textContent=blog.occasion?'This looks like '+blog.occasion+'. Wrong? Tap the right one.':'This looks like '+(blog.kind==='event'?'an event':'a '+blog.kind)+'. Wrong? Tap the right one.';
+  drawKinds($('kinds2'),blog.kind,k=>{if(k===blog.kind)return;blog.kind=picked=k;blog.occasion=guessed.kind===k?guessed.occasion:'';clearMade();kindLine();drawBlog();$('cap').value=caption();setView(view)});
 }
 function setView(v){
-  view=v;for(const [id,n] of [['tSlides','post'],['tStory','story'],['tBlog','blog']])$(id).setAttribute('aria-pressed',n===v);
-  $('shareView').hidden=v==='blog';$('blogView').hidden=v!=='blog';$('capBox').hidden=v!=='post';$('linkBox').hidden=v!=='story';
-  if(v!=='blog')render(v);
+  view=v;for(const [id,n] of [['tReel','reel'],['tSlides','post'],['tStory','story'],['tBlog','blog']])$(id).setAttribute('aria-pressed',n===v);
+  $('shareView').hidden=v==='blog';$('blogView').hidden=v!=='blog';$('capBox').hidden=v==='story';$('linkBox').hidden=v!=='story';
+  if(v==='blog')$('video').pause();else render(v);
 }
-$('tSlides').onclick=()=>setView('post');$('tStory').onclick=()=>setView('story');$('tBlog').onclick=()=>setView('blog');
-$('back').onclick=()=>{$('out').hidden=true;$('form').hidden=false};
-function edit(tag,obj,key,cls){const e=el(tag,obj[key],cls);e.contentEditable='true';e.oninput=()=>{obj[key]=e.innerText.trim();$('cap').value=caption()};return e}
+$('tReel').onclick=()=>setView('reel');$('tSlides').onclick=()=>setView('post');$('tStory').onclick=()=>setView('story');$('tBlog').onclick=()=>setView('blog');
+$('back').onclick=()=>{run++;$('video').pause();$('out').hidden=true;document.querySelector('.top').hidden=false;$('form').hidden=false;sense()};
+function edit(tag,obj,key,cls){const e=el(tag,obj[key],cls);e.contentEditable='true';e.oninput=()=>{obj[key]=e.innerText.trim();if(key==='text')obj.line='';clearMade();$('cap').value=caption()};return e}
 function stamp(s,time){
   const p=s.photos.find(p=>p.place.trim()||p.taken);if(!p)return '';
   return [p.place.trim(),p.taken&&day(p.taken),time&&p.taken&&clock(p.taken)].filter(Boolean).join(', ');
@@ -489,124 +564,116 @@ function drawBlog(){
     if(x.text)s.append(edit('p',x,'text'));
   }
   if(blog.awards.length)s.append(el('h2',say('awards')));
-  for(const a of blog.awards){const d=el('div',null,'award'),x=el('button','Remove','ghost sm x no-print');x.type='button';x.onclick=()=>{blog.awards=blog.awards.filter(b=>b!==a);drawBlog();$('cap').value=caption()};d.append(x,edit('b',a,'title'),edit('span',a,'who'));s.append(d)}
+  for(const a of blog.awards){const d=el('div',null,'award'),x=el('button','Remove','ghost sm x no-print');x.type='button';x.onclick=()=>{blog.awards=blog.awards.filter(b=>b!==a);clearMade();drawBlog();$('cap').value=caption()};d.append(x,edit('b',a,'title'),edit('span',a,'who'));s.append(d)}
   $('addAward').disabled=blog.awards.length>=4;
 }
 $('addAward').onclick=()=>{
   const left=AWARDS.filter(t=>!blog.awards.some(a=>a.title===t)),free=names().filter(n=>!blog.awards.some(a=>a.who===n));
-  blog.awards.push({title:left[Math.floor(Math.random()*left.length)],who:free[0]||'Name'});drawBlog();$('cap').value=caption();
+  blog.awards.push({title:left[Math.floor(Math.random()*left.length)],who:free[0]||'Name'});clearMade();drawBlog();$('cap').value=caption();
 };
-const caption=()=>[blog.title+(blog.hook?'\n'+blog.hook:''),blog.awards.map(a=>'🏆 '+a.title+': '+a.who).join('\n'),say('tag')+'.\nMake your tlog: '+URL_SHOW,'#tlog #travellog'].filter(Boolean).join('\n\n');
+const caption=()=>[blog.title+(blog.hook?'\n'+blog.hook:''),blog.awards.map(a=>'🏆 '+a.title+': '+a.who).join('\n'),say('tag')+'.\nMake your tlog: '+URL_SHOW,'#tlog '+(blog.occasion?'#'+blog.occasion.replace(/[^\p{L}\p{M}\p{N}]/gu,'').toLowerCase():{trip:'#travellog',festival:'#festival',event:'#photodump'}[blog.kind])].filter(Boolean).join('\n\n');
 
-const SAY={English:{awards:'Trip awards',tag:"Tag the friend who still hasn't sent the photos",yours:'Your trip here'},
-  Hindi:{awards:'ट्रिप अवॉर्ड्स',tag:'उस दोस्त को टैग करो जिसने अब तक फ़ोटो नहीं भेजीं',yours:'अब आपकी बारी'},
-  Hinglish:{awards:'Trip awards',tag:'Us dost ko tag karo jisne ab tak photos nahi bheji',yours:'Ab aapki baari'}};
-const say=k=>SAY[$('lang').value][k];
+const SAY={English:{awards:'awards',trip:'Trip',festival:'Festival',event:'Party',tag:"Tag the friend who still hasn't sent the photos",yours:'Your turn',scene:'Scene',starring:'Starring',film:'A film by ',paper:'The Daily Tlog',price:'Price: 2 chai'},
+  Hindi:{awards:'अवॉर्ड्स',trip:'ट्रिप',festival:'त्योहार',event:'पार्टी',tag:'उस दोस्त को टैग करो जिसने अब तक फ़ोटो नहीं भेजीं',yours:'अब आपकी बारी',scene:'सीन',starring:'कलाकार:',film:'निर्देशक: ',paper:'आज की ताज़ा ख़बर',price:'दाम: 2 चाय'},
+  Hinglish:{awards:'awards',trip:'Trip',festival:'Festival',event:'Party',tag:'Us dost ko tag karo jisne ab tak photos nahi bheji',yours:'Ab aapki baari',scene:'Scene',starring:'Starring',film:'A film by ',paper:'Aaj Ki Taaza Khabar',price:'Daam: 2 chai'}};
+const say=k=>{const t=SAY[$('lang').value];return k==='awards'?(blog.occasion||t[blog.kind])+' '+t.awards:t[k]};
 
-/* ---------- slides ---------- */
-const C={y:'#ffd21e',k:'#17150e',b:'#1d4e9e',s:'#d9e9f5'};
-const W=1080,cv=document.createElement('canvas'),g=cv.getContext('2d');
-const font=(w,s)=>w+' '+s+'px '+(w===700?'Khand':'Hind')+',"Noto Sans Devanagari",sans-serif';
-function lines(text,max){
-  const out=[];
-  for(const para of text.split(/\n+/)){let cur='';
-    for(const w of para.split(/\s+/)){const t=cur?cur+' '+w:w;if(cur&&g.measureText(t).width>max){out.push(cur);cur=w}else cur=t}
-    if(cur)out.push(cur)}
-  return out;
+/* ---------- pictures and reel (the looks themselves are in looks.js) ---------- */
+const T=TlogLooks;let shots=[],run=0,made={},reelOk;
+function clearMade(){for(const k in made)made[k].forEach(s=>URL.revokeObjectURL(s.url));made={};shots=[];run++}
+const star=()=>[...blog.sections.flatMap(s=>s.photos)].reverse().sort((a,b)=>b.faces.length-a.faces.length)[0]||photos[0]; /* most faces, else the last photo */
+/* people cut out of the cover photo, done on the device in a separate frame */
+let cutter=null;
+const getCutter=()=>cutter||(cutter=new Promise((res,rej)=>{const f=el('iframe');f.hidden=true;f.title='Cut-out helper';const t=setTimeout(()=>rej(Error('slow')),25000);
+  addEventListener('message',function ready(e){if(e.source!==f.contentWindow||!e.data.cutReady)return;removeEventListener('message',ready);clearTimeout(t);res(f.contentWindow)});f.src='cut.html';document.body.append(f)}).catch(e=>{cutter=null;throw e}));
+async function cutPeople(p){
+  if(p.cut!==undefined)return;p.cut=null;
+  if(!p.faces.some(f=>f.h>.07))return;
+  try{const win=await getCutter(),small=await createImageBitmap(scaled(p.img,p.w,p.h,900)),ch=new MessageChannel();
+    const r=await new Promise((res,rej)=>{const t=setTimeout(()=>rej(Error('slow')),30000);ch.port1.onmessage=e=>{clearTimeout(t);e.data.mask?res(e.data.mask):rej(Error('mask'))};win.postMessage({photo:small},location.origin,[ch.port2,small])});
+    const k=Math.min(1,1100/Math.max(p.w,p.h)),w=Math.round(p.w*k),h=Math.round(p.h*k),pad=26,m=T.canvas(w,h),q=m.getContext('2d',{willReadFrequently:true});q.drawImage(r,0,0,w,h);
+    const d=q.getImageData(0,0,w,h),a=d.data;let x0=w,x1=0,y0=h,y1=0,n=0;
+    for(let i=3,j=0;i<a.length;i+=4,j++){const v=Math.max(0,Math.min(255,(a[i]-118)*9));a[i]=v;if(v>128){n++;const x=j%w,y=(j/w)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+    if(n<w*h*.07||n>w*h*.8)return;
+    /* drop stray specks: keep only pieces that are a fair share of the whole */
+    const seen=new Uint8Array(w*h),stack=new Int32Array(w*h);x0=w;x1=0;y0=h;y1=0;
+    for(let k0=0;k0<seen.length;k0++){if(seen[k0]||a[k0*4+3]<40)continue;let top=0,c=0;stack[top++]=k0;seen[k0]=1;
+      while(c<top){const k=stack[c++],x=k%w;for(const m2 of [x?k-1:-1,x<w-1?k+1:-1,k-w,k+w])if(m2>=0&&m2<seen.length&&!seen[m2]&&a[m2*4+3]>=40){seen[m2]=1;stack[top++]=m2}}
+      if(top<n*.04)for(let i=0;i<top;i++)a[stack[i]*4+3]=0;
+      else for(let i=0;i<top;i++){const x=stack[i]%w,y=(stack[i]/w)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+    q.putImageData(d,0,0);const body=T.canvas(w,h),b=body.getContext('2d');b.drawImage(m,0,0);b.globalCompositeOperation='source-in';b.drawImage(p.img,0,0,w,h);
+    const white=T.canvas(w,h),z=white.getContext('2d');z.drawImage(m,0,0);z.globalCompositeOperation='source-in';z.fillStyle='#fff';z.fillRect(0,0,w,h);
+    const cw=x1-x0+1,chh=y1-y0+1,out=T.canvas(cw+2*pad,chh+pad),o=out.getContext('2d');
+    for(let i=0;i<28;i++){const t=i/28*Math.PI*2;o.drawImage(white,pad-x0+Math.cos(t)*13,pad-y0+Math.sin(t)*13)}o.drawImage(body,pad-x0,pad-y0);p.cut=out;
+  }catch(e){/* no cut-out on this device: the looks use framed photos instead */}
 }
-/* largest size that fits the box; trims only when the smallest size still overflows */
-function fit(text,weight,maxW,maxH,size,min,lead){
-  if(weight===700&&/[\u0900-\u097F]/.test(text))lead*=1.25; /* Devanagari marks need room above and below */
-  for(let s=size;;s-=2){g.font=font(weight,s);const l=lines(text,maxW);
-    const ok=l.length*s*lead<=maxH&&l.every(x=>g.measureText(x).width<=maxW);
-    if(ok||s<=min){const n=Math.max(1,Math.floor(maxH/(s*lead)));
-      if(l.length>n){l.length=n;let t=l[n-1];while(t&&g.measureText(t+'…').width>maxW)t=t.slice(0,-1);l[n-1]=t.replace(/[\s,.;:]+$/,'')+'…'}
-      return {l,s,h:l.length*s*lead,lead,weight}}}
+const mark=s=>{const p=s.photos.find(p=>p.place.trim()||p.taken);return p?[p.place.trim(),p.taken&&day(p.taken)].filter(Boolean).join('|'):''};
+const dateStamp=p=>p&&p.taken?String(p.taken.getDate()).padStart(2,'0')+' '+String(p.taken.getMonth()+1).padStart(2,'0')+" '"+String(p.taken.getFullYear()).slice(2):'';
+const short=x=>x.line||(x.text.match(/^.{1,70}?[.!?।](\s|$)/)||[x.text.length>70?x.text.slice(0,68).replace(/\s\S*$/,'')+'…':x.text])[0].trim();
+function story(kind){
+  const st=star(),all=blog.sections.flatMap(s=>s.photos),t=photos.filter(p=>p.taken).map(p=>p.taken).sort((a,b)=>a-b),places=photos.map(p=>p.place.trim()).filter(Boolean),me=$('me').value.trim(),n=names();
+  const span=t[0]?day(t[0])+(day(t[0])===day(t[t.length-1])?'':' to '+day(t[t.length-1]))+' '+t[t.length-1].getFullYear():'';
+  const S={kind:blog.kind,kindName:say(blog.kind),occasion:blog.occasion,title:blog.title||'tlog',hook:blog.hook,star:st,cut:st.cut||null,photos:all,names:[...new Set([me,...n].filter(Boolean))],awards:blog.awards.slice(0,4),
+    starring:say('starring'),credit:me?say('film')+me:'',scene:say('scene'),paper:say('paper'),price:say('price'),date:span,place:places[0]||'',mark:places[0]||t[0]?[places[0],t[0]&&(places[0]?t[0].getFullYear():day(t[0]))].filter(Boolean).join('|'):'',stampDate:dateStamp(st),tag:say('tag'),url:URL_SHOW,
+    photoOf:w=>{const l=all.filter(p=>p.faces.some(f=>f.name===w));return l[0]&&{p:l[0],f:l[0].faces.find(f=>f.name===w)}},
+    face:(g,o,w)=>{const {p,f}=o,r=Math.max(f.w*p.w,f.h*p.h)*.8,cx=(f.x+f.w/2)*p.w,cy=(f.y+f.h/2)*p.h;g.drawImage(p.img,cx-r,cy-r,2*r,2*r,0,0,w,w)}};
+  const parts=(kind==='reel'?blog.sections.slice(0,9):blog.sections.slice(0,16)).map((s,i)=>({type:'part',no:i+1,heading:s.heading,text:kind==='reel'?short(s):s.text,line:kind==='post'&&s.text.length<90?s.text:short(s),photos:s.photos.slice(0,3),mark:mark(s),stampDate:dateStamp(s.photos[0])}));
+  const pages=[{type:'cover',photos:[st]},...(kind==='story'?[]:parts),...(S.awards.length?[{type:'awards',heading:say('awards'),photos:[]}]:[]),{type:'end',heading:say('yours'),photos:[]}];
+  pages.forEach((p,i)=>p.i=i);return {S,pages};
 }
-function put(f,x,y,color,align){g.font=font(f.weight,f.s);g.fillStyle=color;g.textAlign=align||'left';g.textBaseline='alphabetic';f.l.forEach((t,i)=>g.fillText(t,x,y+f.s*f.lead*(i+.5)+f.s*.31));return y+f.h}
-async function photo(p,x,y,w,h,aim=.5){
-  const img=new Image();img.src=p.big;await img.decode();
-  const k=Math.max(w/p.w,h/p.h),sw=w/k,sh=h/k;let cx=.5,cy=.5;
-  if(p.faces.length){const l=Math.min(...p.faces.map(f=>f.x)),r=Math.max(...p.faces.map(f=>f.x+f.w)),t=Math.min(...p.faces.map(f=>f.y)),b=Math.max(...p.faces.map(f=>f.y+f.h));cx=(l+r)/2;cy=(t+b)/2+.08}
-  const clamp=(v,m)=>Math.max(0,Math.min(m,v));
-  g.drawImage(img,clamp(cx*p.w-sw/2,p.w-sw),clamp(cy*p.h-sh*aim,p.h-sh),sw,sh,x,y,w,h);
+async function ready(){for(const p of photos)if(!p.img){const i=new Image();i.src=p.big;await i.decode();p.img=i}}
+function drawLooks(me){
+  $('looks').replaceChildren(...Object.entries(T.LOOKS).map(([id,L])=>{const b=el('button'),c=T.canvas(184,230);b.type='button';b.setAttribute('aria-pressed',id===look);b.dataset.id=id;b.append(c,L.name);b.onclick=()=>{look=id;for(const x of $('looks').children)x.setAttribute('aria-pressed',x===b);render(view)};return b}));
+  return (async()=>{const {S,pages}=story('post');for(const b of [...$('looks').children]){await T.loadFonts(b.dataset.id);if(me!==run)return;const c=T.canvas(540,675),g=c.getContext('2d');g.scale(.5,.5);T.still(g,b.dataset.id,pages,0,1350,S,false);b.firstChild.getContext('2d').drawImage(c,0,0,184,230);await pause()}})();
 }
-const box=(x,y,w,h,r,fill)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fillStyle=fill;g.fill()};
-function tag(x,y){box(x,y,168,82,8,C.k);box(x+6,y+6,156,70,4,C.y);g.font=font(700,66);g.fillStyle=C.k;g.textAlign='center';g.textBaseline='alphabetic';g.fillText('tlog',x+84,y+59)}
-/* one route line runs through every slide, so swiping follows the trip */
-function route(H,from,to,stop){
-  const y=H-62;g.fillStyle='#fff';g.fillRect(from,y-13,to-from,26);g.fillStyle=C.b;g.fillRect(from,y-8,to-from,16);
-  g.beginPath();g.arc(stop,y,27,0,7);g.fillStyle=C.b;g.fill();g.beginPath();g.arc(stop,y,15,0,7);g.fillStyle='#fff';g.fill();
-}
-function board(title,sub,bottom,H,measure){
-  const t=fit(title,700,820,330,190,64,.92),s=sub?fit(sub,600,820,110,42,30,1.25):{h:0},h=t.h+s.h+(sub?20:0)+84,y=bottom-h;if(measure)return y;
-  g.fillStyle=C.k;g.fillRect(230,bottom-10,30,H-bottom+10);g.fillRect(W-260,bottom-10,30,H-bottom+10);
-  box(70,y,W-140,h,16,C.k);box(82,y+12,W-164,h-24,8,C.y);
-  let z=put(t,W/2,y+44,C.k,'center');if(sub)put(s,W/2,z+14,C.k,'center');
-}
-function pill(y){const t=fit(URL_SHOW,600,700,60,42,30,1.2);g.font=font(700,62);g.textAlign='center';box(190,y,700,176,16,'#fff');g.fillStyle=C.k;g.fillText('Make your own tlog',W/2,y+74);put(t,W/2,y+98,C.b,'center')}
-const everyone=()=>{const n=names();return n.length>1?n.slice(0,6).join(', ').replace(/, ([^,]*)$/,n.length>6?', $1 and more':' and $1'):n[0]||''};
-async function cover(H){
-  const tall=H>1400,sub=blog.hook||everyone(),low=tall?1330:H-150,top=board(blog.title,sub,low,H,true),ph=Math.round(top+(low-top)*.6);
-  g.fillStyle=C.s;g.fillRect(0,0,W,H);const all=blog.sections.flatMap(s=>s.photos),star=[...all].reverse().sort((a,b)=>b.faces.length-a.faces.length)[0]||photos[0]; /* most faces, else the last photo */
-  await photo(star,0,0,W,ph,top/2/ph);
-  tag(56,tall?260:56);board(blog.title,sub,low,H);
-  if(tall)pill(1400);else route(H,W/2,W,W/2);
-}
-async function chapter(H,s){
-  g.fillStyle='#fff';g.fillRect(0,0,W,H);
-  const text=s.text||'',area=H-(stamp(s)?164:150);
-  const words=text.length+s.heading.length*2,ph=s.photos.length?(words===0?area+20:words<130?area-330:words<240?area-410:area-520):0;
-  const t=s.heading?fit(s.heading,700,940,170,92,56,.95):{h:0};
-  const P=s.photos,gap=8;
-  if(P.length===1)await photo(P[0],0,0,W,ph);
-  else if(P.length===2){const w=(W-gap)/2;await photo(P[0],0,0,w,ph);await photo(P[1],w+gap,0,w,ph)}
-  else if(P.length>2){const w=Math.round(W*.6),r=W-w-gap,h=(ph-gap)/2;await photo(P[0],0,0,w,ph);await photo(P[1],w+gap,0,r,h);await photo(P[2],w+gap,h+gap,r,h)}
-  const b=text?fit(text,400,940,area-ph-t.h-(s.heading?44:30),P.length?48:60,28,1.32):{h:0};
-  let y=ph+Math.max(22,(area-ph-t.h-b.h-(s.heading&&text?10:0))/2);
-  if(s.heading)y=put(t,70,y,C.k)+10;if(text)put(b,70,y,C.k);
-  route(H,0,W,97);
-  const w=stamp(s);if(w)put(fit(w,600,900,44,34,24,1.2),70,H-140,C.b);
-}
-function awards(H){
-  const tall=H>1400;g.fillStyle=C.y;g.fillRect(0,0,W,H);const top=tall?260:70,end=tall?1330:H-140;
-  let y=put(fit(say('awards'),700,940,170,150,80,1),70,top,C.k)+20;
-  const list=blog.awards.slice(0,4),each=Math.min(300,(end-y)/list.length);
-  for(const a of list){g.fillStyle=C.k;g.fillRect(70,y,940,6);
-    const n=fit(a.who,600,940,76,58,30,1.2),t=fit(a.title,700,940,each-n.h-40,90,40,.98);
-    const z=put(t,70,y+20,C.k);put(n,70,z+2,C.b);y+=each}
-  if(tall)pill(1400);else route(H,0,W,97);
-}
-async function finish(H){
-  g.fillStyle=C.s;g.fillRect(0,0,W,H);
-  put(fit(say('tag'),700,900,400,118,60,.95),W/2,110,C.k,'center');
-  board(say('yours'),'Make your tlog: '+URL_SHOW,H-190,H);route(H,0,W/2,W/2);
-}
-let shots=[],run=0;
 async function render(kind){
-  const me=++run,H=kind==='post'?1350:1920;for(const s of shots)URL.revokeObjectURL(s.url);shots=[];
-  $('strip').replaceChildren();$('strip').classList.toggle('story-size',kind==='story');$('drawing').hidden=false;$('share').disabled=$('dl').disabled=true;
-  $('drawing').textContent=kind==='post'?'Making your slides':'Making your story';
-  $('hint').textContent=kind==='post'?'Swipe to see them all. Change any words in Blog.':'';
-  const all='अA';await Promise.all([document.fonts.load('700 40px Khand',all),document.fonts.load('400 40px Hind',all),document.fonts.load('600 40px Hind',all)]).catch(()=>{});
-  const jobs=[()=>cover(H)];
-  if(kind==='post')blog.sections.forEach(s=>jobs.push(()=>chapter(H,s)));
-  if(blog.awards.length)jobs.push(()=>awards(H));
-  if(kind==='post')jobs.push(()=>finish(H));
-  const made=[];
-  try{for(const job of jobs){
-    cv.width=W;cv.height=H;await job();if(me!==run)return;
-    const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));if(me!==run)return;
-    if(!blob)throw Error();
-    const file=new File([blob],'tlog-'+kind+'-'+String(made.length+1).padStart(2,'0')+'.jpg',{type:'image/jpeg'}),url=URL.createObjectURL(blob);
-    made.push({file,url});shots=made;const img=el('img');img.width=W;img.height=H;img.src=url;img.alt=(kind==='post'?'Slide ':'Story ')+made.length;$('strip').append(img);
-  }}catch(e){if(me===run){$('drawing').hidden=true;$('hint').textContent='The pictures could not be made on this device. The Blog tab still works.'}return}
-  $('drawing').hidden=true;$('dl').disabled=false;
-  const can=!!navigator.canShare&&navigator.canShare({files:made.map(s=>s.file)});$('share').hidden=!can;$('share').disabled=!can;
-  $('shareHelp').textContent=can?(kind==='post'?'Copy the caption below first. Then pick Instagram, or save the pictures and choose them all in a new post.':'Pick Instagram, then Story. Or save the pictures and add them to your story.'):'Download the pictures, then add them to Instagram from your phone.';
+  const me=++run,H=kind==='post'?1350:1920,id=kind+look,wait=t=>{$('drawing').hidden=!t;if(t)$('drawing').textContent=t};
+  $('strip').replaceChildren();$('strip').classList.toggle('story-size',kind==='story');$('strip').hidden=kind==='reel';$('video').hidden=true;$('video').pause();$('video').removeAttribute('src');$('reelBar').hidden=true;
+  $('share').disabled=$('dl').disabled=$('openIg').disabled=true;$('hint').textContent='';$('shareHelp').textContent='';shots=[];
+  try{
+    wait('Opening your photos');await ready();if(me!==run)return;
+    if(star().cut===undefined&&star().faces.length){wait('Cutting people out for the cover');await cutPeople(star());if(me!==run)return;made={}}
+    if(!$('looks').children.length||$('looks').dataset.for!==String(blogId())){$('looks').dataset.for=blogId();wait('Trying on the looks');await drawLooks(me);if(me!==run)return}
+    await T.loadFonts(look);if(me!==run)return;
+    if(!made[id]){
+      const {S,pages}=story(kind),list=[];
+      if(kind==='reel'){
+        if(reelOk===undefined)reelOk=await T.reelConfig();
+        if(!reelOk){wait('');$('hint').textContent='This browser cannot make videos. Use the latest Safari or Chrome, or post the carousel.';return}
+        wait('Making your reel. Keep this page open');$('reelBar').hidden=false;$('reelFill').style.width='0';if(!window.Mp4Muxer)await script('mp4-muxer.js');
+        const blob=await T.reel(look,pages,S,reelOk,x=>$('reelFill').style.width=Math.round(x*100)+'%',()=>me!==run);if(me!==run||!blob)return;
+        list.push({file:new File([blob],'tlog-reel-'+look+'.mp4',{type:'video/mp4'}),url:URL.createObjectURL(blob)});
+      }else{
+        wait(kind==='post'?'Making your carousel':'Making your story');const c=T.canvas(1080,H),g=c.getContext('2d');
+        for(let i=0;i<pages.length;i++){g.setTransform(1,0,0,1,0,0);T.still(g,look,pages,i,H,S,kind==='post');
+          const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));if(me!==run)return;if(!blob)throw Error('picture');
+          list.push({file:new File([blob],'tlog-'+kind+'-'+String(i+1).padStart(2,'0')+'.jpg',{type:'image/jpeg'}),url:URL.createObjectURL(blob)})}
+      }
+      made[id]=list;
+    }
+    shots=made[id];$('reelBar').hidden=true;wait('');
+    if(kind==='reel'){const v=$('video');v.hidden=false;v.src=shots[0].url;v.play().catch(()=>{});$('hint').textContent='No sound yet on purpose: add a trending song inside Instagram.'}
+    else{shots.forEach((s,i)=>{const img=el('img');img.width=1080;img.height=H;img.src=s.url;img.alt=(kind==='post'?'Slide ':'Story ')+(i+1);$('strip').append(img)});$('strip').scrollLeft=0;$('hint').textContent=kind==='post'?'Swipe to see them all. Change any words in Blog.':''}
+    shareState(kind);
+  }catch(e){if(me===run){console.error(e);wait('');$('reelBar').hidden=true;$('hint').textContent=(kind==='reel'?'The reel':'The pictures')+' could not be made on this device. Try another look, or the Blog tab.'}}
 }
-$('share').onclick=async()=>{try{await navigator.share({files:shots.map(s=>s.file)})}catch(e){if(e.name!=='AbortError')$('shareHelp').textContent='Sharing did not open. Download the pictures and add them in Instagram.'}};
-$('dl').onclick=async()=>{for(const s of shots){const a=el('a');a.href=s.url;a.download=s.file.name;a.click();await new Promise(r=>setTimeout(r,350))}};
+let blogNo=0,lastBlog='';
+function blogId(){const k=JSON.stringify([blog.kind,blog.title,blog.hook,$('lang').value,photos.length,star().big.length]);if(k!==lastBlog){lastBlog=k;blogNo++}return blogNo}
+
+/* ---------- sharing: websites may not post into Instagram, so hand the files to the phone, which can ---------- */
+const ANDROID=/Android/i.test(navigator.userAgent);
+function shareState(kind){
+  const can=!!navigator.canShare&&navigator.canShare({files:shots.map(s=>s.file)});
+  $('share').hidden=!can;$('share').disabled=!can;$('dl').disabled=false;$('openIg').hidden=!ANDROID;$('openIg').disabled=false;
+  $('shareHelp').textContent=can?'Tap Instagram in the list that opens, then pick '+({reel:'Reel or Story',post:'Feed',story:'Story'})[kind]+'.'+(kind==='story'?'':' Your caption is copied, so just paste it.'):'Save it, then add it in Instagram on your phone.';
+}
+const grabCaption=()=>{if(view!=='story')try{navigator.clipboard.writeText($('cap').value).catch(()=>{})}catch(e){}};
+$('share').onclick=()=>{
+  grabCaption();navigator.share({files:shots.map(s=>s.file)}).catch(e=>{if(e.name!=='AbortError')$('shareHelp').textContent='Your phone did not open the share list. Save it, then add it in Instagram.'});
+};
+async function saveAll(){for(const s of shots){const a=el('a');a.href=s.url;a.download=s.file.name;a.click();await new Promise(r=>setTimeout(r,350))}}
+$('dl').onclick=saveAll;
+$('openIg').onclick=async()=>{grabCaption();await saveAll();await new Promise(r=>setTimeout(r,600));location.href='intent://www.instagram.com/#Intent;scheme=https;package=com.instagram.android;end'};
 async function copy(btn,text){const was=btn.dataset.l||(btn.dataset.l=btn.textContent);try{await navigator.clipboard.writeText(text);btn.textContent='Copied'}catch(e){btn.textContent='Could not copy: '+text.slice(0,60)}setTimeout(()=>btn.textContent=was,2500)}
 $('copyCap').onclick=()=>copy($('copyCap'),$('cap').value);$('copyLink').onclick=()=>copy($('copyLink'),URL_FULL);
 $('print').onclick=()=>print();
