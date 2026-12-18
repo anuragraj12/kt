@@ -228,7 +228,7 @@ details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;co
   <div id="shareView" class="no-print">
     <div class="looks" id="looks" role="group" aria-label="Choose a look"></div>
     <div class="extras"><label><input id="endOn" type="checkbox">Add my tlog link at the end</label><label><input id="awardsOn2" type="checkbox">Add funny awards</label></div>
-    <div id="routeRow" hidden><label><input id="routeOn" type="checkbox" checked>Show my route on a map</label><div id="legs"></div></div>
+    <div id="routeRow" hidden><label><input id="routeOn" type="checkbox" checked>Show my route on a map</label><div id="legs"></div><input id="routeTitle" maxlength="40" placeholder="Map title, like Goa" aria-label="Map title" hidden></div>
     <div id="musicBox" hidden>
       <label for="music">Music</label>
       <div class="add"><select id="music"></select><button class="ghost" id="hear" type="button">Listen</button></div>
@@ -778,7 +778,7 @@ function drawBlog(){
 }
 const redo=()=>{clearMade();drawBlog();$('cap').value=caption();setView(view)};
 $('awardsOn2').onchange=()=>{blog.showAwards=$('awardsOn2').checked;if(blog.showAwards&&!blog.awards.length)$('addAward').onclick();redo()};
-$('endOn').onchange=redo;$('routeOn').onchange=redo;
+$('endOn').onchange=redo;$('routeOn').onchange=redo;$('routeTitle').onchange=redo;
 $('addAward').onclick=()=>{
   const left=AWARDS.filter(t=>!blog.awards.some(a=>a.title===t)),free=names().filter(n=>!blog.awards.some(a=>a.who===n));
   blog.awards.push({title:left[Math.floor(Math.random()*left.length)],who:(isWish()?heroes()[0]:free[0])||'Name'});clearMade();drawBlog();$('cap').value=caption();
@@ -897,7 +897,7 @@ async function prepRoute(){
   const world=await getGeo();if(!world)return;
   const inIndia=R.st.every(INDIA),rail=inIndia?await getNet('rail'):null,road=inIndia?await getNet('road'):null;
   const coast=inIndia&&R.local?await getCoast():null;geoNow={...world,rail:rail&&rail.L,road:road&&road.L,coast};
-  for(const l of R.legs){const id=l.key+l.mode;if(id in pathCache||l.mode==='flight'||!inIndia)continue;if(l.mode==='walk'){pathCache[id]=null;continue}const G=l.mode==='train'?rail:road;pathCache[id]=G?follow(G,l.a,l.b,R.local?.05:.9):null}
+  for(const l of R.legs){const id=l.key+l.mode;if(id in pathCache||l.mode==='flight'||!inIndia)continue;if(l.mode==='walk'){pathCache[id]=null;continue}const G=l.mode==='train'?rail:road;pathCache[id]=G?follow(G,l.a,l.b,R.local?.12:.9):null}
 }
 const nearestName=(lat,lng)=>{if(!db)return '';const k=Math.cos(lat*Math.PI/180);let best=-1,m=1e9;for(let i=0;i<db.y.length;i++){const d=((db.x[i]-lng)*k)**2+(db.y[i]-lat)**2;if(d<m){m=d;best=i}}return best<0?'':db.rows[best].split('|')[0]};
 function labelsIn(a0,a1,n0,n1,skip){const o=[];if(!db)return o;for(let i=0;i<db.y.length;i++)if(db.y[i]>a0&&db.y[i]<a1&&db.x[i]>n0&&db.x[i]<n1){const nm=db.rows[i].split('|')[0];if(/^[A-Za-z][A-Za-z .'-]{2,13}$/.test(nm)&&!skip.has(nm.toLowerCase()))o.push([nm,db.y[i],db.x[i]])}return o.sort((x,y)=>x[0].length-y[0].length).slice(0,300)}
@@ -911,11 +911,11 @@ function journeyPage(){
   function chips(){const d=photos.filter(p=>p.taken).map(p=>+new Date(p.taken.getFullYear(),p.taken.getMonth(),p.taken.getDate())),days=d.length?Math.round((Math.max(...d)-Math.min(...d))/864e5)+1:0,n=photos.length;return [days?days+(days>1?' days':' day'):'',st.length+(local?' stops':' places'),fmtKm(legs.reduce((s,l)=>s+l.km,0))+' km',n+(n>1?' photos':' photo')].filter(Boolean)}
   function mk(){const total=legs.reduce((s,l)=>s+l.km,0),d0=st.find(x=>x.t0),skip=new Set(st.map(x=>x.name.toLowerCase())),dayNo=t=>t&&d0?Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(d0.t0.getFullYear(),d0.t0.getMonth(),d0.t0.getDate()))/864e5)+1:0;
     return {type:'journey',local,photos:[],stops:st.map((x,i)=>({name:x.name,lat:x.lat,lng:x.lng,date:local?(x.t0&&(i===0||dayNo(x.t0)!==dayNo(st[i-1].t0||x.t0))?'Day '+dayNo(x.t0)+' · '+day(x.t0):''):x.t0?day(x.t0):'',pic:local?x.pic:null})),modes:legs.map(l=>l.mode),km:legs.map(l=>l.km),box:{la0,la1,ln0,ln1},geo:geoNow,paths:legs.map(l=>pathCache[l.key+l.mode]||null),chips:chips(),
-      title:local?'Around '+(nearestName(st.reduce((s,x)=>s+x.lat,0)/st.length,st.reduce((s,x)=>s+x.lng,0)/st.length)||'town'):'',words:[$('mess').value,$('name').value,...photos.map(p=>p.note+' '+p.place)].join(' '),labelsIn:local?(...q)=>labelsIn(...q,skip):null,secs:local?Math.min(11,2+(st.length-1)*1.4):0,
+      title:local?($('routeTitle').value.trim()||'Around '+(nearestName(st.reduce((s,x)=>s+x.lat,0)/st.length,st.reduce((s,x)=>s+x.lng,0)/st.length)||'town')):'',words:[$('mess').value,$('name').value,...photos.map(p=>p.note+' '+p.place)].join(' '),labelsIn:local?(...q)=>labelsIn(...q,skip):null,secs:local?Math.min(11,2+(st.length-1)*1.4):0,
       kicker:say('route'),sub:(st.length-1>1?st.length+' stops · ':'')+fmtKm(total)+' km',foot:''}}
 }
 function drawRoute(){
-  const R=routeLegs();$('routeRow').hidden=!R||!blog||blog.kind!=='trip';if(!R||$('routeRow').hidden)return;
+  const R=routeLegs();$('routeRow').hidden=!R||!blog||blog.kind!=='trip';if(!R||$('routeRow').hidden)return;$('routeTitle').hidden=!R.local;
   $('legs').replaceChildren(...R.legs.map(l=>{const d=el('div',null,'leg'),sel=el('select');sel.setAttribute('aria-label','How you went');
     for(const [m,t] of Object.entries(MODE_NAME)){const o=el('option',t+(m===l.guess?' (my guess)':''));o.value=m;sel.append(o)}sel.value=l.mode;
     sel.onchange=()=>{modeSet[l.key]=sel.value;redo()};d.append(el('span',(l.a.name||'Start')+' to '+(l.b.name||'there')+' · '+fmtKm(l.km)+' km'),sel);return d}));

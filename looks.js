@@ -705,16 +705,19 @@ function journeyBuild(p,H,look){
     g.save();g.translate(q.x,q.y);
     if(age<1.1){g.globalAlpha=(1-age/1.1)*.6;g.strokeStyle=th.accent;g.lineWidth=3;g.beginPath();g.arc(0,0,10+age*46,0,7);g.stroke();g.globalAlpha=1}
     g.scale(z*e,z*e);g.fillStyle=th.paper;g.strokeStyle=th.accent;g.lineWidth=4;g.beginPath();g.arc(0,0,p.local?16:11,0,7);g.fill();g.stroke();g.fillStyle=th.accent;if(p.local&&no){g.font=F.sansb(22);g.textAlign='center';g.fillText(no,0,8)}else{g.beginPath();g.arc(0,0,4.5,0,7);g.fill()}g.restore();
-    g.save();g.globalAlpha=z;g.textAlign='center';g.lineJoin='round';const u=lab(name);
+    if(!up){return}const fsz=p.local?30:46;g.save();g.globalAlpha=z;g.textAlign='center';g.lineJoin='round';const u=lab(name);if(up.lead){g.strokeStyle=th.accent;g.globalAlpha=z*.6;g.lineWidth=2;g.beginPath();g.moveTo(q.x,q.y);g.lineTo(up.x,up.y+(up.y<q.y?6:-fsz));g.stroke();g.globalAlpha=z}
     g.font=lfont();const x=up.x,y=up.y;
     g.strokeStyle=th.land;g.lineWidth=9;g.globalAlpha=z*.9;g.strokeText(u,x,y);g.globalAlpha=z;g.fillStyle=ink2(th);g.fillText(u,x,y);
     if(date){g.font=F.note(p.local?30:34);g.strokeText(date,x,y+up.dy);g.fillStyle=th.line;g.fillText(date,x,y+up.dy)}g.restore()};
   /* name labels: try above, below, right, left, and take the first spot that does not sit on another label or pin */
   const ups=[],boxes=[];
   P.forEach((q,i)=>{pen.font=lfont();const nm=lab(p.stops[i].name||'Stop '+(i+1)),w=Math.max(pen.measureText(nm).width,p.stops[i].date?(pen.font=F.note(p.local?30:34),pen.measureText(p.stops[i].date).width):0)+14,fs=p.local?30:46,dh=p.local?-32:-36;
-    const cand=[{x:q.x,y:q.y-26,dy:dh,r:[q.x-w/2,q.y-26-fs-40,w,fs+46]},{x:q.x,y:q.y+(p.local?50:56),dy:p.local?32:34,r:[q.x-w/2,q.y+50-fs,w,fs+46]},{x:q.x+22+w/2,y:q.y+8,dy:34,r:[q.x+22,q.y-fs+8,w,fs+46]},{x:q.x-22-w/2,y:q.y+8,dy:34,r:[q.x-22-w,q.y-fs+8,w,fs+46]}];
+    const cand=[];
+    for(const e of [0,50,100]){
+      cand.push({x:q.x,y:q.y-26-e,dy:dh,lead:e>0,r:[q.x-w/2,q.y-26-e-fs-44,w,fs+50]},{x:q.x,y:q.y+52+e,dy:34,lead:e>0,r:[q.x-w/2,q.y+52+e-fs,w,fs+46]},
+        {x:q.x+22+w/2+e,y:q.y+8,dy:34,lead:e>0,r:[q.x+22+e,q.y+8-fs,w,fs+46]},{x:q.x-22-w/2-e,y:q.y+8,dy:34,lead:e>0,r:[q.x-22-w-e,q.y+8-fs,w,fs+46]})}
     const ok=c=>{const [x,y,ww,hh]=c.r;if(x<mx+8||x+ww>mx+mw-8||y<top+8||y+hh>bot-8)return false;if(boxes.some(([a,b,cw,ch])=>x<a+cw&&x+ww>a&&y<b+ch&&y+hh>b))return false;return !P.some((o,j)=>j!==i&&o.x>x-16&&o.x<x+ww+16&&o.y>y-16&&o.y<y+hh+16)};
-    const pick=cand.find(ok)||cand.find(c=>c.r[0]>=mx+8&&c.r[0]+c.r[2]<=mx+mw-8)||cand[0];boxes.push(pick.r);ups.push(pick)});
+    const pick=cand.find(ok);if(pick){boxes.push(pick.r);ups.push(pick)}else ups.push(null)});
   const where=u=>{let i=legs.findIndex(l=>u<=l.e);if(i<0)i=legs.length-1;const l=legs[i],f=ease3(clamp01((u-l.s)/((l.e-l.s)*l.move)));return {i,l,f}};
   /* the photo from a stop pops out beside its pin for a moment */
   const polaroid=(g,q,st,age,hold)=>{const im=st.pic&&st.pic.img;if(!im||age<=0)return;const out=hold?0:Math.max(0,(age-2.3)/.5);if(out>=1)return;
