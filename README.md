@@ -1,6 +1,8 @@
 # tlog
 
-Turn photos and short clips into an Instagram reel, carousel, story and a short blog. Make one about your trip, festival or event, or a birthday or anniversary wish for someone.
+Turn photos and short clips into an Instagram reel, carousel, story and a short blog. Make one about your trip, festival or event, or a birthday or anniversary wish for someone. Add up to 20 photos and clips.
+
+When photos come from different places, tlog adds a route page: a map drawn from the places list, with a plane, train, bus or car moving between stops. How you travelled is guessed from the distance and the time between photos, and you can change each leg. Places you type are matched by name (India first).
 
 Open it: https://anuragraj12.github.io/kt/
 
