@@ -18,3 +18,6 @@ Open it: https://anuragraj12.github.io/kt/
 - `blog.html`: sends the old address to the app
 
 AI writing uses the visitor's own Gemini API key. There is no server.
+
+## Looks
+Filmi (default), Postcard, Boarding pass, Palette, Scrapbook, Jharokha, Gallery, Front page, Station, Stamps, Day to night, Route map, One line.

@@ -58,11 +58,11 @@ h1,h2,h3{font-family:Khand,"Arial Narrow",system-ui,sans-serif;font-weight:700;l
 </style>
 <style>
 .top{background:var(--sky);padding:30px 0 0;overflow:hidden}
-.board{position:relative;width:min(340px,86%);margin:0 auto 46px;background:var(--yellow);border:5px solid var(--ink);border-radius:8px;text-align:center;padding:12px 16px 12px}
-.board::before,.board::after{content:"";position:absolute;top:calc(100% + 5px);width:13px;height:60px;background:var(--ink)}
+.board{position:relative;width:min(230px,64%);margin:0 auto 40px;background:var(--yellow);border:5px solid var(--ink);border-radius:8px;text-align:center;padding:12px 16px 12px}
+.board::before,.board::after{content:"";position:absolute;top:calc(100% + 5px);width:11px;height:48px;background:var(--ink)}
 .board::before{left:16%}.board::after{right:16%}
-.board h1{font-size:92px;line-height:.82;padding-top:8px}
-.board p{font-weight:600;font-size:17px}
+.board h1{font-size:58px;line-height:.85;padding-top:6px}
+.board p{font-weight:600;font-size:14px}
 .track{height:10px;background:var(--blue);position:relative}
 .lead{padding:20px 0 4px;font-size:19px;text-align:center}
 .step{position:relative;border-left:6px solid var(--blue);margin-left:9px;padding:0 0 34px 24px}
@@ -115,6 +115,9 @@ button{transition:transform .15s,box-shadow .15s}button:not(:disabled):active{tr
 #ai::before{content:"\2728  "}#share::before{content:"\1F4E4  "}#dl::before{content:"\2B07\FE0F  "}#copyCap::before,#copyLink::before{content:"\1F4CB  "}#routeRow label{font-weight:600}
 .cf{position:fixed;top:0;z-index:50;width:10px;height:14px;border-radius:2px;pointer-events:none;animation:fall var(--t) ease-in forwards}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.cf{display:none}}
+.pair{display:flex;gap:10px;max-width:400px;margin:0 auto 4px}.pair button{flex:1;width:auto;min-height:44px;margin:0;padding:11px 8px 9px;font-size:16px;white-space:nowrap}
+.dsn{font-size:26px;margin:14px 0 4px}
+#load{position:sticky;top:8px;z-index:30;background:#fff;border-radius:10px;padding:10px 14px;box-shadow:0 4px 16px rgba(0,0,0,.2)}#load .busy{margin:0 0 8px}
 .leg{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:6px 0}.leg select{width:auto;min-width:130px}.extras{display:flex;flex-wrap:wrap;gap:0 22px;margin-bottom:8px}.extras label{margin:6px 0;min-height:32px;display:flex;align-items:center}
 .who{background:var(--yellow);border-radius:8px;padding:16px;margin-top:18px}
 .who .ask{display:flex;gap:14px;align-items:center}.who canvas{width:104px;height:104px;border-radius:50%;background:#fff;flex:none}
@@ -151,6 +154,7 @@ details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;co
 <div id="form" class="no-print">
   <p class="lead">Turn your photos and clips into a reel, a carousel and a short blog. Make one about your trip, or one for someone you love.</p><br>
   <div class="tabs" role="group" aria-label="What are you making"><button id="mStory" type="button" aria-pressed="true">My story</button><button id="mWish" type="button" aria-pressed="false">For someone</button></div>
+  <section class="step" id="kindStep"><h2><span class="ic">🧭</span>What is it for?</h2><div class="kinds" id="kindPick" role="group" aria-label="What is it for"></div></section>
   <section class="step" id="wish" hidden>
     <h2>Who is it for?</h2>
     <div class="kinds"><button type="button" class="sm" id="wBirthday" aria-pressed="true">Birthday</button><button type="button" class="sm" id="wAnniversary" aria-pressed="false">Anniversary</button></div>
@@ -190,7 +194,7 @@ details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;co
         <div><label for="name">Title</label><input id="name" maxlength="60" placeholder="I'll write one"></div>
       </div>
       <div class="row">
-        <div><label for="tone">Style</label><select id="tone"></select></div>
+        <div><label for="tone">Writing style</label><select id="tone"></select></div>
         <div><label for="lang">Language</label><select id="lang"><option value="auto">Same as my line</option><option>English</option><option>Hindi</option><option>Hinglish</option></select></div>
         <div><label for="len">Length</label><select id="len"><option value="short">Quick read</option><option value="long">Longer story</option></select></div>
       </div>
@@ -226,7 +230,7 @@ details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;co
   <p class="note no-print" id="kindNote"></p><div class="kinds no-print" id="kinds2" role="group" aria-label="What are these photos of"></div>
   <div class="tabs no-print" role="group" aria-label="View"><button id="tReel" aria-pressed="false">Reel</button><button id="tSlides" aria-pressed="true">Carousel</button><button id="tStory" aria-pressed="false">Story</button><button id="tBlog" aria-pressed="false">Blog</button></div>
   <div id="shareView" class="no-print">
-    <div class="looks" id="looks" role="group" aria-label="Choose a look"></div>
+    <h3 class="no-print dsn">Design</h3><div class="looks" id="looks" role="group" aria-label="Choose a look"></div>
     <div class="extras"><label><input id="endOn" type="checkbox">Add my tlog link at the end</label><label><input id="awardsOn2" type="checkbox">Add funny awards</label></div>
     <div id="routeRow" hidden><label><input id="routeOn" type="checkbox" checked>Show my route on a map</label><div id="legs"></div><input id="routeTitle" maxlength="40" placeholder="Map title, like Goa" aria-label="Map title" hidden></div>
     <div id="musicBox" hidden>
@@ -242,10 +246,9 @@ details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;co
     <div class="strip" id="strip" tabindex="0" aria-label="Your slides, scroll sideways"></div>
     <p class="note" id="hint"></p>
     <div class="panel">
-      <button class="hot" id="share" disabled>Share to Instagram</button>
+      <div class="pair"><button class="hot" id="share" disabled>Share to Instagram</button><button class="ghost" id="dl" disabled>Save to device</button></div>
       <p class="note" id="shareHelp"></p>
       <button id="openIg" hidden>Save and open Instagram</button>
-      <button class="ghost" id="dl" disabled>Save to this device</button>
     </div>
     <div class="panel" id="capBox">
       <h2>Caption</h2>
@@ -263,7 +266,7 @@ details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;co
     <article class="story" id="story"></article>
     <div class="panel no-print"><button class="ghost" id="addAward">Add an award</button><button id="save">Download the blog</button><button class="ghost" id="print">Print or save as PDF</button></div>
   </div>
-  <div class="panel no-print" id="again"><h2>Not quite you?</h2><button class="ghost" id="plainer">Too cheesy, make it plainer</button><p class="note">Keeps the story and cuts the trying-too-hard.</p><label for="tone2">Try another style</label><select id="tone2"></select><button class="ghost" id="rewrite">Rewrite it</button><p class="note">This replaces the words, including your edits.</p><p class="busy" id="writing2" role="status" hidden></p><p class="msg" id="msg2" role="alert"></p></div>
+  <div class="panel no-print" id="again"><h2>Change the writing</h2><p class="note">This only changes the words. To change how the slides look, pick a design above.</p><button class="ghost" id="plainer">Too cheesy, make it plainer</button><p class="note">Keeps the story and cuts the trying-too-hard.</p><label for="tone2">Write it in a different style</label><select id="tone2"></select><button class="ghost" id="rewrite">Rewrite the words</button><p class="note">This replaces the words, including your edits.</p><p class="busy" id="writing2" role="status" hidden></p><p class="msg" id="msg2" role="alert"></p></div>
   <button class="bare no-print" id="back">Back to photos</button><p class="note no-print" style="text-align:center;margin-bottom:20px">Place names from <a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">GeoNames</a></p>
 </div>
 </main>
@@ -278,30 +281,25 @@ const PLAIN='Just me';
 const STYLES={
   'Just me':'What this person would really type to friends. Say what happened and stop. Flat and a little dry is good. No performing, no building up, no trying to be funny; if something is funny, the fact alone is enough.',
   'Travel blogger':'A personal travel blog people actually follow: first person, opinionated, chatty, a bit untidy. Says what was good and what was not worth it.',
-  'Main character':'Present tense, like the opening of a film where the travellers are the leads. Confident, a little dramatic, self-aware.',
   'Roast us':'A best friend lovingly roasting the group for what they did. Tease choices and habits, never looks, body, religion or background.',
-  'Movie trailer':'Trailer voice-over. Very short, punchy lines. Build tension out of ordinary moments, then deflate it.',
-  'Family WhatsApp':'An excited Indian aunty or uncle reporting the trip to the family WhatsApp group. Affectionate, over-proud, oddly specific advice. At most one emoji per section.',
-  'Letter to future us':'A short letter to the same people ten years from now. Tender and plain, never syrupy.',
-  'Warm and simple':'Like telling a close friend over chai. Honest, small details, no drama.',
-  'Useful guide':'For a friend going next month. Practical and opinionated, based only on the notes and photos.'
+  'Main character':'Present tense, like the opening of a film where the travellers are the leads. Confident, a little dramatic, self-aware.'
 };
+const NICE={'Just me':'Like me: plain, the way you would text a friend','Travel blogger':'Travel blogger: chatty, with opinions','Roast us':'Funny: friends teasing each other','Main character':'Cinematic: like the start of a film','From the heart':'From the heart: warm and honest','Funny, then sweet':'Funny, then sweet','Filmi':'Filmi: a Hindi film hero introduction','Shayari':'Shayari: little rhyming couplets'};
 const AWARDS=['Most likely to miss the train','Ordered one more chai, every time','Official snack manager','Slept through the best view','Said "five minutes", meant fifty','Human Google Maps','Packed for three weeks','First to ask "khana kab hai?"','Best unplanned pose','Will plan the next trip, apparently'];
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const pause=()=>new Promise(r=>setTimeout(r,30));
 let photos=[],blog=null,busy=0;
 const WISHES={
-  'Just me':'What this person would really say to them. A few true things, said once, in ordinary words. Affection shows in what they noticed, not in declarations.',
+  'From the heart':'Plain and honest, the way you would say it across a table. Specific, not flowery. A few true things, said once, in ordinary words.',
   'Funny, then sweet':'Tease them about one real habit for most of it, then say one plain, kind thing near the end and leave it there.',
-  'From the heart':'Plain and honest, the way you would say it across a table. Specific, not flowery.',
   'Filmi':'Like the narrator of a big Hindi film introducing the hero. Over the top on purpose, about small everyday things.',
-  'Shayari':'Each section is an original two-line rhyming couplet about something real in the photos or notes. Write new lines; never quote or adapt a known poem, ghazal or song.',
-  'Few words':'Very short. One sentence per section. Understated.'
+  'Shayari':'Each section is an original two-line rhyming couplet about something real in the photos or notes. Write new lines; never quote or adapt a known poem, ghazal or song.'
 };
 /* 'story' is about the person posting; 'wish' is a birthday or anniversary made for someone else */
 let mode='story',wishKind='birthday';
-function setTones(){const set=mode==='wish'?WISHES:STYLES;for(const id of ['tone','tone2'])$(id).replaceChildren(...Object.keys(set).map(s=>el('option',s)))}setTones();
+function setTones(){const set=mode==='wish'?WISHES:STYLES;for(const id of ['tone','tone2'])$(id).replaceChildren(...Object.keys(set).map(s=>{const o=el('option',NICE[s]||s);o.value=s;return o}))}
+setTones();
 const keyState=saved=>{$('keySaved').hidden=!saved;$('keyBox').hidden=saved};
 try{const k=localStorage.getItem('blog-gemini-key');if(k){$('key').value=k;keyState(true)}}catch(e){}
 $('keyChange').onclick=()=>{keyState(false);$('key').value='';$('key').focus()};
@@ -399,9 +397,9 @@ $('files').onchange=async e=>{
   files=files.filter(f=>!isClip(f)||clipRoom-->0||(skipped++,false));if(skipped)note='Up to '+MAXCLIPS+' clips, so '+skipped+(skipped>1?' were':' was')+' left out. ';
   if(files.length>room){note+=MAX+' is the limit, so '+(files.length-room)+' were left out.';files=files.slice(0,room)}
   if(!files.length){$('photoMsg').textContent=note;if(!busy)$('load').hidden=true;return}
-  busy++;lock();$('load').hidden=false;$('loadBar').style.width='0';
+  busy++;lock();$('load').hidden=false;$('loadBar').style.width='0';$('loadText').textContent='Adding your photos';$('pick').scrollIntoView({behavior:'smooth',block:'start'});
   const batch=files.map(f=>({file:f,video:isClip(f),note:'',people:'',place:'',faces:[],ready:false}));let done=0,bad=0;
-  const step=()=>{$('loadText').textContent='Opening '+Math.min(done+1,batch.length)+' of '+batch.length;$('loadBar').style.width=(done/batch.length*100)+'%'};step();
+  const step=()=>{$('loadText').textContent='Adding '+Math.min(done+1,batch.length)+' of '+batch.length+' ('+Math.round(done/batch.length*100)+'%). You can keep scrolling.';$('loadBar').style.width=(done/batch.length*100)+'%'};step();
   batch.forEach(p=>{photos.push(p);tile(p)});order();await pause();
   const queue=[...batch].sort((a,b)=>a.video-b.video),places1=[];
   const worker=async()=>{for(let p;(p=queue.shift());){
@@ -563,7 +561,7 @@ let picked='',guessed={kind:'',occasion:''};
 const cap1=t=>t.charAt(0).toUpperCase()+t.slice(1).toLowerCase();
 const iso=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
 function sense(){
-  const w=mode==='wish';$('toWish').hidden=w||!/\b(birthday|bday|b'day|anniversary)\b|जन्मदिन|सालगिरह/i.test($('mess').value+' '+$('name').value);
+  const w=mode==='wish';$('kindStep').hidden=w;$('toWish').hidden=w||!/\b(birthday|bday|b'day|anniversary)\b|जन्मदिन|सालगिरह/i.test($('mess').value+' '+$('name').value);
   if(w){guessed={kind:wishKind,occasion:''};$('mess').placeholder=wishKind==='birthday'?'Says "five minutes" and means fifty. Feeds everyone before eating.':'He drives, she tells him the way, both are lost. Still share one ice cream.';return}
   const said=[$('mess').value,$('name').value,...photos.map(p=>p.note)].join(' '),dated=photos.filter(p=>p.taken),days=[...new Set(dated.map(p=>iso(p.taken)))],spots=new Set(photos.map(p=>p.place.trim()).filter(Boolean));
   let kind='',occasion='',why='';
@@ -573,7 +571,9 @@ function sense(){
   guessed={kind,occasion};
   $('mess').placeholder=HINTS[picked||kind||'trip'];
 }
+const paintPick=()=>drawKinds($('kindPick'),picked,k=>{picked=k;$('msg').textContent='';paintPick();sense();clearMade()});
 function drawKinds(box,on,fn){box.replaceChildren(...Object.entries(KINDS).map(([k,t])=>{const b=el('button',t,'sm');b.type='button';b.setAttribute('aria-pressed',k===on);b.onclick=()=>fn(k);return b}))}
+paintPick();
 try{$('sample').value=localStorage.getItem('tlog-voice')||''}catch(e){}
 $('sample').onchange=()=>{try{const v=$('sample').value.trim();v?localStorage.setItem('tlog-voice',v):localStorage.removeItem('tlog-voice')}catch(e){}};
 $('mess').oninput=$('name').oninput=()=>{$('msg').textContent='';sense()};setMode('story');
@@ -663,7 +663,7 @@ Reply with JSON only: ${shape}`;
     prompt=`Make a ${bd?'birthday':'wedding anniversary'} post ${we?'by '+(me||'one of the couple')+' about their own marriage ('+who+')':'for '+who+' from '+(me||'someone who loves them')}. ${we?'':'To the writer they are: '+$('rel').value+'. '}${yrs?(bd?'They are turning '+yrs+'.':'It is '+yrs+' years.'):(bd?'Do not mention or guess their age.':'The number of years is not known, so do not mention one.')}
 ${we?'Speak to the other partner as "you", and say "we" for both.':bd?'Speak to '+who+' as "you".':'Speak to both of them as "you two".'} It should read like it could only be about them.
 Language: ${lang}${lang==='Hindi'?', in Devanagari, the way people speak':lang==='Hinglish'?', in Latin script, mixed the way friends in India text':', plain and conversational'}. In Hindi or Hinglish, choose tum, tu or aap to suit who they are.
-Style: ${WISHES[tone]||WISHES[PLAIN]}
+Style: ${WISHES[tone]||WISHES['From the heart']}
 ${mess?'\nWhat the writer says about them. This is the heart of it, so build everything around it and come back to it at the end:\n<<<'+mess+'>>>\n':''}${sample?'\nThis is how the writer writes. Copy the rhythm, slang and punctuation, not the content:\n<<<'+sample+'>>>\n':''}
 How to write it:
 - The photos run from oldest to newest. Let that show: what has changed between years and what has not (same pose, same expression, same seat). Use the years, not dates or clock times.
@@ -673,7 +673,7 @@ How to write it:
 Never: em dashes; groups of three; rhetorical questions; lists of virtues; "another trip around the sun", "partner in crime", "couple goals", "beautiful soul", "better half", "aging like fine wine", "here's to many more", "words can't describe", or the same ideas in another language. No jokes about looks, weight, getting old, being single, having children, or money. If they are a child, be gentle and leave out their school and where they live. Never ask readers to tag anyone or share photos.
 ${CHEESE}
 Facts: use only the notes, details and what is clearly visible. Do not invent shared memories, places, quotes, how they met or how they feel. If you know little, write less. Use only the names given and never guess who someone is.
-Length: title 2 to 5 words; hook one sentence of at most 14 words; at most ${Math.min(n,long?8:6)} sections; heading 1 to 4 words; section text ${tone==='Few words'?'at most 12':long?'40 to 60':tone===PLAIN?'8 to 25':'15 to 35'} words. Use every photo once, in order, at most 3 per section.
+Length: title 2 to 5 words; hook one sentence of at most 14 words; at most ${Math.min(n,long?8:6)} sections; heading 1 to 4 words; section text ${long?'40 to 60':tone===PLAIN?'8 to 25':'15 to 35'} words. Use every photo once, in order, at most 3 per section.
 Awards: ${true?'2 to 4 affectionate, funny titles that '+(bd?who+' has':'the two of them have')+' earned, each tied to the notes or photos. Title at most 7 words; "who" is the name it belongs to.':'return an empty list.'}
 "kind" is "${wishKind}" and "occasion" is empty.
 Reply with JSON only: ${shape}`;
@@ -700,24 +700,26 @@ function tidy(b){
   out.showAwards=$('awardsOn2').checked;return out;
 }
 const need=()=>{
+  if(mode==='story'&&!picked){$('msg').textContent='Pick what it is for at the top: a trip, a festival or an event.';$('kindStep').scrollIntoView({behavior:'smooth',block:'center'});return true}
   if(!photos.length){$('msg').textContent='Add at least one photo first.';return true}
   if(mode==='wish'&&!heroes().length){$('msg').textContent='Add their name at the top first.';$('hero').focus();return true}
   return false;
 };
+let KEY='';const getKey=()=>$('key').value.trim()||KEY;
 async function write(tone,msg,wait,btn){
-  const key=$('key').value.trim();msg.textContent='';
-  if(!key){msg.textContent='Paste your Gemini key first. The steps to get one are above.';keyState(false);showSteps(true);return}
+  const key=getKey();msg.textContent='';
+  if(!key){msg.textContent=$('form').hidden?'Your key is not saved on this device. Tap Back to photos and paste it once.':'Paste your Gemini key first. The steps to get one are above.';if(!$('form').hidden){keyState(false);showSteps(true)}return}
   try{if($('keep').checked)localStorage.setItem('blog-gemini-key',key);else localStorage.removeItem('blog-gemini-key')}catch(e){}
   const label=btn.textContent;btn.disabled=true;btn.textContent='Writing';wait.hidden=false;const t0=Date.now();
   let doing='Google is looking at your '+(photos.length>1?photos.length+' photos':'photo');const tick=()=>wait.textContent=doing+' ('+Math.round((Date.now()-t0)/1000)+'s)';tick();const iv=setInterval(tick,1000);
-  try{const b=await ask(key,tone,t=>{doing=t;tick()});b.ai=true;blog=tidy(b);if($('keep').checked)keyState(true);show()}
+  try{const b=await ask(key,tone,t=>{doing=t;tick()});KEY=key;b.ai=true;blog=tidy(b);if($('keep').checked)keyState(true);show()}
   catch(err){msg.textContent=err.message}
   finally{clearInterval(iv);wait.hidden=true;btn.disabled=false;btn.textContent=label}
 }
 $('ai').onclick=()=>{if(!need())write($('tone').value,$('msg'),$('writing'),$('ai'))};
 $('rewrite').onclick=()=>write($('tone2').value,$('msg2'),$('writing2'),$('rewrite'));
 $('plainer').onclick=async()=>{
-  const key=$('key').value.trim(),btn=$('plainer'),wait=$('writing2'),msg=$('msg2'),label=btn.textContent;msg.textContent='';btn.disabled=$('rewrite').disabled=true;wait.hidden=false;wait.textContent='Making it plainer';
+  const key=getKey(),btn=$('plainer'),wait=$('writing2'),msg=$('msg2'),label=btn.textContent;msg.textContent='';btn.disabled=$('rewrite').disabled=true;wait.hidden=false;wait.textContent='Making it plainer';
   try{const now={title:blog.title,hook:blog.hook,sections:blog.sections.map(({heading,text,line})=>({heading,text,line}))},voice=$('sample').value.trim();
     const c=await call(key,[{text:`This post sounds cheesy to the person who has to put their name on it. Rewrite it the way they would really say it: plainer, shorter, drier. ${CHEESE}
 Cut jokes that are trying. Cut any sentence that only adds feeling. Keep every fact and name, the language, and the number and order of sections. Add nothing new. No em dashes.
@@ -732,10 +734,10 @@ Reply with JSON only, in exactly the same shape.`}],t=>wait.textContent=t);
 
 /* ---------- result ---------- */
 const isWish=()=>blog.kind==='birthday'||blog.kind==='anniversary';
-let view='post',look='scrapbook';
-const BEST={trip:'sketchbook',festival:'jharokha',event:'cinema',birthday:'bigtype',anniversary:'jharokha'};
+let view='post',look='filmi';
+const BEST={trip:'filmi',festival:'filmi',event:'filmi',birthday:'filmi',anniversary:'filmi'};
 function show(){
-  $('again').hidden=!$('key').value.trim();$('tone2').value=$('tone').value;$('msg2').textContent='';
+  $('again').hidden=!getKey();$('tone2').value=$('tone').value;$('msg2').textContent='';
   look=BEST[blog.kind];clearMade();$('form').hidden=true;document.querySelector('.top').hidden=true;$('out').hidden=false;confetti();drawBlog();kindLine();setView('post');$('cap').value=caption();scrollTo(0,0);
 }
 function kindLine(){
