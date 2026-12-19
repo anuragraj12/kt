@@ -1,7 +1,7 @@
-/* tlog wrap-up: up to 30 photos and clips become a fast-then-slow year-in-review reel. Everything stays on the device. */
+/* tlog wrap-up: up to 40 photos and clips become a fast-then-slow year-in-review reel. Everything stays on the device. */
 (()=>{
 'use strict';
-const $=id=>document.getElementById(id),W=1080,H=1920,FPS=30,MAX=30,MAXSTAR=8;
+const $=id=>document.getElementById(id),W=1080,H=1920,FPS=30,MAX=40,MAXSTAR=10;
 const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const FONT=s=>`700 ${s}px Khand,"Arial Narrow",system-ui,sans-serif`;
 const PAL={
@@ -10,7 +10,43 @@ const PAL={
   clean:{name:'Paper',bg:'#f6f1e7',fg:'#17150e',a:'#1d4e9e',b:'#e0462f',ink:'#ffffff'}
 };
 const LINES=['Core memory','Peak of the year','The one you replay','Pure joy','Main character','Still smiling','Best day, maybe','You had to be there'];
-let items=[],pal='neon',music='house',song=null,run=0,uid=0,result=null;
+let items=[],pal='neon',pace=1,music='festival',song=null,run=0,uid=0,result=null;
+
+/* ---------- judging pictures: which ones deserve more time ---------- */
+/* sharpness, contrast, colour and exposure on a small copy, plus a tiny fingerprint to spot near-duplicates */
+function analyse(c){
+  const k=160/Math.max(c.width,c.height),w=Math.max(8,Math.round(c.width*k)),h=Math.max(8,Math.round(c.height*k)),a=canvas(w,h),x=a.getContext('2d',{willReadFrequently:true});
+  x.drawImage(c,0,0,w,h);const d=x.getImageData(0,0,w,h).data,L=new Float32Array(w*h);
+  let sl=0,sl2=0,srg=0,srg2=0,syb=0,syb2=0;
+  for(let i=0;i<w*h;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2],l=.299*r+.587*g+.114*b;L[i]=l;sl+=l;sl2+=l*l;const rg=r-g,yb=.5*(r+g)-b;srg+=rg;srg2+=rg*rg;syb+=yb;syb2+=yb*yb}
+  const n=w*h,m=sl/n,sd=Math.sqrt(Math.max(0,sl2/n-m*m));
+  let lap=0,cnt=0;/* the middle of the picture counts most, since that is where the subject is */
+  for(let y=1;y<h-1;y++)for(let xx=1;xx<w-1;xx++){const i=y*w+xx,v=Math.abs(4*L[i]-L[i-1]-L[i+1]-L[i-w]-L[i+w]),wt=1.6-Math.hypot((xx/w-.5)*2,(y/h-.5)*2)*.6;lap+=v*wt;cnt+=wt}
+  const vr=srg2/n-(srg/n)**2,vy=syb2/n-(syb/n)**2,color=Math.sqrt(Math.max(0,vr)+Math.max(0,vy))+.3*Math.hypot(srg/n,syb/n);
+  const t=canvas(8,8),tx=t.getContext('2d',{willReadFrequently:true});tx.drawImage(c,0,0,8,8);const td=tx.getImageData(0,0,8,8).data,tl=[];let tm=0;
+  for(let i=0;i<64;i++){const l=.299*td[i*4]+.587*td[i*4+1]+.114*td[i*4+2];tl.push(l);tm+=l/64}
+  return {sharp:lap/cnt,contrast:sd,color,expo:1-Math.min(1,Math.abs(m-120)/120),hash:tl.map(l=>l>tm?1:0)};
+}
+const dist=(a,b)=>{let n=0;for(let i=0;i<64;i++)n+=a[i]!==b[i];return n};
+/* give every picture a 0 to 1 score, relative to the rest of the set */
+function rate(list){
+  const pct=key=>{const o=list.map((x,i)=>[x.f[key],i]).sort((a,b)=>a[0]-b[0]),r=[];o.forEach(([,i],k)=>r[i]=list.length>1?k/(list.length-1):.5);return r};
+  const sh=pct('sharp'),co=pct('contrast'),cl=pct('color');
+  list.forEach((x,i)=>x.score=.42*sh[i]+.18*co[i]+.18*cl[i]+.22*x.f.expo);
+}
+/* the favourites: one from each stretch of the year, the best-looking one that is not a lookalike of another favourite */
+function autoPick(list){
+  const stars=list.filter(x=>x.star);if(stars.length)return stars;
+  const n=list.length;if(n<2)return list.slice();
+  rate(list);
+  const h=Math.max(1,Math.min(9,Math.round((n<4?1:n/4.5)*pace))),out=[];
+  for(let k=0;k<h;k++){
+    const a=Math.floor(k*n/h),b=Math.max(a+1,Math.floor((k+1)*n/h)),part=list.slice(a,b).sort((x,y)=>y.score-x.score);
+    out.push(part.find(x=>out.every(o=>dist(o.f.hash,x.f.hash)>=10))||part[0]);
+  }
+  return out;
+}
+const ordered=()=>{const l=items.slice();if($('byDate').checked&&l.every(x=>x.time))l.sort((a,b)=>a.time-b.time);return l};
 
 /* ---------- picking pictures ---------- */
 function videoFrame(file){return new Promise((res,rej)=>{
@@ -26,7 +62,7 @@ async function load(file){
   c.getContext('2d').drawImage(src,0,0,c.width,c.height);if(src.close)src.close();
   /* a tiny copy, stretched up, makes a soft backdrop (canvas blur filters are missing on Safari) */
   const k=24/Math.max(c.width,c.height),sm=canvas(Math.max(2,Math.round(c.width*k)),Math.max(2,Math.round(c.height*k)));sm.getContext('2d').drawImage(c,0,0,sm.width,sm.height);
-  return {img:c,soft:sm};
+  return {img:c,soft:sm,f:analyse(c)};
 }
 async function add(files){
   const err=$('err');err.textContent='';let skipped=0,over=0;
@@ -42,35 +78,37 @@ async function add(files){
 }
 function draw(){
   const g=$('grid');g.replaceChildren();
+  const auto=items.length>1?autoPick(ordered()):[],hasStar=items.some(z=>z.star);
   items.forEach((it,i)=>{
     const d=document.createElement('div'),c=canvas(160,160),x=c.getContext('2d'),s=Math.max(160/it.img.width,160/it.img.height);d.className='t';
     x.drawImage(it.img,(160-it.img.width*s)/2,(160-it.img.height*s)/2,it.img.width*s,it.img.height*s);
     const n=document.createElement('span'),rm=document.createElement('button'),st=document.createElement('button');
     n.className='n';n.textContent=i+1;rm.className='x';rm.type='button';rm.textContent='×';rm.setAttribute('aria-label','Remove photo '+(i+1));
-    st.className='s';st.type='button';st.textContent='★';st.setAttribute('aria-label','Favourite');st.setAttribute('aria-pressed',it.star);
+    st.className='s';st.type='button';st.textContent='★';st.setAttribute('aria-label','Favourite');st.setAttribute('aria-pressed',it.star);if(!hasStar&&auto.includes(it)){st.classList.add('auto');st.setAttribute('aria-label','Chosen by tlog. Tap to choose your own favourites')}
     rm.onclick=()=>{items=items.filter(z=>z!==it);draw()};
-    st.onclick=()=>{if(!it.star&&items.filter(z=>z.star).length>=MAXSTAR){$('err').textContent='Pick up to '+MAXSTAR+' favourites.';return}$('err').textContent='';it.star=!it.star;st.setAttribute('aria-pressed',it.star)};
+    st.onclick=()=>{if(!it.star&&items.filter(z=>z.star).length>=MAXSTAR){$('err').textContent='Pick up to '+MAXSTAR+' favourites.';return}$('err').textContent='';it.star=!it.star;draw()};
     d.append(c,n,rm,st);g.append(d);
   });
   const n=items.length;
   $('count').textContent=n?n+' of '+MAX+' added. Choose more to add to them.':'Up to '+MAX+'. Clips are used as one still picture.';
   $('pickL').textContent=n?'Add more':'Choose photos and clips';
-  $('starNote').hidden=!n;$('setup').hidden=$('go').hidden=n<2;
+  $('starNote').hidden=!n;$('starNote').textContent=items.some(z=>z.star)?'Your '+items.filter(z=>z.star).length+' favourites stay on screen longer. The rest flash by.':'The outlined ★ are the ones tlog chose to stay on screen longer: the sharpest, brightest, most colourful from each part of the year. Tap ★ to choose your own.';$('setup').hidden=$('go').hidden=n<2;
   if(n===1)$('err').textContent='Add at least 2 to make a reel.';
 }
 
 /* ---------- the timeline: when each picture shows, and how it arrives ---------- */
 /* every length is a whole number of beats or half beats, so cuts land on the music */
 function plan(list,b,opt){
-  const n=list.length;let hero=list.filter(x=>x.star);
-  if(!hero.length){const h=n<4?1:Math.max(1,Math.min(7,Math.round(n/4)));for(let k=0;k<h;k++)hero.push(list[Math.min(n-1,Math.floor((k+.5)*n/h))])}
+  const n=list.length,hero=autoPick(list);rate(list);
+  const hs=hero.map(x=>x.score).sort((x,y)=>x-y),top=hs[Math.floor(hs.length*.67)],low=hs[Math.floor(hs.length*.33)];
+  const bs=list.map(x=>x.score).sort((x,y)=>x-y),hi=bs[Math.floor(bs.length*.67)],lo=bs[Math.floor(bs.length*.33)];
   const segs=[],beats=k=>k*b,fast=Math.max(.1,b/2),rapid=Math.max(.1,b/4);
   const title=Math.max(1,Math.round(1.8/b))*b;
   segs.push({k:'title',dur:title});
-  let burst=[],hi=0,fi=0;
-  const flush=()=>{const m=burst.length;burst.forEach((it,j)=>{segs.push({k:'flash',it,dur:m>=6&&j>=m-3?rapid:fast,tr:fi++%6,no:list.indexOf(it)+1})});burst=[]};
+  let burst=[],hn=0,fi=0;
+  const flush=()=>{const m=burst.length;burst.forEach((it,j)=>{segs.push({k:'flash',it,dur:m>=6&&j>=m-3?rapid:it.score>=hi?fast*1.5:it.score<=lo?rapid:fast,tr:fi++%6,no:list.indexOf(it)+1})});burst=[]};
   for(const it of list){
-    if(hero.includes(it)){flush();segs.push({k:'hero',it,dur:Math.max(2,Math.round(2.2/b))*b,no:hi+1,line:LINES[hi%LINES.length],pan:hi%2?-1:1});hi++}
+    if(hero.includes(it)){flush();segs.push({k:'hero',it,dur:Math.max(2,Math.round(2.2/b)+(hs.length>2&&it.score>=top?1:hs.length>2&&it.score<=low?-1:0))*b,no:hn+1,line:LINES[hn%LINES.length],pan:hn%2?-1:1});hn++}
     else burst.push(it);
   }
   flush();
@@ -146,7 +184,7 @@ function drawSeg(g,P,s,lt,tr){
   }
   if(s.k==='grid'){
     g.fillStyle=C.bg;g.fillRect(0,0,W,H);
-    const n=list.length,cols=n<=6?2:n<=12?3:n<=20?4:5,rows=Math.ceil(n/cols),gap=10,cell=Math.floor((W-gap*(cols+1))/cols),
+    const n=list.length,cols=n<=6?2:n<=12?3:n<=20?4:n<=30?5:6,rows=Math.ceil(n/cols),gap=10,cell=Math.floor((W-gap*(cols+1))/cols),
       gw=cols*cell+gap*(cols-1),gh=rows*cell+gap*(rows-1),x0=(W-gw)/2,y0=(H-gh)/2+10;
     text(g,opt.year,W/2,y0-110,200,C.fg,'center',ease(p*6));
     list.forEach((it,i)=>{
@@ -215,7 +253,7 @@ async function make(){
     const cfg=await videoConfig();if(!cfg){$('status').textContent='This browser cannot make videos. Use the latest Safari or Chrome.';return}
     $('status').textContent='Making your reel. Keep this page open.';$('bar').hidden=false;$('fill').style.width='0';
     await Promise.all([document.fonts.load(FONT(100),'2026 A'),document.fonts.load('600 20px Hind','a')]).catch(()=>{});
-    const list=items.slice();if($('byDate').checked&&list.every(x=>x.time))list.sort((a,b)=>a.time-b.time);
+    const list=ordered();
     const track=music==='own'?song:music?await TlogMusic.beat(music):null,b=track&&track.bpm?60/track.bpm*(60/track.bpm<.36?2:1):.5;
     const year=($('year').value.replace(/\D/g,'').slice(0,4))||'2026',P=plan(list,b,{pal,year,who:$('who').value.trim()});
     const blob=await encode(P,cfg,track,x=>$('fill').style.width=Math.round(x*100)+'%',()=>me!==run);
@@ -236,7 +274,7 @@ $('looks').replaceChildren(...Object.entries(PAL).map(([id,c])=>{const b=documen
   b.onclick=()=>{pal=id;for(const x of $('looks').children)x.setAttribute('aria-pressed',x===b)};return b}));
 function drawMusic(){
   const o=(v,t)=>{const e=document.createElement('option');e.textContent=t;e.value=v;return e},sets={};
-  for(const [k,b] of Object.entries(TlogMusic.BEATS)){if(!sets[b.set]){sets[b.set]=document.createElement('optgroup');sets[b.set].label=b.set}sets[b.set].append(o(k,b.name))}
+  for(const [k,b] of Object.entries(TlogMusic.BEATS).sort((x,y)=>(y[1].set==='Trending')-(x[1].set==='Trending'))){if(!sets[b.set]){sets[b.set]=document.createElement('optgroup');sets[b.set].label=b.set}sets[b.set].append(o(k,b.name))}
   $('music').replaceChildren(...Object.values(sets),...(song?[o('own',song.name)]:[]),o('pick',song?'Choose another song from my phone':'Use a song from my phone'),o('','No music'));
   $('music').value=music;
   $('musicNote').textContent=music==='own'?'Use songs you have the right to use. Instagram may mute or block others.':'';
@@ -246,6 +284,7 @@ $('songFile').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;$('musicNote').textContent='Opening your song';
   try{song=await TlogMusic.own(f);music='own';drawMusic()}catch(x){drawMusic();$('musicNote').textContent=x.message}
 };
+$('pace').onchange=()=>{pace=+$('pace').value;draw()};$('byDate').onchange=draw;
 $('make').onclick=make;
 $('dl').onclick=()=>{if(!result)return;const a=document.createElement('a');a.href=result.url;a.download=result.file.name;a.click()};
 $('share').onclick=async()=>{if(!result)return;try{if(navigator.canShare&&navigator.canShare({files:[result.file]}))await navigator.share({files:[result.file]});else $('dl').click()}catch(e){if(e&&e.name!=='AbortError')$('dl').click()}};
