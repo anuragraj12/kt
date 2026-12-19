@@ -11,6 +11,8 @@
 <style>
 @font-face{font-family:Khand;font-weight:700;font-display:swap;src:url(fonts/khand-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
 @font-face{font-family:Hind;font-weight:400;font-display:swap;src:url(fonts/hind-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:Caveat;font-weight:700;src:url(fonts/caveat-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:VT323;src:url(fonts/vt323-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Hind;font-weight:600;font-display:swap;src:url(fonts/hind-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
 :root{--yellow:#ffd21e;--ink:#17150e;--blue:#1d4e9e;--sky:#d9e9f5;--line:#c4d3e0;--soft:#51606e;--red:#b92d1c}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -41,7 +43,7 @@ label{font-weight:600;display:block;margin:10px 0 4px}
 .looks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .looks button{background:#fff;color:var(--ink);border:3px solid var(--line);padding:0;overflow:hidden;font-size:15px}
 .looks button[aria-pressed=true]{border-color:var(--ink)}
-.looks i{display:block;height:44px}
+.looks i{display:block;height:44px}.tpl button{padding:8px 6px 6px;font-size:15px;line-height:1.15}.tpl small{display:block;font-weight:400;font-size:12px;color:var(--soft);margin-top:2px}
 .looks span{display:block;padding:6px 0 4px}
 .bar{height:10px;background:var(--sky);border-radius:5px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;width:0;background:var(--blue)}
 video{display:block;width:min(360px,100%);margin:10px auto;border-radius:10px;background:#000}
@@ -63,6 +65,7 @@ video{display:block;width:min(360px,100%);margin:10px auto;border-radius:10px;ba
 </section>
 <section class="step" id="setup" hidden><h2>2. Make it yours</h2>
   <div class="row"><div><label for="who">Name (optional)</label><input type="text" id="who" maxlength="24" autocomplete="off" placeholder="Anurag"></div><div><label for="year">Year</label><input type="text" id="year" maxlength="4" value="2026" inputmode="numeric"></div></div>
+  <label>Template</label><div class="looks tpl" id="tpls"></div>
   <label for="pace">Pace</label><select id="pace"><option value="1">Auto: tlog decides what stays longer</option><option value="0.65">More flashes, fewer slow ones</option><option value="1.5">More slow ones</option></select>
   <label>Colours</label><div class="looks" id="looks"></div>
   <label for="music">Music</label><select id="music"></select>
