@@ -13,7 +13,7 @@ Open it: https://anuragraj12.github.io/kt/
 - `looks.js`: the looks and the reel maker
 - `cut.html`, `mp/`: cuts people out of the cover photo, on the device
 - `face/`: matches faces and reads photo details, on the device
-- `keep.js`: saves photos, settings and the made video on the device (IndexedDB), so a phone unloading the page does not lose your work
+- `keep.js`: saves photos, settings and the made video (tlog and wrap-up) on the device (IndexedDB), so a phone unloading the page does not lose your work
 - `music.js`, `music/`: beats, and songs from the phone
 - `lib/`: makes the MP4 (Mediabunny, MPL-2.0)
 - `places.txt`: place names (GeoNames, CC BY 4.0)

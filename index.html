@@ -1065,7 +1065,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)keep(true)}
 addEventListener('pagehide',()=>keep(true));
 $('startOver').onclick=async()=>{
   if(!confirm('Start over? This removes your photos and the tlog saved on this phone.'))return;
-  clearTimeout(keepTimer);restoring=true;try{await K.clear('')}catch(e){}location.reload();
+  clearTimeout(keepTimer);restoring=true;try{await K.clear('draft');await K.clear('p:');await K.clear('made')}catch(e){}location.reload();
 };
 async function restore(){
   if(!K)return;
