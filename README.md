@@ -9,7 +9,7 @@ When all the stops are within about 120 km of each other (say 7 places in Goa), 
 Open it: https://anuragraj12.github.io/kt/
 
 - `index.html`: the app
-- `wrapped.html`, `wrapped.js`: the 2026 wrap-up reel. Up to 40 photos and clips: a title, bursts of quick flashes (each a different transition, getting faster), a few slow favourites (tlog picks the sharpest, brightest and most colourful from each part of the year and skips lookalikes, or tap ★ to choose), a wall of every picture, and an outro. Cuts land on the beat of the chosen music.
+- `wrapped.html`, `wrapped.js`: the 2026 wrap-up reel. Up to 40 photos and clips, built in 16-beat phrases like a song: a build-up title, then a drop where photos land one by one and stack up (or swipe in, or punch in full screen), then a favourite that stays for 4 beats while the music breaks, then the next drop. Each picture stays about a beat or two. tlog picks favourites (sharpest, brightest, most colourful, no lookalikes) or you tap ★. Ends with a wall of every picture. Phonk, Festival, Pop and Amapiano loops have a matching build-up, drops and breaks; any other music or your own song is cut on its beat.
 - `looks.js`: the looks and the reel maker
 - `cut.html`, `mp/`: cuts people out of the cover photo, on the device
 - `face/`: matches faces and reads photo details, on the device
