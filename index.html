@@ -170,6 +170,7 @@ details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;co
     <div id="load" role="status" hidden><p class="busy" id="loadText"></p><div class="bar"><i id="loadBar"></i></div></div>
     <p class="msg" id="photoMsg" role="alert"></p>
     <div class="grid" id="list"></div>
+    <button type="button" class="bare sm" id="startOver" hidden>Start over</button>
     <div id="tools" hidden><div id="trim"></div><div class="row"><button type="button" id="tEarlier">Earlier</button><button type="button" id="tLater">Later</button><button type="button" id="tRemove">Remove</button></div></div>
     <p class="busy" id="scan" role="status" hidden></p>
     <div class="who" id="who" hidden>
@@ -270,6 +271,7 @@ details{margin-top:14px}summary{font-weight:600;cursor:pointer;padding:10px 0;co
   <button class="bare no-print" id="back">Back to photos</button><p class="note no-print" style="text-align:center;margin-bottom:20px">Place names from <a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">GeoNames</a></p>
 </div>
 </main>
+<script src="keep.js"></script>
 <script src="looks.js"></script>
 <script src="music.js"></script>
 <script>
@@ -355,7 +357,7 @@ async function clipDetails(file){
 }
 const once=(target,name,ms)=>new Promise((res,rej)=>{const t=setTimeout(()=>done(rej,Error('slow')),ms),ok=()=>done(res),bad=()=>done(rej,Error('video'));function done(f,x){clearTimeout(t);target.removeEventListener(name,ok);target.removeEventListener('error',bad);f(x)}target.addEventListener(name,ok);target.addEventListener('error',bad)});
 async function readClip(p,file){
-  const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';p.url=URL.createObjectURL(file);
+  const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';p.url=URL.createObjectURL(file);p.source=file;
   try{const meta=once(v,'loadeddata',30000);v.src=p.url;v.load();await meta;
     if(!v.videoWidth)throw Error('video');
     try{await v.play()}catch(e){}v.pause(); /* iPhones only hand over frames after a first play */
@@ -383,7 +385,7 @@ async function readPhoto(p,file){
   try{src=await createImageBitmap(file);w=src.width;h=src.height}
   catch(e){url=URL.createObjectURL(file);src=new Image();src.src=url;try{await src.decode()}catch(x){URL.revokeObjectURL(url);throw x}w=src.naturalWidth;h=src.naturalHeight}
   const c=scaled(src,w,h,1600);if(src.close)src.close();if(url)URL.revokeObjectURL(url);
-  p.w=c.width;p.h=c.height;p.big=URL.createObjectURL(await asBlob(c));c.width=0;p.ready=true;
+  p.w=c.width;p.h=c.height;p.blob=await asBlob(c);p.big=URL.createObjectURL(p.blob);c.width=0;p.ready=true;
 }
 const open1=async p=>{if(!p.img){const i=new Image();i.src=p.big;await i.decode();p.img=i}return p.img};
 /* the size the AI sees, made only when it is needed */
@@ -738,7 +740,7 @@ let view='post',look='filmi';
 const BEST={trip:'filmi',festival:'filmi',event:'filmi',birthday:'filmi',anniversary:'filmi'};
 function show(){
   $('again').hidden=!getKey();$('tone2').value=$('tone').value;$('msg2').textContent='';
-  look=BEST[blog.kind];clearMade();$('form').hidden=true;document.querySelector('.top').hidden=true;$('out').hidden=false;confetti();drawBlog();kindLine();setView('post');$('cap').value=caption();scrollTo(0,0);
+  look=BEST[blog.kind];clearMade();$('form').hidden=true;document.querySelector('.top').hidden=true;$('out').hidden=false;confetti();drawBlog();kindLine();setView('post');$('cap').value=caption();scrollTo(0,0);keep();
 }
 function kindLine(){
   $('kinds2').hidden=isWish();if(isWish()){$('kindNote').textContent=ours()?'For your anniversary.':'A '+ALLK[blog.kind].toLowerCase()+' wish for '+heroes().join(' and ')+'.';return}
@@ -997,7 +999,7 @@ async function render(kind){
     shots=made[id];$('reelBar').hidden=true;wait('');
     if(kind==='reel'){const v=$('video');v.hidden=false;v.src=shots[0].url;hush();v.muted=!music;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});if(music)$('hint').textContent='Tap the speaker on the video to hear the music.'});$('hint').textContent=''}
     else{shots.forEach((s,i)=>{const img=el('img');img.width=1080;img.height=H;img.src=s.url;img.alt=(kind==='post'?'Slide ':'Story ')+(i+1);$('strip').append(img)});$('strip').scrollLeft=0;$('hint').textContent=kind==='post'?(photos.some(p=>p.clip)?'Clips are still pictures here. They play in Reel. ':'')+'Swipe to see them all. Change any words in Blog.':''}
-    shareState(kind);runThumbs();
+    keepMade(id,kind,shots);shareState(kind);runThumbs();
   }catch(e){if(me===run){console.error(e);wait('');$('reelBar').hidden=true;$('hint').textContent=(kind==='reel'?'The reel':'The pictures')+' could not be made on this device. Try another look, or the Blog tab.'}}
 }
 let blogNo=0,lastBlog='';
@@ -1028,6 +1030,85 @@ $('save').onclick=async()=>{
   const a=el('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
   a.download=(blog.title.replace(/[^\p{L}\p{M}\p{N} _-]+/gu,'').trim()||'tlog')+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 };
+/* ---------- keep the work: a phone may unload this page after a few minutes, so photos, settings and the made video are saved on the device and come back on load ---------- */
+const K=window.TlogKeep;let restoring=false,keepTimer=0,keepChain=Promise.resolve(),madeSaved=null,idNo=0;
+const FIELDS=['hero','mess','sample','me','years','name','tone','tone2','lang','len','routeTitle','cap'],BOXES=['endOn','awardsOn2','routeOn'];
+const pid=p=>p.id||(p.id=Date.now().toString(36)+(++idNo)+Math.random().toString(36).slice(2,6));
+function keep(now){if(!K||restoring)return;clearTimeout(keepTimer);keepTimer=setTimeout(()=>{keepChain=keepChain.then(saveDraft).catch(()=>{})},now?0:700)}
+async function saveDraft(){
+  if(restoring)return;
+  const list=photos.filter(p=>p.ready);$('startOver').hidden=!photos.length&&!blog;
+  if(!list.length&&!blog){await K.clear('draft');await K.clear('p:');await K.clear('made');madeSaved=null;return}
+  for(const p of list){pid(p);if(p.kept)continue;
+    let rec;
+    if(p.clip&&p.source){rec={file:p.source,still:K.blobOf(p.big)};try{await K.put(p.id,rec,'p:');p.kept=true;continue}catch(e){}rec={still:K.blobOf(p.big)}}
+    else rec={blob:p.blob||K.blobOf(p.big)};
+    try{await K.put(p.id,rec,'p:');p.kept=true}catch(e){}}
+  const f={};for(const id of FIELDS)f[id]=$(id).value;for(const id of BOXES)f[id]=$(id).checked;f.rel=$('rel').selectedIndex;
+  const ok=new Set(list.filter(p=>p.kept).map(p=>p.id));
+  const d={v:1,at:Date.now(),mode,wishKind,picked,guessed,view,look,music:music==='own'?'':music,chosen:music==='own'?false:chosen,moved,out:!!blog&&!$('out').hidden,f,modeSet,
+    photos:list.filter(p=>p.kept).map(p=>({id:p.id,video:!!p.clip,when:p.when,taken:p.taken?+p.taken:null,lat:p.lat,lng:p.lng,place:p.place||'',people:p.people||'',note:p.note||'',start:p.clip?p.clip.start:0})),
+    blog:blog&&{...blog,sections:blog.sections.map(s=>({...s,photos:s.photos.map(p=>p.id).filter(i=>ok.has(i))}))}};
+  await K.put('draft',d);
+  for(const k of await K.keys('p:'))if(!ok.has(k.slice(2)))await K.del(k);
+  K.persist();
+}
+/* the made reel or pictures, saved once per render, so coming back does not mean making it again */
+async function keepMade(id,kind,list){
+  if(!K||restoring||madeSaved===list||(kind==='reel'&&music==='own'))return;madeSaved=list;
+  try{await K.put('made',{id,kind,files:list.map(s=>({name:s.file.name,type:s.file.type,blob:s.file}))})}catch(e){try{await K.del('made')}catch(x){}}
+  keep();
+}
+for(const ev of ['input','change'])document.addEventListener(ev,()=>keep(),true);
+document.addEventListener('click',()=>keep(),true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)keep(true)});
+addEventListener('pagehide',()=>keep(true));
+$('startOver').onclick=async()=>{
+  if(!confirm('Start over? This removes your photos and the tlog saved on this phone.'))return;
+  clearTimeout(keepTimer);restoring=true;try{await K.clear('')}catch(e){}location.reload();
+};
+async function restore(){
+  if(!K)return;
+  let d;try{d=await K.get('draft')}catch(e){return}
+  if(!d||d.v!==1||!Array.isArray(d.photos)||(!d.photos.length&&!d.blog))return;
+  restoring=true;busy++;lock();$('load').hidden=false;$('loadBar').style.width='0';$('loadText').textContent='Picking up where you left off';
+  try{
+    setMode(d.mode==='wish'?'wish':'story',d.wishKind==='anniversary'?'anniversary':'birthday');
+    for(const id of FIELDS)if(d.f&&typeof d.f[id]==='string'&&id!=='cap'){const e=$(id);if(e.tagName!=='SELECT'||[...e.options].some(o=>o.value===d.f[id]))e.value=d.f[id]}
+    for(const id of BOXES)if(d.f&&typeof d.f[id]==='boolean')$(id).checked=d.f[id];
+    if(d.f&&d.f.rel>=0&&d.f.rel<$('rel').options.length)$('rel').selectedIndex=d.f.rel;
+    picked=d.picked&&KINDS[d.picked]?d.picked:'';if(d.guessed)guessed=d.guessed;paintPick();Object.assign(modeSet,d.modeSet||{});
+    if(d.music&&TlogMusic.BEATS[d.music]){music=d.music;chosen=!!d.chosen}
+    if(d.look&&typeof d.look==='string')look=d.look;moved=!!d.moved;
+    const queue=[];
+    for(const m of d.photos){const p={id:m.id,file:null,video:false,note:m.note,people:m.people,place:m.place,faces:[],ready:false,when:m.when,taken:m.taken?new Date(m.taken):null,lat:m.lat,lng:m.lng,kept:true};tile(p);photos.push(p);queue.push([p,m])}
+    order();let n=0;const todo=[...queue],total=todo.length,step=()=>{$('loadText').textContent='Picking up where you left off ('+Math.min(n+1,total)+' of '+total+')';$('loadBar').style.width=(n/total*100)+'%'};step();
+    const worker=async()=>{for(let q;(q=todo.shift());){const [p,m]=q;
+      try{const r=await K.get(p.id,'p:');if(!r)throw Error('gone');
+        if(m.video&&r.file){p.video=true;await readClip(p,r.file);p.source=r.file;if(Math.abs(p.clip.start-m.start)>.01){p.clip.start=Math.max(0,Math.min(m.start,p.clip.len-.1));await stills(p)}}
+        else{await readPhoto(p,r.blob||r.still);if(m.video){p.video=false;p.kept=true}}
+        paint(p)}
+      catch(e){drop(p)}
+      n++;step()}};
+    await Promise.all([worker(),worker(),worker()]);
+    order();
+    if(d.blog&&d.out&&photos.length){
+      const by=new Map(photos.map(p=>[p.id,p]));
+      blog={...d.blog,sections:(d.blog.sections||[]).map(s=>({...s,photos:(s.photos||[]).map(i=>by.get(i)).filter(Boolean)})).filter(s=>s.photos.length||s.text)};
+      const placed=new Set(blog.sections.flatMap(s=>s.photos));photos.filter(p=>!placed.has(p)).forEach(p=>blog.sections.push({heading:'',text:p.note.trim(),line:'',photos:[p]}));
+      $('again').hidden=!getKey();$('tone2').value=$('tone').value;$('msg2').textContent='';
+      clearMade();
+      try{const m=await K.get('made');
+        if(m&&m.id===(m.kind+look+(m.kind==='reel'?musicKey():''))&&Array.isArray(m.files)&&m.files.length){made[m.id]=m.files.map(f=>{const file=new File([f.blob],f.name,{type:f.type});return {file,url:URL.createObjectURL(file)}});madeSaved=made[m.id]}}catch(e){}
+      $('form').hidden=true;document.querySelector('.top').hidden=true;$('out').hidden=false;drawBlog();kindLine();
+      if(typeof d.f.cap==='string')$('cap').value=d.f.cap;
+      setView(['reel','post','story','blog'].includes(d.view)?d.view:'post');
+    }else{$('photoMsg').textContent='Your photos are back. Nothing was lost.';findFaces(photos)}
+    sense();
+  }catch(e){console.error(e)}
+  finally{restoring=false;busy--;lock();if(!busy)$('load').hidden=true;$('startOver').hidden=!photos.length&&!blog;keep()}
+}
+restore();
 })();
 </script>
 </body>
