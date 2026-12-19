@@ -49,13 +49,30 @@ function autoPick(list){
 const ordered=()=>{const l=items.slice();if($('byDate').checked&&l.every(x=>x.time))l.sort((a,b)=>a.time-b.time);return l};
 
 /* ---------- picking pictures ---------- */
-function videoFrame(file){return new Promise((res,rej)=>{
-  const v=document.createElement('video'),u=URL.createObjectURL(file),done=f=>{URL.revokeObjectURL(u);f()};
-  v.muted=true;v.playsInline=true;v.preload='auto';v.src=u;
-  v.onerror=()=>done(()=>rej(Error('video')));
-  v.onloadedmetadata=()=>{v.currentTime=Math.min(.5,(v.duration||1)/2)};
-  v.onseeked=()=>{try{const c=canvas(v.videoWidth,v.videoHeight);c.getContext('2d').drawImage(v,0,0);done(()=>res(c))}catch(e){done(()=>rej(e))}};
+/* A video becomes one still picture. Reading it must never hang: the first way reads only the bytes it needs, the second asks the page's own video player, and both give up after a few seconds. */
+const timeout=(p,ms)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej(Error('video')),ms);p.then(v=>{clearTimeout(t);res(v)},e=>{clearTimeout(t);rej(e)})});
+async function decoderFrame(file){
+  const M=await import('./lib/mediabunny.min.mjs'),input=new M.Input({source:new M.BlobSource(file),formats:M.ALL_FORMATS});
+  try{
+    const track=await input.getPrimaryVideoTrack();if(!track||!await track.canDecode())throw Error('video');
+    const k=Math.min(1,1280/Math.max(track.displayWidth,track.displayHeight)),sink=new M.CanvasSink(track,{width:Math.round(track.displayWidth*k),height:Math.round(track.displayHeight*k),fit:'fill'});
+    const t0=await track.getFirstTimestamp(),r=await sink.getCanvas(t0+.4)||await sink.getCanvas(t0);if(!r)throw Error('video');
+    return r.canvas;
+  }finally{try{input.dispose()}catch(e){}}
+}
+function playerFrame(file){return new Promise((res,rej)=>{
+  const v=document.createElement('video'),u=URL.createObjectURL(file);let fin=false,tm=0;
+  const end=(f,x)=>{if(fin)return;fin=true;clearTimeout(tm);v.pause();v.removeAttribute('src');v.load();URL.revokeObjectURL(u);f(x)};
+  const grab=force=>{if(!v.videoWidth||(v.readyState<2&&!force))return false;try{const c=canvas(v.videoWidth,v.videoHeight);c.getContext('2d').drawImage(v,0,0);end(res,c);return true}catch(e){end(rej,e);return true}};
+  tm=setTimeout(()=>{if(!grab(true))end(rej,Error('video'))},9000);
+  /* phones only show a frame once the video has played a moment */
+  v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';
+  v.onerror=()=>end(rej,Error('video'));
+  v.onloadedmetadata=()=>{try{v.currentTime=Math.min(.5,(v.duration||1)/2)}catch(e){}v.play().catch(()=>{})};
+  v.onseeked=()=>grab();v.onplaying=()=>{if(!grab())v.addEventListener('timeupdate',()=>grab(),{once:true})};
+  v.src=u;
 })}
+const videoFrame=file=>timeout(decoderFrame(file),9000).catch(()=>playerFrame(file));
 async function load(file){
   const src=file.type.startsWith('video/')?await videoFrame(file):await createImageBitmap(file,{imageOrientation:'from-image'});
   const s=Math.min(1,1280/Math.max(src.width,src.height)),c=canvas(Math.max(1,Math.round(src.width*s)),Math.max(1,Math.round(src.height*s)));
@@ -73,7 +90,7 @@ async function add(files){
     try{const r=await load(f);items.push({id:++uid,name:f.name,time:f.lastModified||0,star:false,...r})}catch(e){skipped++}
   }
   if(over)err.textContent='Only the first '+MAX+' were added.';
-  if(skipped)err.textContent=(err.textContent?err.textContent+' ':'')+skipped+' could not be opened here. HEIC photos only open in Safari. Try JPG or PNG.';
+  if(skipped)err.textContent=(err.textContent?err.textContent+' ':'')+skipped+' could not be opened here. HEIC photos only open in Safari, and some videos can not be read. Try JPG, PNG or an MP4 clip.';
   draw();
 }
 function draw(){
