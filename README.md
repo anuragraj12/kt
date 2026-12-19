@@ -9,6 +9,7 @@ When all the stops are within about 120 km of each other (say 7 places in Goa), 
 Open it: https://anuragraj12.github.io/kt/
 
 - `index.html`: the app
+- `wrapped.html`, `wrapped.js`: the 2026 wrap-up reel. Up to 30 photos and clips: a title, bursts of quick flashes (each a different transition, getting faster), a few slow favourites (tap ★ to choose, or tlog picks), a wall of every picture, and an outro. Cuts land on the beat of the chosen music.
 - `looks.js`: the looks and the reel maker
 - `cut.html`, `mp/`: cuts people out of the cover photo, on the device
 - `face/`: matches faces and reads photo details, on the device

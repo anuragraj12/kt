@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffd21e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; worker-src 'self'">
+<title>tlog: make your 2026 wrap-up reel</title>
+<meta name="description" content="Add up to 30 photos and clips. Get a 2026 wrap-up reel with fast flashes, slow highlights and a big finish.">
+<style>
+@font-face{font-family:Khand;font-weight:700;font-display:swap;src:url(fonts/khand-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:Hind;font-weight:400;font-display:swap;src:url(fonts/hind-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:Hind;font-weight:600;font-display:swap;src:url(fonts/hind-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+:root{--yellow:#ffd21e;--ink:#17150e;--blue:#1d4e9e;--sky:#d9e9f5;--line:#c4d3e0;--soft:#51606e;--red:#b92d1c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:17px/1.55 Hind,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{width:min(680px,100%);margin:0 auto;padding:0 18px 60px}
+h1,h2{font-family:Khand,"Arial Narrow",system-ui,sans-serif;font-weight:700;line-height:1.02}
+.top{background:var(--sky);padding:22px 0;text-align:center}
+.top a{display:inline-block;background:var(--yellow);border:4px solid var(--ink);border-radius:8px;padding:6px 18px 2px;color:var(--ink);text-decoration:none}
+.top h1{font-size:44px;line-height:.9}
+.lead{margin:20px 0}
+.step{margin:22px 0}
+.step h2{font-size:26px;margin-bottom:8px}
+.note{color:var(--soft);font-size:15px}
+button,.pick{font:600 17px/1.2 Hind,system-ui,sans-serif;border:0;border-radius:8px;padding:15px 18px 13px;background:var(--blue);color:#fff;cursor:pointer;text-align:center;display:block;width:100%}
+button.hot,.pick{background:var(--yellow);color:var(--ink)}
+button.ghost{background:var(--sky);color:#143a78}
+button:disabled{opacity:.55;cursor:default}
+input[type=file]{display:none}
+input[type=text],select{width:100%;font:inherit;padding:11px 12px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+label{font-weight:600;display:block;margin:10px 0 4px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:12px}
+.t{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--sky)}
+.t canvas{width:100%;height:100%;display:block}
+.t button{position:absolute;width:30px;height:30px;padding:0;font-size:16px;line-height:30px;border-radius:15px;background:rgba(23,21,14,.7)}
+.t .x{top:4px;right:4px}.t .s{bottom:4px;left:4px;color:#fff}.t .s[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
+.t .n{position:absolute;top:4px;left:6px;font:700 13px Khand,sans-serif;color:#fff;text-shadow:0 1px 3px #000}
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.looks button{background:#fff;color:var(--ink);border:3px solid var(--line);padding:0;overflow:hidden;font-size:15px}
+.looks button[aria-pressed=true]{border-color:var(--ink)}
+.looks i{display:block;height:44px}
+.looks span{display:block;padding:6px 0 4px}
+.bar{height:10px;background:var(--sky);border-radius:5px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;width:0;background:var(--blue)}
+video{display:block;width:min(360px,100%);margin:10px auto;border-radius:10px;background:#000}
+.msg{color:var(--red);font-weight:600;margin-top:8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><a href="./"><h1>tlog</h1></a></header>
+<main class="wrap">
+<p class="lead">Add up to 30 photos and clips from your year. Get a 2026 wrap-up reel: lots of photos flashing by in a blink, then a few favourites that stay on screen, and a big finish. All of it is made on your phone, nothing is uploaded.</p>
+<section class="step"><h2>1. Add your year</h2>
+  <label class="pick" for="files" id="pickL">Choose photos and clips</label><input id="files" type="file" accept="image/*,video/*" multiple>
+  <p class="note" id="count">Up to 30. Clips are used as one still picture.</p>
+  <div class="grid" id="grid"></div>
+  <p class="note" id="starNote" hidden>Tap ★ on up to 8 of your favourites. They stay on screen longer. With no stars, tlog picks some for you.</p>
+  <div class="msg" id="err"></div>
+</section>
+<section class="step" id="setup" hidden><h2>2. Make it yours</h2>
+  <div class="row"><div><label for="who">Name (optional)</label><input type="text" id="who" maxlength="24" autocomplete="off" placeholder="Anurag"></div><div><label for="year">Year</label><input type="text" id="year" maxlength="4" value="2026" inputmode="numeric"></div></div>
+  <label>Colours</label><div class="looks" id="looks"></div>
+  <label for="music">Music</label><select id="music"></select>
+  <p class="note" id="musicNote"></p>
+  <input id="songFile" type="file" accept="audio/*">
+  <label style="font-weight:400"><input type="checkbox" id="byDate" checked style="display:inline;width:auto;margin-right:8px">Put photos in date order</label>
+</section>
+<section class="step" id="go" hidden>
+  <button class="hot" id="make" type="button">Make my wrap-up reel</button>
+  <div class="bar" id="bar" hidden><i id="fill"></i></div>
+  <p class="note" id="status"></p>
+  <video id="video" controls playsinline hidden></video>
+  <div class="row" id="out" hidden><button id="share" type="button" class="ghost">Share</button><button id="dl" type="button">Download</button></div>
+</section>
+</main>
+<script src="music.js"></script>
+<script src="wrapped.js"></script>
+</body>
+</html>
