@@ -34,18 +34,31 @@ function rate(list){
   const sh=pct('sharp'),co=pct('contrast'),cl=pct('color');
   list.forEach((x,i)=>x.score=.42*sh[i]+.18*co[i]+.18*cl[i]+.22*x.f.expo);
 }
-/* the favourites: one from each stretch of the year, the best-looking one that is not a lookalike of another favourite */
-function autoPick(list){
-  const stars=list.filter(x=>x.star);if(stars.length)return stars;
-  const n=list.length;if(n<2)return list.slice();
+/* The reel is built in phrases of 16 beats, like a song: a run of pictures that land one on each beat or two, then a favourite that stays for 4 beats while the music breaks, then the next drop.
+   This splits the pictures into phrases and picks the favourite(s) of each: starred ones first, otherwise the best-looking one that is not a lookalike of another favourite. */
+function layout(list){
+  const n=list.length;
+  if(n<2)return {phrases:[{cards:list.slice(),heroes:[],R:16}],heroes:[]};
   rate(list);
-  const h=Math.max(1,Math.min(9,Math.round((n<4?1:n/4.5)*pace))),out=[];
-  for(let k=0;k<h;k++){
-    const a=Math.floor(k*n/h),b=Math.max(a+1,Math.floor((k+1)*n/h)),part=list.slice(a,b).sort((x,y)=>y.score-x.score);
-    out.push(part.find(x=>out.every(o=>dist(o.f.hash,x.f.hash)>=10))||part[0]);
+  const stars=list.filter(x=>x.star);
+  for(let P=Math.max(1,Math.ceil(n/13));P<=n;P++){
+    const out=[],chosen=[];let ok=true;
+    for(let i=0;i<P;i++){
+      const ch=list.slice(Math.floor(i*n/P),Math.floor((i+1)*n/P));
+      let h=stars.length?Math.min(3,ch.filter(x=>x.star).length):pace>1.2?2:pace<.8?(i%2?0:1):1;
+      h=Math.max(0,Math.min(h,ch.length-1));
+      const pool=(stars.length?ch.filter(x=>x.star):ch).slice().sort((x,y)=>y.score-x.score),heroes=[];
+      for(const x of pool)if(heroes.length<h&&chosen.every(o=>dist(o.f.hash,x.f.hash)>=10))heroes.push(x);
+      for(const x of pool)if(heroes.length<h&&!heroes.includes(x))heroes.push(x);
+      chosen.push(...heroes);heroes.sort((x,y)=>ch.indexOf(x)-ch.indexOf(y));
+      const cards=ch.filter(x=>!heroes.includes(x)),R=16-4*heroes.length;
+      if(cards.length>2*R){ok=false;break}
+      out.push({cards,heroes,R});
+    }
+    if(ok)return {phrases:out,heroes:out.flatMap(q=>q.heroes)};
   }
-  return out;
 }
+const autoPick=list=>layout(list).heroes;
 const ordered=()=>{const l=items.slice();if($('byDate').checked&&l.every(x=>x.time))l.sort((a,b)=>a.time-b.time);return l};
 
 /* ---------- picking pictures ---------- */
@@ -117,26 +130,25 @@ function draw(){
 /* ---------- the timeline: when each picture shows, and how it arrives ---------- */
 /* every length is a whole number of beats or half beats, so cuts land on the music */
 function plan(list,b,opt){
-  const n=list.length,hero=autoPick(list);rate(list);
-  const hs=hero.map(x=>x.score).sort((x,y)=>x-y),top=hs[Math.floor(hs.length*.67)],low=hs[Math.floor(hs.length*.33)];
-  const bs=list.map(x=>x.score).sort((x,y)=>x-y),hi=bs[Math.floor(bs.length*.67)],lo=bs[Math.floor(bs.length*.33)];
-  const segs=[],beats=k=>k*b,fast=Math.max(.1,b/2),rapid=Math.max(.1,b/4);
-  const title=Math.max(1,Math.round(1.8/b))*b;
-  segs.push({k:'title',dur:title});
-  let burst=[],hn=0,fi=0;
-  const flush=()=>{const m=burst.length;burst.forEach((it,j)=>{segs.push({k:'flash',it,dur:m>=6&&j>=m-3?rapid:it.score>=hi?fast*1.5:it.score<=lo?rapid:fast,tr:fi++%6,no:list.indexOf(it)+1})});burst=[]};
-  for(const it of list){
-    if(hero.includes(it)){flush();segs.push({k:'hero',it,dur:Math.max(2,Math.round(2.2/b)+(hs.length>2&&it.score>=top?1:hs.length>2&&it.score<=low?-1:0))*b,no:hn+1,line:LINES[hn%LINES.length],pan:hn%2?-1:1});hn++}
-    else burst.push(it);
-  }
-  flush();
-  if(n>=4){/* the big finish: every picture pops into a wall */
-    segs.push({k:'grid',dur:Math.max(4,Math.round(3.2/b))*b});
-  }
+  const L=layout(list),segs=[],STY=['stack','full','swipe'];
+  /* the title is the build-up before the first drop */
+  segs.push({k:'title',dur:(b<.55?8:4)*b,b});
+  let fi=0,hn=0,seq=0;
+  L.phrases.forEach((ph,pi)=>{
+    const c=ph.cards.length,sty=STY[pi%3],pile=[],units=ph.R>=c?1:2,tot=ph.R*units;
+    ph.cards.forEach((it,j)=>{
+      /* the beats of the phrase are shared out between its pictures: 1 beat each at most, never less than half a beat */
+      const d=Math.min(4,(Math.floor((j+1)*tot/c)-Math.floor(j*tot/c))/units),no=list.indexOf(it)+1;
+      if(sty==='full')segs.push({k:'flash',it,dur:d*b,tr:fi++%6,no,first:j===0});
+      else{const id=++seq;segs.push({k:'card',it,dur:d*b,style:sty,idx:j,first:j===0,pile:pile.slice(-7),bg:ph.cards[0],id,no});pile.push({it,id})}
+    });
+    ph.heroes.forEach(it=>{segs.push({k:'hero',it,dur:4*b,no:hn+1,line:LINES[hn%LINES.length],pan:hn%2?-1:1});hn++});
+  });
+  if(list.length>=4)segs.push({k:'grid',dur:Math.max(4,Math.round(3.4/b))*b});
   segs.push({k:'outro',dur:Math.max(4,Math.round(2.4/b))*b});
   let t=0;for(const s of segs){s.start=Math.round(t*FPS)/FPS;t+=s.dur;s.end=t}
   const total=Math.round(t*FPS);segs.forEach(s=>{s.f0=Math.round(s.start*FPS);s.f1=s===segs[segs.length-1]?total:Math.round(s.end*FPS)});
-  return {segs,total,list,opt,hero};
+  return {segs,total,list,opt,hero:L.heroes};
 }
 
 /* ---------- drawing ---------- */
@@ -155,8 +167,32 @@ function drawSeg(g,P,s,lt,tr){
     g.fillStyle=C.bg;g.globalAlpha=.45;g.fillRect(0,0,W,H);g.globalAlpha=1;
     const e=ease(p*2.2),e2=ease(p*2.2-.35),e3=ease(p*2.2-.7);
     if(opt.who)text(g,opt.who.toUpperCase()+"'S",W/2,700+(1-e)*40,86,C.a,'center',e);
-    g.save();g.translate(W/2,H/2+60);g.scale(.6+.4*e2,.6+.4*e2);text(g,opt.year,0,170,460,C.fg,'center',e2);g.restore();
+    const pu=(1-((lt/s.b)%1))**3,sc=(.6+.4*e2)*(1+.05*pu);g.save();g.translate(W/2,H/2+60);g.scale(sc,sc);text(g,opt.year,0,170,460,C.fg,'center',e2);g.restore();
     text(g,'WRAPPED',W/2,1390+(1-e3)*50,150,C.b,'center',e3);
+    /* the build-up: a bar fills, then a white flash into the drop */
+    g.fillStyle=C.a;g.fillRect(0,H-26,W*p,26);if(p>.94){g.fillStyle='#fff';g.globalAlpha=(p-.94)/.06*.7;g.fillRect(0,0,W,H);g.globalAlpha=1}
+    return;
+  }
+  if(s.k==='card'){
+    const rnd=i=>{const x=Math.sin(i*12.9898+4.1)*43758.5453;return x-Math.floor(x)};
+    const pose=q=>({rot:(rnd(q.id)-.5)*.34,x:W/2+(rnd(q.id+.5)-.5)*200,y:H/2+(rnd(q.id+1.3)-.5)*280-30});
+    g.fillStyle=C.bg;g.fillRect(0,0,W,H);
+    g.save();g.globalAlpha=.55;cover(g,s.bg.soft,0,0,W,H,1.25);g.restore();
+    g.fillStyle=C.bg;g.globalAlpha=.3;g.fillRect(0,0,W,H);g.globalAlpha=1;
+    /* the whole scene jolts when a new pile lands */
+    const sh=Math.max(0,1-lt/(s.first?.2:.1))*(s.first?1:.35);g.translate(Math.sin(lt*110)*26*sh,Math.cos(lt*95)*20*sh);
+    const draw1=(it,po,x,y,rot,sc,al)=>{
+      const k=Math.min(880/it.img.width,1180/it.img.height)*sc,w=it.img.width*k,h=it.img.height*k,bd=24;
+      g.save();g.translate(x,y);g.rotate(rot);g.globalAlpha=al;g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=36;g.shadowOffsetY=16;g.fillStyle='#fff';rr(g,-w/2-bd,-h/2-bd,w+2*bd,h+2*bd+34,8);g.fill();g.shadowColor='transparent';g.drawImage(it.img,-w/2,-h/2,w,h);g.restore();
+    };
+    for(const q of s.pile){const o=pose(q);draw1(q.it,o,o.x,o.y,o.rot,1,1)}
+    const o=pose(s),a=Math.min(1,lt/.24),c1=1.5,c3=c1+1,e=1+c3*(a-1)**3+c1*(a-1)**2,dir=s.idx%2?1:-1;
+    if(s.style==='swipe')draw1(s.it,o,o.x+(1-e)*dir*W*1.1,o.y,o.rot+(1-e)*dir*.4,1,Math.min(1,a*5));
+    else draw1(s.it,o,o.x,o.y+(1-e)*-H*.9,o.rot+(1-e)*.55*dir,1+(1-e)*.08,Math.min(1,a*6));
+    g.setTransform(1,0,0,1,0,0);
+    if(s.first){g.fillStyle='#fff';g.globalAlpha=Math.max(0,1-lt/.22)*.85;g.fillRect(0,0,W,H);g.globalAlpha=1}
+    g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=14;text(g,String(s.no).padStart(2,'0'),W-70,H-90,120,'#fff','right',.9);g.restore();
+    text(g,opt.year,70,H-90,64,C.a,'left');
     return;
   }
   if(s.k==='flash'){
@@ -174,6 +210,7 @@ function drawSeg(g,P,s,lt,tr){
         g.save();g.beginPath();g.rect(0,0,W,H/2);g.clip();g.translate(-W*(1-e),0);base();g.restore();
         g.save();g.beginPath();g.rect(0,H/2,W,H/2);g.clip();g.translate(W*(1-e),0);base();g.restore();
     }
+    if(s.first){g.fillStyle='#fff';g.globalAlpha=Math.max(0,1-lt/.22)*.85;g.fillRect(0,0,W,H);g.globalAlpha=1}
     /* a small counter, so the quick ones still feel counted */
     g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=14;text(g,String(s.no).padStart(2,'0'),W-70,H-90,120,'#fff','right',.9);g.restore();
     text(g,opt.year,70,H-90,64,C.a,'left');
