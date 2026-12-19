@@ -62,7 +62,7 @@ async function load(file){
   c.getContext('2d').drawImage(src,0,0,c.width,c.height);if(src.close)src.close();
   /* a tiny copy, stretched up, makes a soft backdrop (canvas blur filters are missing on Safari) */
   const k=24/Math.max(c.width,c.height),sm=canvas(Math.max(2,Math.round(c.width*k)),Math.max(2,Math.round(c.height*k)));sm.getContext('2d').drawImage(c,0,0,sm.width,sm.height);
-  return {img:c,soft:sm,f:analyse(c)};
+  return {img:c,soft:sm,f:analyse(c),blob:await new Promise(r=>c.toBlob(r,'image/jpeg',.9))};
 }
 async function add(files){
   const err=$('err');err.textContent='';let skipped=0,over=0;
@@ -92,6 +92,7 @@ function draw(){
   const n=items.length;
   $('count').textContent=n?n+' of '+MAX+' added. Choose more to add to them.':'Up to '+MAX+'. Clips are used as one still picture.';
   $('pickL').textContent=n?'Add more':'Choose photos and clips';
+  $('startOver').hidden=!n;keep();
   $('starNote').hidden=!n;$('starNote').textContent=items.some(z=>z.star)?'Your '+items.filter(z=>z.star).length+' favourites stay on screen longer. The rest flash by.':'The outlined ★ are the ones tlog chose to stay on screen longer: the sharpest, brightest, most colourful from each part of the year. Tap ★ to choose your own.';$('setup').hidden=$('go').hidden=n<2;
   if(n===1)$('err').textContent='Add at least 2 to make a reel.';
 }
@@ -259,9 +260,9 @@ async function make(){
     const blob=await encode(P,cfg,track,x=>$('fill').style.width=Math.round(x*100)+'%',()=>me!==run);
     if(me!==run||!blob)return;
     if(result)URL.revokeObjectURL(result.url);
-    result={blob,url:URL.createObjectURL(blob),file:new File([blob],'tlog-'+year+'-wrapped.mp4',{type:'video/mp4'})};
+    madeSaved=false;result={blob,url:URL.createObjectURL(blob),file:new File([blob],'tlog-'+year+'-wrapped.mp4',{type:'video/mp4'})};
     const v=$('video');v.hidden=false;v.src=result.url;v.muted=!track;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});
-    $('bar').hidden=true;$('out').hidden=false;
+    $('bar').hidden=true;$('out').hidden=false;keepResult();
     $('status').textContent=Math.round(P.total/FPS)+' seconds, '+list.length+' pictures, '+P.hero.length+' slow ones.'+(track?' Tap the video to hear the music.':'');
   }catch(e){$('status').textContent='';err.textContent='Could not make the reel. Try fewer or smaller photos. ('+(e&&e.message||e)+')'}
   finally{if(me===run){$('make').disabled=false;$('bar').hidden=true}}
@@ -288,6 +289,52 @@ $('pace').onchange=()=>{pace=+$('pace').value;draw()};$('byDate').onchange=draw;
 $('make').onclick=make;
 $('dl').onclick=()=>{if(!result)return;const a=document.createElement('a');a.href=result.url;a.download=result.file.name;a.click()};
 $('share').onclick=async()=>{if(!result)return;try{if(navigator.canShare&&navigator.canShare({files:[result.file]}))await navigator.share({files:[result.file]});else $('dl').click()}catch(e){if(e&&e.name!=='AbortError')$('dl').click()}};
-drawMusic();
+/* ---------- keep the work: photos, settings and the made reel are saved on the device, so a phone unloading this page loses nothing ---------- */
+const K=window.TlogKeep,NS='w:';let restoring=false,timer=0,chain=Promise.resolve(),madeSaved=false;
+function keep(now){if(!K||restoring)return;clearTimeout(timer);timer=setTimeout(()=>{chain=chain.then(save).catch(()=>{})},now?0:700)}
+async function save(){
+  if(restoring)return;
+  const list=items.filter(x=>x.blob);
+  if(!list.length){await K.clear(NS);madeSaved=false;return}
+  const ok=new Set();
+  for(const x of list){if(!x.kept){try{await K.put('i:'+x.id,{blob:x.blob},NS);x.kept=true}catch(e){}}if(x.kept)ok.add(x.id)}
+  await K.put('draft',{v:1,pal,pace,music:music==='own'?'':music,year:$('year').value,who:$('who').value,byDate:$('byDate').checked,
+    items:list.filter(x=>ok.has(x.id)).map(x=>({id:x.id,name:x.name,time:x.time,star:x.star}))},NS);
+  for(const k of await K.keys(NS+'i:'))if(!ok.has(+k.slice(NS.length+2)))await K.del(k);
+  K.persist();
+}
+async function keepResult(){
+  if(!K||restoring||!result||madeSaved)return;madeSaved=true;
+  try{await K.put('result',{blob:result.blob,name:result.file.name,text:$('status').textContent},NS)}catch(e){madeSaved=false}
+}
+for(const ev of ['input','change','click'])document.addEventListener(ev,()=>keep(),true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)keep(true)});addEventListener('pagehide',()=>keep(true));
+$('startOver').onclick=async()=>{
+  if(!confirm('Start over? This removes your photos and reel saved on this phone.'))return;
+  clearTimeout(timer);restoring=true;try{await K.clear(NS)}catch(e){}location.reload();
+};
+async function restore(){
+  if(!K)return;let d;try{d=await K.get('draft',NS)}catch(e){return}
+  if(!d||d.v!==1||!Array.isArray(d.items)||!d.items.length)return;
+  restoring=true;const err=$('err');
+  try{
+    if(PAL[d.pal]){pal=d.pal;for(const b of $('looks').children)b.setAttribute('aria-pressed',b.dataset.id===pal)}
+    if(typeof d.pace==='number'&&[...$('pace').options].some(o=>+o.value===d.pace)){pace=d.pace;$('pace').value=String(d.pace)}
+    if(d.music&&TlogMusic.BEATS[d.music])music=d.music;drawMusic();
+    if(typeof d.year==='string')$('year').value=d.year;if(typeof d.who==='string')$('who').value=d.who;$('byDate').checked=d.byDate!==false;
+    let n=0;const total=d.items.length;
+    for(const m of d.items){
+      $('count').textContent='Picking up where you left off ('+(++n)+' of '+total+')';
+      try{const r=await K.get('i:'+m.id,NS);if(!r)continue;const f=await load(r.blob);items.push({id:m.id,name:m.name,time:m.time,star:!!m.star,...f,kept:true});uid=Math.max(uid,m.id)}catch(e){}
+    }
+    draw();
+    if(items.length)err.textContent='Your photos are back. Nothing was lost.';
+    const r=await K.get('result',NS);
+    if(r&&r.blob&&items.length){const url=URL.createObjectURL(r.blob);result={blob:r.blob,url,file:new File([r.blob],r.name,{type:'video/mp4'})};madeSaved=true;
+      const v=$('video');v.hidden=false;v.src=url;v.muted=true;$('out').hidden=false;$('status').textContent=r.text||''}
+  }catch(e){console.error(e)}
+  finally{restoring=false;keep()}
+}
+drawMusic();restore();
 window.TlogWrapped={plan,frame,PAL,W,H,FPS,items:()=>items,setItems:a=>{items=a;draw()}};
 })();
