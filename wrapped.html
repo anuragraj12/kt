@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffd21e">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; worker-src 'self'">
 <title>tlog: make your 2026 wrap-up reel</title>
-<meta name="description" content="Add up to 40 photos and clips. Get a 2026 wrap-up reel with fast flashes, slow highlights and a big finish.">
+<meta name="description" content="Add up to 50 photos and clips. Get a 2026 wrap-up reel with fast flashes, slow highlights and a big finish.">
 <style>
 @font-face{font-family:Khand;font-weight:700;font-display:swap;src:url(fonts/khand-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
 @font-face{font-family:Hind;font-weight:400;font-display:swap;src:url(fonts/hind-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
@@ -53,10 +53,10 @@ video{display:block;width:min(360px,100%);margin:10px auto;border-radius:10px;ba
 <body>
 <header class="top"><a href="./"><h1>tlog</h1></a></header>
 <main class="wrap">
-<p class="lead">Add up to 40 photos and clips from your year. Get a 2026 wrap-up reel: lots of photos flashing by in a blink, then a few favourites that stay on screen, and a big finish. All of it is made on your phone, nothing is uploaded.</p>
+<p class="lead">Add up to 50 photos and clips from your year. Get a 2026 wrap-up reel: lots of photos flashing by in a blink, then a few favourites that stay on screen, and a big finish. All of it is made on your phone, nothing is uploaded.</p>
 <section class="step"><h2>1. Add your year</h2>
   <label class="pick" for="files" id="pickL">Choose photos and clips</label><input id="files" type="file" accept="image/*,video/*" multiple>
-  <p class="note" id="count">Up to 40. Clips are used as one still picture.</p>
+  <p class="note" id="count">Up to 50. Clips play inside the reel.</p>
   <div class="grid" id="grid"></div>
   <p class="note" id="starNote" hidden></p>
   <div class="msg" id="err"></div>
@@ -69,7 +69,6 @@ video{display:block;width:min(360px,100%);margin:10px auto;border-radius:10px;ba
   <label for="open">Words at the start (optional)</label><input type="text" id="open" maxlength="60" autocomplete="off" placeholder="Our 2026 recap">
   <label for="close">Words at the end (optional)</label><input type="text" id="close" maxlength="60" autocomplete="off" placeholder="And with that, 2026 comes to an end">
   <label>Template</label><div class="looks tpl" id="tpls"></div>
-  <label for="pace">Pace</label><select id="pace"><option value="1">Auto: tlog decides what stays longer</option><option value="0.65">More flashes, fewer slow ones</option><option value="1.5">More slow ones</option></select>
   <label>Colours</label><div class="looks" id="looks"></div>
   <label for="music">Music</label><select id="music"></select>
   <p class="note" id="musicNote"></p>
