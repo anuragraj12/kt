@@ -792,7 +792,7 @@ const caption=()=>[(isWish()&&blog.title!==wishLine()?wishLine()+'\n':'')+blog.t
 const SAY={English:{route:'The route',awards:'awards',trip:'Trip',festival:'Festival',event:'Party',tag:'Make your own tlog',yours:'Your turn',scene:'Scene',starring:'Starring',film:'A film by ',paper:'The Daily Tlog',price:'Price: 2 chai'},
   Hindi:{route:'सफ़र का रास्ता',awards:'अवॉर्ड्स',trip:'ट्रिप',festival:'त्योहार',event:'पार्टी',tag:'अपना tlog बनाओ',yours:'अब आपकी बारी',scene:'सीन',starring:'कलाकार:',film:'निर्देशक: ',paper:'आज की ताज़ा ख़बर',price:'दाम: 2 चाय'},
   Hinglish:{route:'Safar ka route',awards:'awards',trip:'Trip',festival:'Festival',event:'Party',tag:'Apna tlog banao',yours:'Ab aapki baari',scene:'Scene',starring:'Starring',film:'A film by ',paper:'Aaj Ki Taaza Khabar',price:'Daam: 2 chai'}};
-const wishLine=()=>{const l=tongue(),bd=wishKind==='birthday',n=ours()?'':heroes().join(l==='Hindi'?' और ':l==='Hinglish'?' aur ':' and ');return (l==='Hindi'?(bd?'जन्मदिन मुबारक':'सालगिरह मुबारक'):(bd?'Happy birthday':'Happy anniversary'))+(n?', '+n:'')};
+const wishLine=bare=>{const l=tongue(),bd=wishKind==='birthday',n=ours()||bare?'':heroes().join(l==='Hindi'?' और ':l==='Hinglish'?' aur ':' and ');return (l==='Hindi'?(bd?'जन्मदिन मुबारक':'सालगिरह मुबारक'):(bd?'Happy birthday':'Happy anniversary'))+(n?', '+n:'')};
 const WISHSAY={English:{price:'Price: 1 slice of cake',hit:n=>'Superhit for '+n+' years',from:n=>n?'From '+n:'With love',years:'years'},Hindi:{price:'दाम: एक पीस केक',hit:n=>n+' साल से सुपरहिट',from:n=>n?n+' की तरफ़ से':'ढेर सारा प्यार',years:'साल'},Hinglish:{price:'Daam: ek piece cake',hit:n=>n+' saal se superhit',from:n=>n?n+' ki taraf se':'Dher saara pyaar',years:'saal'}};
 const say=k=>{const t=SAY[tongue()];
   if(blog&&isWish()){const w=WISHSAY[tongue()];if(k==='awards')return (blog.kind==='birthday'&&heroes()[0]?heroes()[0]:{English:'Anniversary',Hindi:'सालगिरह',Hinglish:'Anniversary'}[tongue()])+' '+t.awards;if(k==='yours')return wishLine();if(k==='tag')return w.from($('me').value.trim());if(k==='price')return w.price;if(k===blog.kind)return ALLK[k]}
@@ -934,7 +934,13 @@ function story(kind){
     photoOf:w=>{const l=all.filter(p=>p.faces.some(f=>f.name===w));return l[0]&&{p:l[0],f:l[0].faces.find(f=>f.name===w)}},
     face:(g,o,w)=>{const {p,f}=o,r=Math.max(f.w*p.w,f.h*p.h)*.8,cx=(f.x+f.w/2)*p.w,cy=(f.y+f.h/2)*p.h;g.drawImage(p.img,cx-r,cy-r,2*r,2*r,0,0,w,w)}};
   const parts=(kind==='reel'?blog.sections.slice(0,9):blog.sections.slice(0,16)).map((s,i)=>({type:'part',no:i+1,heading:s.heading,text:kind==='reel'?short(s):s.text,line:kind==='post'&&s.text.length<90?s.text:short(s),photos:s.photos.slice(0,3),mark:many?[s.photos[0]?.place.trim(),s.photos[0]?.taken?.getFullYear()].filter(Boolean).join('|'):mark(s),stampDate:dateStamp(s.photos[0]),clock:!many&&s.photos[0]?.taken?clock(s.photos[0].taken):''}));
-  const J=journeyPage(),pages=[{type:'cover',photos:[st]},...(J?[{...J,foot:S.date}]:[]),...(kind==='story'?parts.slice(0,6):parts),...(S.awards.length?[{type:'awards',heading:say('awards'),photos:[]}]:[]),...($('endOn').checked||isWish()?[{type:'end',heading:say('yours'),photos:[]}]:[])];
+  /* a birthday or anniversary is the pictures and the greeting: no names, captions, dates or descriptions on them */
+  if(isWish()){
+    S.names=[];S.starring='';S.credit='';S.scene='';S.date='';S.place='';S.mark='';S.stampDate='';S.hook='';S.awards=[];
+    if(S.title===wishLine())S.title=wishLine(true);
+    for(const p of parts)Object.assign(p,{heading:'',text:'',line:'',mark:'',stampDate:'',clock:''});
+  }
+  const J=isWish()?null:journeyPage(),pages=[{type:'cover',photos:[st]},...(J?[{...J,foot:S.date}]:[]),...(kind==='story'?parts.slice(0,6):parts),...(S.awards.length?[{type:'awards',heading:say('awards'),photos:[]}]:[]),...($('endOn').checked?[{type:'end',heading:say('yours'),photos:[]}]:[])];
   pages.forEach((p,i)=>p.i=i);S.count=pages.length;return {S,pages};
 }
 const ready=()=>Promise.all(photos.map(open1));
