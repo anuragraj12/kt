@@ -6,7 +6,7 @@
 const SECTIONS={intro:[0,4],build:[4,8],drop:[8,16],rest:[16,20],build2:[20,24],drop2:[24,32],outro:[32,36]},TAIL=2.5;
 const BEATS={
   sunday:{name:'Sunday drive',bpm:98,bar:4,set:'Easy trip'},seaside:{name:'Seaside',bpm:104,bar:4,set:'Easy trip'},hills:{name:'Morning in the hills',bpm:80,bar:0,set:'Easy trip'},backwaters:{name:'Backwaters',bpm:82,bar:4,set:'Easy trip'},sunset:{name:'Sunset',bpm:88,bar:4,set:'Easy trip'},cloud:{name:'Cloud nine',bpm:108,bar:4,set:'Easy trip'},train:{name:'Slow train',bpm:92,bar:4,set:'Easy trip'},firefly:{name:'Fireflies',bpm:76,bar:4,set:'Easy trip'},
-  anthem:{name:'Year anthem (big drop)',bpm:128,bar:0,n:144,sec:1,set:'Trending'},cinema:{name:'Cinema trap',bpm:140,bar:0,n:144,sec:1,set:'Trending'},club:{name:'Club house',bpm:124,bar:0,n:144,sec:1,set:'Trending'},
+  story:{name:'Story groove (steady build)',bpm:120,bar:0,n:84,bars:21,sec:1,set:'Trending'},anthem:{name:'Year anthem (big drop)',bpm:128,bar:0,n:144,sec:1,set:'Trending'},cinema:{name:'Cinema trap',bpm:140,bar:0,n:144,sec:1,set:'Trending'},club:{name:'Club house',bpm:124,bar:0,n:144,sec:1,set:'Trending'},
   phonk:{name:'Phonk drift',bpm:130,bar:0,n:128,set:'Trending'},dembow:{name:'Reggaeton',bpm:96,bar:0,set:'Trending'},amapiano:{name:'Amapiano',bpm:112,bar:0,n:128,set:'Trending'},festival:{name:'Festival drop',bpm:128,bar:0,n:128,set:'Trending'},pop:{name:'Pop punch',bpm:118,bar:0,n:128,set:'Trending'},slowed:{name:'Slowed + reverb',bpm:70,bar:0,set:'Trending'},
   dhol:{name:'Dhol',bpm:100,bar:4,set:'Desi'},baraat:{name:'Baraat',bpm:112,bar:4,set:'Desi'},garba:{name:'Garba',bpm:132,bar:4,set:'Desi'},qawwali:{name:'Qawwali claps',bpm:108,bar:0,set:'Desi'},tabla:{name:'Tabla and sitar',bpm:88,bar:4,set:'Desi'},filmi:{name:'Filmi',bpm:118,bar:4,set:'Desi'},
   road:{name:'Road trip',bpm:112,bar:4,set:'Upbeat'},birthday:{name:'Birthday',bpm:124,bar:0,set:'Upbeat'},house:{name:'House party',bpm:124,bar:4,set:'Upbeat'},disco:{name:'Disco',bpm:116,bar:4,set:'Upbeat'},afro:{name:'Afro',bpm:106,bar:4,set:'Upbeat'},trap:{name:'Trap',bpm:140,bar:0,set:'Upbeat'},synthwave:{name:'Night drive',bpm:100,bar:4,set:'Upbeat'},
@@ -36,12 +36,12 @@ async function own(file){
 /* start on a beat, so cuts and music agree */
 const snap=(t,at)=>{if(!t.bpm||t.first===undefined)return at;const b=60/t.bpm;return Math.max(0,t.first+Math.round((at-t.first)/b)*b)};
 /* an arrangement is a list of [fromBar,toBar] pieces of a sectioned song, played one after another */
-function arrSeconds(t,arr){const bar=240/t.bpm;return arr.reduce((a,[f,e])=>a+(e-f)*bar+(e>=36?TAIL:0),0)}
+function arrSeconds(t,arr){const bar=240/t.bpm,nb=t.bars||36;return arr.reduce((a,[f,e])=>a+(e-f)*bar+(e>=nb?TAIL:0),0)}
 async function mix(t,seconds,arr){
   if(t.sec&&arr&&arr.length){
-    const bar=240/t.bpm,c=new OfflineAudioContext(2,Math.ceil(seconds*RATE),RATE),m=c.createGain();m.connect(c.destination);let at=0;
+    const bar=240/t.bpm,nb=t.bars||36,c=new OfflineAudioContext(2,Math.ceil(seconds*RATE),RATE),m=c.createGain();m.connect(c.destination);let at=0;
     arr.forEach(([f,e],i)=>{
-      const d=(e-f)*bar+(e>=36?TAIL:0),s=c.createBufferSource(),g=c.createGain();s.buffer=t.buffer;s.connect(g).connect(m);
+      const d=(e-f)*bar+(e>=nb?TAIL:0),s=c.createBufferSource(),g=c.createGain();s.buffer=t.buffer;s.connect(g).connect(m);
       g.gain.setValueAtTime(i?0:1,at);if(i)g.gain.linearRampToValueAtTime(1,at+.008);g.gain.setValueAtTime(1,at+d-.012);g.gain.linearRampToValueAtTime(0,at+d);
       s.start(at,f*bar,d);at+=d;
     });
